@@ -350,6 +350,13 @@ tr.dl-best td{color:var(--green);font-weight:700}
 .dl-scroll{max-height:360px;overflow:auto}
 .dl-note{color:var(--text3);font-size:.78rem;line-height:1.6;margin-top:12px}
 .dcal-sec{display:none}.dcal-sec.on{display:block}
+@media(max-width:1200px){
+  .main{min-width:0}
+  .pc-row{grid-template-columns:minmax(0,1fr)}
+  .pc-row>*,.grid2>*,.grid3>*{min-width:0}
+  #page-finratio .rbox table{min-width:0}
+  #roi-mo+span{white-space:normal!important}
+}
 </style>
 </head>
 <body>
@@ -732,7 +739,8 @@ tr.dl-best td{color:var(--green);font-weight:700}
   </div>
 <div class="pc-tip">
   <div class="pc-tip-title">📌 ใช้เมื่อไร?</div>
-  อยากดูว่าเงินจะเติบโตเท่าไหร่ เมื่อดอกเบี้ยถูกนำไปทบต้นซ้ำ — ยิ่งทบบ่อย ยิ่งได้มาก<br><br>
+  อยากดูว่าเงินจะเติบโตเท่าไหร่ เมื่อดอกเบี้ยถูกนำไปทบต้นซ้ำ — ยิ่งทบบ่อย ยิ่งได้มาก<br>
+      เมื่อเลือกทบต้นรายวัน โปรแกรมเฉลี่ยเงินฝากเพิ่มรายเดือนเป็นเงินฝากเข้าทุกวัน<br><br>
   <div class="pc-tip-ex">ตัวอย่าง 1 — ทบต้นรายเดือน</div>
   ฝาก ฿100,000 ดอก 8%/ปี ทบเดือนละครั้ง 10 ปี<br>
   → <b class="pc-ans">ได้ ฿221,964 (ดอก ฿121,964)</b>
@@ -892,14 +900,14 @@ tr.dl-best td{color:var(--green);font-weight:700}
   → <b class="pc-ans">Macaulay Duration 4.38 ปี — ดอก +1% ราคาลง ~4.23%</b><br><br>
   <div class="pc-tip-ex">📌 Modified Duration คือตัวที่ใช้วัดความเสี่ยง</div>
   Modified = Macaulay ÷ (1 + YTM/freq) = 4.23 ปี<br>
-  ราคาเปลี่ยน ≈ −Modified × Δrate = −4.23% × 1% = −4.23%<br><br>
+  ราคาเปลี่ยน ≈ −Modified × Δrate = −4.23 × 1% = −4.23%<br><br>
   <div class="pc-tip-ex">ตัวอย่าง 3 — ซื้อกลางงวด (Clean / Dirty)</div>
   Bond เดิม ซื้อหลังจ่ายดอกเบี้ยล่าสุด 61 วัน ในงวดที่ยาว 181 วัน<br>
   → <b class="pc-ans">Dirty ฿969.59 = Clean ฿959.48 + ดอกเบี้ยค้างรับ ฿10.11 (Discount ฿40.52 เทียบ Clean)</b><br><br>
   <div class="pc-tip-ex">ตัวอย่าง 4 — YTM ติดลบ</div>
   Face ฿1,000 Coupon 1% YTM −0.5% อายุ 5 ปี จ่ายปีละครั้ง<br>
   → <b class="pc-ans">ราคา ฿1,076.14 (Premium ฿76.14)</b><br><br>
-  <div class="pc-tip-ex">📌 กฎเหล็กของพันธบัตร</div>
+  <div class="pc-tip-ex">📌 ราคาพันธบัตร ณ วันจ่ายดอกเบี้ย</div>
   YTM &gt; Coupon → ราคา &lt; Face Value (Discount)<br>
   YTM &lt; Coupon → ราคา &gt; Face Value (Premium)<br>
   YTM = Coupon → ราคา = Face Value (Par)
@@ -925,16 +933,16 @@ tr.dl-best td{color:var(--green);font-weight:700}
 <div class="pc-tip">
   <div class="pc-tip-title">📌 ใช้เมื่อไร?</div>
   เปรียบเทียบพันธบัตรยกเว้นภาษี vs พันธบัตรปกติ — ต้องแปลงเป็นฐานเดียวกันก่อน<br><br>
-  <div class="pc-tip-ex">ตัวอย่าง 1 — ผู้เสียภาษี 30%</div>
+  <div class="pc-tip-ex">ตัวอย่าง 1 — รวมดอกเบี้ยคำนวณภาษีที่อัตรา 30%</div>
   พันธบัตร/ตราสารที่ยกเว้นภาษี ให้ผลตอบแทน 3.5%<br>
   → <b class="pc-ans">เทียบเท่า 5.00% พันธบัตรปกติ</b>
   <br><br>
-  <div class="pc-tip-ex">ตัวอย่าง 2 — ผู้เสียภาษี 15%</div>
+  <div class="pc-tip-ex">ตัวอย่าง 2 — เลือกเสียภาษีดอกเบี้ย 15%</div>
   พันธบัตรเดียวกัน<br>
   → <b class="pc-ans">เทียบเท่า 4.12% — ประโยชน์น้อยกว่า</b><br><br>
   <div class="pc-tip-ex">📌 วิธีตัดสินใจ</div>
   ถ้า TEY &gt; ผลตอบแทนพันธบัตรปกติ → ยกเว้นภาษีคุ้มกว่า<br>
-  ยิ่ง Tax Rate สูง TEY ยิ่งสูง → ยิ่งคุ้มสำหรับคนภาษีสูง
+  สำหรับดอกเบี้ยพันธบัตร หุ้นกู้ หรือเงินฝากธนาคารในไทยที่เข้าเกณฑ์ ม.48(3) ผู้มีเงินได้เลือกเสียภาษี 15% โดยไม่ต้องนำดอกเบี้ยไปรวมคำนวณภาษีได้ หากใช้สิทธินี้ให้กรอก 15 ในช่องอัตราภาษี
 </div>
 </div>
 </div>
@@ -991,14 +999,14 @@ tr.dl-best td{color:var(--green);font-weight:700}
 <div class="pc-tip">
   <div class="pc-tip-title">📌 ใช้เมื่อไร?</div>
   วางแผนการออมเพื่อค่าเล่าเรียนบุตร — ต้องคำนึงเงินเฟ้อค่าเรียนที่มักสูงกว่า CPI<br>
-  <span style="color:var(--text3)">สมมติฝากทุกสิ้นเดือน ทบต้นรายเดือนที่ ผลตอบแทน÷12 และจ่ายค่าเล่าเรียนต้นปีการศึกษาแต่ละปี</span><br><br>
+  <span style="color:var(--text3)">นับเฉพาะเดือนที่ครบ ใช้จำนวนเดือนเดียวกันคิดเงินเฟ้อ สมมติฝากทุกสิ้นเดือน ทบต้นรายเดือนที่ ผลตอบแทน÷12 และจ่ายค่าเล่าเรียนต้นปีการศึกษาแต่ละปี</span><br><br>
   <div class="pc-tip-ex">ตัวอย่าง 1 — มหาวิทยาลัยเอกชน</div>
   ค่าเรียน ฿200k/ปี เงินเฟ้อ 5% เริ่มใช้ใน 15 ปี เรียน 4 ปี<br>
   → <b class="pc-ans">ออมเดือนละ ~฿4,591 (ผล 8%/ปี)</b>
   <br><br>
   <div class="pc-tip-ex">ตัวอย่าง 2 — เริ่มช้า 5 ปี</div>
-  เงื่อนไขเดียวกัน แต่เริ่มเมื่อลูก 5 ขวบ (เหลือ 10 ปี)<br>
-  → <b class="pc-ans">ต้องออมเดือนละ ~฿6,804 (+48%)</b>
+  ลูกคนเดิม เหลือเวลาออม 10 ปี ค่าเรียนขณะเริ่มออมเพิ่มเป็น ฿255,256.31/ปี (฿200,000 × 1.05⁵)<br>
+  → <b class="pc-ans">ต้องออมเดือนละ ~฿8,684 (+89%)</b>
 </div>
 </div>
 </div>
@@ -1091,7 +1099,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
 <div class="pc-tip">
   <div class="pc-tip-title">📌 ใช้เมื่อไร?</div>
   คำนวณว่าต้องออมเดือนละเท่าไหร่ถึงถึงเป้าหมายได้ทันกำหนด<br>
-  <span style="color:var(--text3)">สมมติฝากทุกสิ้นเดือน (ฝากครั้งแรกสิ้นเดือนที่ 1) และทบต้นรายเดือนที่ ผลตอบแทน÷12</span><br><br>
+  <span style="color:var(--text3)">นับเฉพาะเดือนที่ครบ สมมติฝากทุกสิ้นเดือน (ฝากครั้งแรกสิ้นเดือนที่ 1) และทบต้นรายเดือนที่ ผลตอบแทน÷12</span><br><br>
   <div class="pc-tip-ex">ตัวอย่าง 1 — เป้า ฿1 ล้าน</div>
   มีทุน ฿50k ตั้งใจออม 10 ปี ผล 7%/ปี<br>
   → <b class="pc-ans">ออมเดือนละ ฿5,197</b>
@@ -1116,7 +1124,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
       <div class="fg"><label>อัตราดอกเบี้ย (%/ปี)</label><div style="display:flex;align-items:center;gap:5px;margin-top:-6px;margin-bottom:10px;flex-wrap:wrap"><span style="font-size:.71rem;color:var(--text3);white-space:nowrap">📎 อ้างอิง:</span><a href="https://www.bot.or.th/en/statistics/interest-rate.html" target="_blank" style="display:inline-flex;align-items:center;gap:3px;background:rgba(79,142,247,.12);border:1px solid rgba(79,142,247,.35);border-radius:20px;padding:2px 9px;font-size:.72rem;color:var(--accent);text-decoration:none;white-space:nowrap;font-weight:600">🏦 BOT ดอกเบี้ย</a><a href="https://www.savcurv.com/mor-mlr-mrr/" target="_blank" style="display:inline-flex;align-items:center;gap:3px;background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.35);border-radius:20px;padding:2px 9px;font-size:.72rem;color:var(--accent);text-decoration:none;white-space:nowrap;font-weight:600">📋 MRR/MLR/MOR</a></div><input type="number" id="cd-r" step="0.01" placeholder="เช่น 3.5"></div>
       <div class="fg"><label>ระยะเวลา (เดือน)</label><input type="number" id="cd-m" placeholder="เช่น 24"></div>
       <div class="fg"><label>วิธีคิดดอกเบี้ย</label>
-        <select id="cd-mode" data-default="0" onchange="cdModeSync()"><option value="c" selected>ทบต้น (ต่อฝากซ้ำ/ทบดอกเข้าต้น)</option><option value="s">ดอกเบี้ยอย่างง่าย (จ่ายเมื่อครบกำหนด ; คิดเดือน÷12)</option></select>
+        <select id="cd-mode" data-default="0" onchange="cdModeSync()"><option value="c" selected>ทบต้น (หักภาษีทุกงวดก่อนต่อฝาก)</option><option value="s">ดอกเบี้ยอย่างง่าย (จ่ายเมื่อครบกำหนด ; คิดเดือน÷12)</option></select>
       </div>
       <div class="fg"><label>ทบต้น <span style="color:#4a5268">(ใช้เฉพาะโหมดทบต้น)</span></label>
         <select id="cd-n" data-default="0"><option value="1" selected>ปีละครั้ง</option><option value="4">รายไตรมาส</option><option value="12">รายเดือน</option></select>
@@ -1135,16 +1143,16 @@ tr.dl-best td{color:var(--green);font-weight:700}
   คำนวณผลตอบแทนฝากประจำ/ตั๋วแลกเงิน หักภาษีดอกเบี้ย 15% ออกแล้วได้จริงเท่าไหร่<br><br>
   <div class="pc-tip-ex">ตัวอย่าง 1 — ฝาก 2 ปี</div>
   เงินต้น ฿500k ดอก 3.5%/ปี ทบรายเดือน ภาษี 15%<br>
-  → <b class="pc-ans">ดอกเบี้ยหลังภาษี ฿30,770 ได้รับ ฿530,770</b>
+  → <b class="pc-ans">ดอกเบี้ยหลังภาษี ฿30,613.81 ได้รับ ฿530,613.81</b>
   <br><br>
   <div class="pc-tip-ex">ตัวอย่าง 2 — เปรียบเทียบ</div>
-  ดอก 3.5% vs กองทุนตลาดเงิน 4.20%<br>
-  → <b class="pc-ans">หลังภาษีต่างกันเพียง ฿6k/ปี ต่อ ฿500k</b><br><br>
+  สมมติฝาก ฿500,000 ดอก 3.5% หักภาษี 15% ทบรายปี เทียบกับผลตอบแทนสุทธิสมมติ 4.20% ใน 1 ปี<br>
+  → <b class="pc-ans">ได้ดอกสุทธิ ฿14,875 เทียบกับ ฿21,000 ต่างกัน ฿6,125</b><br><br>
   <div class="pc-tip-ex">ตัวอย่าง 3 — ดอกเบี้ยอย่างง่าย</div>
   เงินต้น ฿500k ดอก 3.5%/ปี ฝาก 24 เดือน จ่ายดอกเมื่อครบกำหนด ภาษี 15%<br>
   → <b class="pc-ans">ดอกเบี้ยหลังภาษี ฿29,750 ได้รับ ฿529,750</b><br>
-  <span style="color:var(--text3)">เงินฝากประจำทั่วไปคิดดอก = เงินต้น × อัตรา × วันจริง/365 ; ทบต้นเกิดเมื่อต่อฝากซ้ำหรือทบดอกเข้าต้น<br>
-  โปรแกรมนี้คิดเป็น <b>เดือน ÷ 12 โดยประมาณ</b> จึงอาจต่างจากใบแจ้งธนาคารเล็กน้อย (เช่น ฿500k, 1.5%, 3 เดือน: ธนาคาร 92 วัน ≈ ฿1,890 ; โปรแกรม ฿1,875)</span><br><br>
+  <span style="color:var(--text3)">เมื่อต่อฝาก จะทบเฉพาะดอกหลังหักภาษีทุกงวด เศษเวลาท้ายงวดคิดดอกอย่างง่ายจากยอดที่ทบแล้วและหักภาษีอัตราเดิม<br>
+  โปรแกรมนี้คิดเป็น <b>เดือน ÷ 12 โดยประมาณ</b> จึงอาจต่างจากใบแจ้งธนาคารเล็กน้อย (เช่น ฿500k, 1.5%, 3 เดือน: ดอกก่อนภาษี 92 วัน/365 ≈ ฿1,890 ; โปรแกรม ฿1,875)</span><br><br>
   <div class="pc-tip-ex">⚠️ ถอนก่อนกำหนด</div>
   มักเสียดอกเบี้ย 50–100% ของดอกที่ได้รับ<br>
   บางธนาคารเสียค่าปรับเพิ่มเติม — ควรอ่านสัญญาก่อน
@@ -1164,6 +1172,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
       <div class="fg"><label>Terminal Growth Rate <span style="color:var(--text3)">%</span></label><div class="iw sfx"><input type="number" id="dcf-tg" step="0.1" placeholder="เช่น 3" style="color:#dde4f0;-webkit-text-fill-color:#dde4f0;background:#181c28"><span class="isfx">%</span></div></div>
       <div class="fg"><label>จำนวนหุ้น <span style="color:var(--text3)">ล้านหุ้น</span></label><div class="iw sfx"><input type="number" id="dcf-sh" step="0.1" placeholder="เช่น 100" style="color:#dde4f0;-webkit-text-fill-color:#dde4f0;background:#181c28"><span class="isfx">M</span></div></div>
       <div class="fg"><label>ราคาตลาดปัจจุบัน <span style="color:var(--text3)">Market Price/หุ้น (ไม่บังคับ)</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="dcf-mkt" step="0.01" placeholder="เช่น 200" style="color:#dde4f0;-webkit-text-fill-color:#dde4f0;background:#181c28"></div></div>
+      <div class="fg"><label for="dcf-debt">หนี้สุทธิ <span style="color:var(--text3)">บาทเต็มจำนวน (ว่าง = 0)</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="dcf-debt" step="any" placeholder="หนี้สินที่มีดอกเบี้ย − เงินสด" style="color:#dde4f0;-webkit-text-fill-color:#dde4f0;background:#181c28"></div></div>
     </div>
 
     <div class="card-title" style="margin-top:16px">ช่วงการเติบโต <span style="color:var(--text3);font-weight:400;font-size:.78rem">กดเพิ่มได้สูงสุด 5 ช่วง</span></div>
@@ -1181,7 +1190,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
     </div>
     <div class="rbox" id="dcf-res" style="display:none">
       <div class="rgrid">
-        <div class="ri"><div class="rl">Intrinsic Value รวม</div><div class="rv g" id="dcf-iv">—</div></div>
+        <div class="ri"><div class="rl">มูลค่าผู้ถือหุ้นหลังหักหนี้สุทธิ</div><div class="rv g" id="dcf-iv">—</div></div>
         <div class="ri"><div class="rl">Terminal Value (PV)</div><div class="rv o" id="dcf-tv">—</div></div>
         <div class="ri"><div class="rl">มูลค่าต่อหุ้น</div><div class="rv a" id="dcf-ps">—</div></div>
         <div class="ri"><div class="rl">Margin of Safety</div><div class="rv c" id="dcf-mos">—</div></div>
@@ -1194,12 +1203,12 @@ tr.dl-best td{color:var(--green);font-weight:700}
   <div class="pc-tip-title">📌 ใช้เมื่อไร?</div>
   ประเมินมูลค่าหุ้นหรือกิจการโดยคิดลดกระแสเงินสดอนาคตกลับมาเป็นปัจจุบัน<br><br>
   <div class="pc-tip-ex">ตัวอย่าง 1 — บริษัทขนาดกลาง</div>
-  FCF 1,000 ล้านบาท (กรอก 1000000000 เพราะช่อง FCF เป็นบาทเต็มจำนวน) เติบโต 15%/ปี 5 ปี Terminal 3% WACC 10%<br>
-  → <b class="pc-ans">Intrinsic Value ~฿24,100M หรือ ฿241/หุ้น (100M หุ้น)</b>
+  FCF 1,000 ล้านบาท (กรอก 1000000000 เพราะช่อง FCF เป็นบาทเต็มจำนวน) เติบโต 15%/ปี 5 ปี Terminal 3% WACC 10% หนี้สุทธิ 0<br>
+  → <b class="pc-ans">มูลค่าผู้ถือหุ้น ฿24.10 พันล้าน หรือ ฿241.01/หุ้น (100 ล้านหุ้น)</b>
   <br><br>
   <div class="pc-tip-ex">ตัวอย่าง 2 — Margin of Safety</div>
-  ถ้าราคาตลาด ฿200/หุ้น vs IV ฿241<br>
-  → <b class="pc-ans">MOS = 17% — ถือว่ามีส่วนต่างปลอดภัยพอ</b><br><br>
+  ถ้าราคาตลาด ฿200/หุ้น เทียบกับมูลค่า ฿241.01/หุ้น<br>
+  → <b class="pc-ans">MOS = 17.02% — ถือว่ามีส่วนต่างปลอดภัยพอ</b><br><br>
   <div class="pc-tip-ex">⚠️ DCF Sensitivity</div>
   WACC เปลี่ยน 1% → IV เปลี่ยน ~15–25%<br>
   Growth rate เปลี่ยน 1% → IV เปลี่ยน ~10–20%<br>
@@ -1518,7 +1527,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
   <div class="pc-row">
 <div class="card pc-calc" style="margin:0">
     <div class="grid2">
-      <div class="fg"><label>ยอดเงินกู้ (ก่อนหักเงินดาวน์)</label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="ln-a" placeholder="เช่น 3000000"></div></div>
+      <div class="fg"><label>ราคาก่อนหักเงินดาวน์ (ถ้าใส่ยอดจัดแล้ว ให้ดาวน์เป็น 0)</label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="ln-a" placeholder="เช่น 3000000"></div></div>
       <div class="fg"><label>อัตราดอกเบี้ยต่อปี (%)</label><div style="display:flex;align-items:center;gap:5px;margin-top:-6px;margin-bottom:10px;flex-wrap:wrap"><span style="font-size:.71rem;color:var(--text3);white-space:nowrap">📎 อ้างอิง:</span><a href="https://www.bot.or.th/en/statistics/interest-rate.html" target="_blank" style="display:inline-flex;align-items:center;gap:3px;background:rgba(79,142,247,.12);border:1px solid rgba(79,142,247,.35);border-radius:20px;padding:2px 9px;font-size:.72rem;color:var(--accent);text-decoration:none;white-space:nowrap;font-weight:600">🏦 BOT ดอกเบี้ย</a><a href="https://www.savcurv.com/mor-mlr-mrr/" target="_blank" style="display:inline-flex;align-items:center;gap:3px;background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.35);border-radius:20px;padding:2px 9px;font-size:.72rem;color:var(--accent);text-decoration:none;white-space:nowrap;font-weight:600">📋 MRR/MLR/MOR</a></div><input type="number" id="ln-r" step="0.01" placeholder="เช่น 5.5"></div>
       <div class="fg"><label>ระยะเวลา (ปี)</label><input type="number" id="ln-y" min="1" placeholder="เช่น 30"></div>
       <div class="fg"><label>เงินดาวน์</label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="ln-d" placeholder="เช่น 0"></div></div>
@@ -1527,7 +1536,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
     <div class="rbox" id="ln-res"><div class="rgrid">
       <div class="ri"><div class="rl">ผ่อนต่อเดือน</div><div class="rv g" id="ln-pm">—</div></div>
       <div class="ri"><div class="rl">ดอกเบี้ยรวม</div><div class="rv r" id="ln-ti">—</div></div>
-      <div class="ri"><div class="rl">ยอดชำระรวม</div><div class="rv" id="ln-tt">—</div></div>
+      <div class="ri"><div class="rl">ยอดชำระรวม (ไม่รวมดาวน์)</div><div class="rv" id="ln-tt">—</div></div>
     </div></div>
     <div id="ln-amort-btn" style="display:none"></div>
     <div id="ln-amort" style="display:none">
@@ -1616,10 +1625,10 @@ tr.dl-best td{color:var(--green);font-weight:700}
   → <b class="pc-ans">ประหยัด ฿2,140/เดือน Break-Even 24 เดือน</b>
   <br><br>
   <div class="pc-tip-ex">ตัวอย่าง 2 — ลดดอก 0.50%</div>
-  ค่า refi ฿50k เหลือ 240 งวด ดอกเดิม 6.5% → ใหม่ 6%<br>
-  → <b class="pc-ans">Break-Even 69 เดือน — ถ้าย้ายอีกใน 5 ปีไม่คุ้ม</b><br><br>
-  <div class="pc-tip-ex">📌 กฎ Refinance</div>
-  คุ้มเมื่อ: ลดดอกได้ ≥ 1% <b>และ</b> อยู่บ้านอีก &gt; BEP เดือน<br>
+  หนี้คงเหลือ ฿2.5M ค่ารีไฟแนนซ์ ฿50k เหลือ 240 งวด ดอกเดิม 6.5% → ใหม่ 6%<br>
+  → <b class="pc-ans">ส่วนต่างค่างวดคืนค่าธรรมเนียมใน 69 เดือน</b> แต่หากปิดหนี้เมื่อครบ 5 ปี เมื่อรวมยอดหนี้ที่ลดลงด้วย จะประหยัดสุทธิ ฿10,951.18 (คำนวณแยกก่อนค่าใช้จ่ายในการย้ายครั้งถัดไป)<br><br>
+  <div class="pc-tip-ex">📌 วิธีอ่าน Break-Even</div>
+  โปรแกรมคิดจากส่วนต่างค่างวด หากปิดหนี้ก่อนหมดสัญญา ให้เทียบยอดหนี้คงเหลือของทั้งสองทาง ณ วันที่จะปิดด้วย<br>
   ระวัง: นับรวมค่า refi ครบ (ค่าประเมิน + ค่าโอน + ค่าปรับไถ่ถอน)
 </div>
 </div>
@@ -1859,8 +1868,8 @@ tr.dl-best td{color:var(--green);font-weight:700}
     <div class="btn-row"><button class="btn btn-p" onclick="calcMT()">คำนวณ</button><button class="btn btn-s" onclick="resetFields('mt')">ล้างค่า</button></div>
     <div class="rbox" id="mt-res"><div class="rgrid">
       <div class="ri"><div class="rl">ดอกเบี้ยปีแรก</div><div class="rv" id="mt-int">—</div></div>
-      <div class="ri"><div class="rl">ลดหย่อนภาษีได้ (ปีแรก)</div><div class="rv g" id="mt-sav">—</div></div>
-      <div class="ri"><div class="rl">ลดหย่อนรวม 5 ปี</div><div class="rv o" id="mt-5y">—</div></div>
+      <div class="ri"><div class="rl">ประหยัดภาษีได้ (ปีแรก)</div><div class="rv g" id="mt-sav">—</div></div>
+      <div class="ri"><div class="rl">ประหยัดภาษีรวม 5 ปี</div><div class="rv o" id="mt-5y">—</div></div>
     </div></div>
   </div>
 <div class="pc-tip">
@@ -1872,7 +1881,8 @@ tr.dl-best td{color:var(--green);font-weight:700}
   <br><br>
   <div class="pc-tip-ex">ตัวอย่าง 2 — 5 ปีแรก</div>
   ดอกเบี้ยยังสูงอยู่ใช้ลดหย่อนได้เต็ม cap ทุกปี<br>
-  (ปีที่ 1–5 นับจาก 12 งวดแรกของสินเชื่อ ไม่ใช่ปีภาษีปฏิทิน ; กู้ร่วมให้กรอกเพดานที่หารตามจำนวนผู้กู้แล้ว)<br>
+  (ปีที่ 1–5 นับจาก 12 งวดแรกของสินเชื่อ ไม่ใช่ปีภาษีปฏิทิน)<br>
+  กู้ร่วมให้หารทั้งยอดกู้และเพดานลดหย่อนด้วยจำนวนผู้กู้ก่อนกรอก (เช่น กู้ 2 คน กรอกครึ่งหนึ่งทั้งสองช่อง)<br>
   → <b class="pc-ans">ประหยัดรวม ฿100,000 ใน 5 ปีแรก</b>
 </div>
 </div>
@@ -1995,8 +2005,8 @@ tr.dl-best td{color:var(--green);font-weight:700}
   → <b class="pc-ans">ปิดหนี้เร็วขึ้น ~5.15 ปี ประหยัดดอก ~฿630k</b>
   <br><br>
   <div class="pc-tip-ex">ตัวอย่าง 2 — ทำได้อย่างไร</div>
-  เงินเดือนออก 2 ครั้ง/เดือน โอนผ่อนทันที<br>
-  → <b class="pc-ans">บางธนาคารไทยรองรับโปรแกรมนี้</b>
+  ตั้งโอนครึ่งค่างวดทุก 14 วัน (26 ครั้งต่อปีตามแบบจำลอง) การโอนเดือนละ 2 ครั้งจะได้เพียง 24 ครั้งต่อปี<br>
+  → <b class="pc-ans">ตรวจกับธนาคารว่าตัดเงินต้นทันทีเมื่อรับโอนหรือไม่</b>
   <div class="pc-tip-ex" style="margin-top:10px">📐 วิธีคำนวณอัตราดอกเบี้ย</div>
   ใช้อัตราต่องวด 2 สัปดาห์ = <b>(1 + r/12)^(12/26) − 1</b> เพื่อให้เทียบกับการผ่อนรายเดือน (ดอกเบี้ย r/12 ต่อเดือน) ในเงื่อนไขเดียวกัน
 </div>
@@ -2449,7 +2459,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
         <div style="font-size:.7rem;color:var(--gold);margin-top:2px">⚠️ ต้องมากกว่า 0</div></div>
       <div class="fg"><label>อัตราดอกเบี้ยไร้ความเสี่ยง (%)</label><div style="display:flex;align-items:center;gap:5px;margin-top:-6px;margin-bottom:10px;flex-wrap:wrap"><span style="font-size:.71rem;color:var(--text3);white-space:nowrap">📎 อ้างอิง:</span><a href="https://www.thaibma.or.th/compositerpt/GovYieldCurve.aspx" target="_blank" style="display:inline-flex;align-items:center;gap:3px;background:rgba(79,142,247,.12);border:1px solid rgba(79,142,247,.35);border-radius:20px;padding:2px 9px;font-size:.72rem;color:var(--accent);text-decoration:none;white-space:nowrap;font-weight:600">🇹🇭 ThaiBMA</a><a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" style="display:inline-flex;align-items:center;gap:3px;background:rgba(39,201,126,.12);border:1px solid rgba(39,201,126,.35);border-radius:20px;padding:2px 9px;font-size:.72rem;color:var(--accent);text-decoration:none;white-space:nowrap;font-weight:600">🇺🇸 US 10Y</a></div><input type="number" id="bs-r" step="0.01" placeholder="เช่น 3"></div>
       <div class="fg"><label>ค่าความผันผวน σ (%)</label><div style="display:flex;align-items:center;gap:5px;margin-top:-6px;margin-bottom:10px;flex-wrap:wrap"><span style="font-size:.71rem;color:var(--text3);white-space:nowrap">📎 อ้างอิง:</span><a href="https://fred.stlouisfed.org/series/VIXCLS" target="_blank" style="display:inline-flex;align-items:center;gap:3px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);border-radius:20px;padding:2px 9px;font-size:.72rem;color:var(--accent);text-decoration:none;white-space:nowrap;font-weight:600">📊 CBOE VIX</a></div><input type="number" id="bs-v" step="0.1" placeholder="เช่น 25" min="0.1">
-        <div style="font-size:.7rem;color:var(--gold);margin-top:2px">⚠️ ต้องมากกว่า 0 — หุ้นที่ไม่มีความผันผวนไม่มีมูลค่า Option</div></div>
+        <div style="font-size:.7rem;color:var(--gold);margin-top:2px">⚠️ ต้องมากกว่า 0 — สูตรนี้หารด้วยค่าความผันผวน จึงใช้ค่า 0 ไม่ได้</div></div>
     </div>
     <div class="btn-row"><button class="btn btn-p" onclick="calcBS()">คำนวณ</button><button class="btn btn-s" onclick="resetFields('bs')">ล้างค่า</button></div>
     <div class="rbox" id="bs-res"><div class="rgrid">
@@ -2544,7 +2554,8 @@ tr.dl-best td{color:var(--green);font-weight:700}
     <div class="grid2">
       <div class="fg"><label>เงินปันผลรวมต่อปี</label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="dt-div" placeholder="เช่น 100000"></div></div>
       <div class="fg"><label>อัตราภาษีหัก ณ ที่จ่าย (%)</label><input type="number" id="dt-wht" step="1" placeholder="เช่น 10"></div>
-      <div class="fg"><label>อัตราภาษีเงินได้บุคคล (%) <span style="color:var(--text3)">ขั้นส่วนเพิ่มของเงินได้รวมหลังบวกปันผล+เครดิต (0–35)</span></label><input type="number" id="dt-pit" step="1" placeholder="เช่น 20"></div>
+      <div class="fg"><label for="dt-base">เงินได้สุทธิก่อนรวมปันผล <span style="color:var(--text3)">หลังหักค่าใช้จ่ายและค่าลดหย่อน · กรอก 0 ได้ · ถ้าเงินได้อื่นไม่พอใช้ค่าลดหย่อน กรอกติดลบเท่าส่วนที่เหลือ เช่น โสด ไม่มีเงินได้อื่น กรอก -60000 · เว้นว่างเพื่อใช้อัตราเดียว</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="dt-base" step="any" placeholder="เช่น 1100000"></div></div>
+      <div class="fg"><label>อัตราภาษีเงินได้บุคคล (%) <span style="color:var(--text3)">0–35 · ขั้นส่วนเพิ่มของเงินได้รวมหลังบวกปันผล+เครดิต · ใช้เฉพาะเมื่อเว้นเงินได้สุทธิไว้</span></label><input type="number" id="dt-pit" step="1" placeholder="เช่น 20"></div>
       <div class="fg"><label>อัตราภาษีนิติบุคคลที่บริษัทจ่าย (%) <span style="color:var(--text3)">ใช้คิดเครดิตภาษี 20/80</span></label><input type="number" id="dt-cit" step="1" value="20" placeholder="20"></div>
     </div>
     <div style="font-size:.74rem;color:var(--text3);margin:-2px 0 10px">ใช้กับเงินปันผลของบริษัทไทยที่หัก ณ ที่จ่าย 10% เท่านั้น — ปันผลต่างประเทศไม่มีเครดิต 20/80 และไม่มีสิทธิเลือกเสียภาษีสุดท้ายแบบนี้</div>
@@ -2565,14 +2576,16 @@ tr.dl-best td{color:var(--green);font-weight:700}
   เปรียบเทียบ 2 ทางเลือกของบุคคลธรรมดาที่ได้เงินปันผลหุ้นไทย (ถูกหัก ณ ที่จ่าย 10%)<br>
   <b>ก)</b> ให้ภาษีหัก ณ ที่จ่ายเป็นภาษีสุดท้าย ไม่ต้องนำมารวมคำนวณ (ม.48(3))<br>
   <b>ข)</b> นำปันผลมารวมเป็นเงินได้ (บวกเครดิตภาษี = ปันผล × CIT/(100−CIT) = 20/80) แล้วนำเครดิตและ WHT มาหักภาษี (ม.47 ทวิ)<br>
-  ภาษีทางเลือก ข) = (ปันผล + เครดิต) × PIT − เครดิต &nbsp;(ติดลบ = ได้ภาษีคืน)<br><br>
+  เมื่อกรอกเงินได้สุทธิเดิม ภาษีทางเลือก ข) = ภาษีขั้นบันไดหลังรวมปันผลและเครดิต − ภาษีเดิม − เครดิต<br>
+  ถ้ายังใช้ค่าลดหย่อนไม่หมด ให้กรอกเงินได้สุทธิก่อนรวมปันผลเป็นค่าติดลบเท่ากับส่วนที่เหลือ เช่น โสด ไม่มีเงินได้อื่น เหลือค่าลดหย่อน 60,000 บาท ให้กรอก -60000<br>
+  เมื่อเว้นว่าง ภาษีทางเลือก ข) = (ปันผล + เครดิต) × PIT − เครดิต ตามตัวอย่างด้านล่าง<br><br>
   <div class="pc-tip-ex">ตัวอย่าง 1 — PIT 20%</div>
   ปันผล ฿100k WHT 10% CIT 20%<br>
-  → <b class="pc-ans">ก) ภาษี ฿10k (10%) &nbsp; ข) ฿0 (0%) — ข) ถูกกว่า ได้รับสุทธิหลังถูกหัก ฿90k</b>
+  → <b class="pc-ans">ก) ภาษี ฿10k (10%) &nbsp; ข) ฿0 (0%) — ข) ถูกกว่า รับหลังหัก ฿90k ได้คืน ฿10k สุทธิ ฿100k</b>
   <br><br>
   <div class="pc-tip-ex">ตัวอย่าง 2 — PIT 5%</div>
   → <b class="pc-ans">ข) ภาษีรวม −฿18,750 (ได้คืนสุทธิ) → ตอนยื่นแบบได้คืน ฿28,750 (= เครดิต ฿25,000 + WHT ที่ถูกหัก ฿10,000 − ภาษีคำนวณ ฿6,250)</b><br><br>
-  <span style="color:var(--text3)">โปรแกรมใช้อัตราเดียวกับเงินได้ก้อนที่บวกเพิ่ม (ปันผล+เครดิต) ทั้งก้อน — ถ้าเงินก้อนนี้ทำให้ข้ามขั้นภาษี ผลจริงจะต่างจากนี้เล็กน้อย ควรคำนวณด้วยตารางภาษีขั้นบันไดของเงินได้รวม · จุดคุ้มทุนของ ข) อยู่ที่ PIT ≈ 28% (ที่ WHT 10%, CIT 20%) · เครดิตใช้ได้เมื่อบริษัทเสียภาษีนิติบุคคลตามอัตราจริง ไม่ใช้กับปันผลจากกำไรที่ได้ยกเว้นภาษี (เช่น BOI) · อัตรา ณ ปี 2569 — ตรวจกับกรมสรรพากรก่อนใช้จริง</span>
+  <span style="color:var(--text3)">การใช้อัตราเดียวอาจทำให้เลือกผิดเมื่อเงินได้ข้ามขั้น ควรกรอกเงินได้สุทธิเดิมเพื่อคำนวณตามขั้นจริง · จุดคุ้มทุนเมื่อใช้อัตราเดียวอยู่ที่ PIT 28% (WHT 10%, CIT 20%) · เครดิตใช้ได้เมื่อบริษัทเสียภาษีนิติบุคคลตามอัตราจริง ไม่ใช้กับปันผลจากกำไรที่ได้ยกเว้นภาษี (เช่น BOI) · อัตรา ณ ปี 2569 — ตรวจกับกรมสรรพากรก่อนใช้จริง</span>
 </div>
 </div>
 </div>
@@ -2652,7 +2665,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
   จำเป็นรวม ฿25,000/เดือน (ที่อยู่ 8,000 · อาหาร/เดินทาง 9,000 · ผ่อนหนี้ 5,000 · อื่น ๆ 3,000) เป้า 6 เดือน มีอยู่ ฿50,000 ออมเพิ่ม ฿5,000/เดือน ผลตอบแทน 1.5%/ปี<br>→ <b class="pc-ans">เป้า ฿150,000 · เงินที่มีครอบคลุม 2.0 เดือน · ขาดอีก ฿100,000 · ครบใน 20 เดือน (1 ปี 8 เดือน)</b>
   <br><br>
   <div class="pc-tip-ex">ตัวอย่าง 2 — อยากครบภายในกำหนด</div>
-  ข้อมูลเดิม แต่อยากให้ครบภายใน 24 เดือน<br>→ <b class="pc-ans">ต้องออมเดือนละ ~฿4,044.58</b> (น้อยกว่า ฿5,000 จึงครบก่อน 24 เดือน)
+  ข้อมูลเดิม แต่อยากให้ครบภายใน 24 เดือน<br>→ <b class="pc-ans">ต้องออมเดือนละ ฿4,044.59</b> (ปัดขึ้นเป็นสตางค์)
   <br><br>
   <div class="pc-tip-ex">💡 ควรเก็บกี่เดือน?</div>
   แนวทางที่นิยมใช้: พนักงานประจำรายได้มั่นคง ~3–6 เดือน · ฟรีแลนซ์/เจ้าของกิจการ/รายได้ผันผวน ~9–12 เดือน · มีผู้พึ่งพิงหรือหนี้สูง ควรเลือกตัวเลขฝั่งมาก (เป็นแนวทางทั่วไป ไม่ใช่กฎตายตัว)<br><br>
@@ -2804,14 +2817,15 @@ tr.dl-best td{color:var(--green);font-weight:700}
 <div class="card pc-calc" style="margin:0">
     <div class="card-title" style="margin-top:6px">รายได้ต่อปี</div>
     <div class="grid2"><div class="fg"><label>เงินได้พึงประเมินทั้งปี <span style="color:var(--text3)">เงินเดือน+โบนัส+อื่น ๆ ก่อนหักค่าใช้จ่าย (เงินได้ตาม ม.40(1)-(2))</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-inc" step="any" placeholder="เช่น 900000"></div></div>
-      <div class="fg"><label>ภาษีที่ถูกหัก ณ ที่จ่ายไปแล้วทั้งปี <span style="color:var(--text3)">ไม่บังคับ — ดูว่าได้คืนหรือต้องจ่ายเพิ่ม</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-wht" step="any" placeholder="เช่น 40000"></div></div></div>
+      <div class="fg"><label>ภาษีที่ถูกหัก ณ ที่จ่ายไปแล้วทั้งปี <span style="color:var(--text3)">ไม่บังคับ — ดูว่าได้คืนหรือต้องจ่ายเพิ่ม</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-wht" step="any" placeholder="เช่น 40000"></div></div>
+      <div class="fg"><label>ปีภาษีที่คำนวณ <span style="color:var(--text3)">ปีที่มีเงินได้และซื้อกองทุน · เพดาน Thai ESG ต่างกัน</span></label><select id="tp-year" onchange="hide('tp-res')"><option value="2569">2569</option><option value="2570">2570</option></select></div></div>
     <div class="card-title" style="margin-top:6px">ครอบครัว <span style="text-transform:none;letter-spacing:0;font-weight:400">(ว่าง = 0 · ส่วนตัว 60,000 หักให้อัตโนมัติ)</span></div>
     <div class="grid2"><div class="fg"><label>สถานะสมรส</label><select id="tp-sp"><option value="0" selected>โสด / คู่สมรสมีเงินได้</option><option value="1">สมรส — คู่สมรสไม่มีเงินได้ (+60,000)</option></select></div>
-      <div class="fg"><label>จำนวนบุตร <span style="color:var(--text3)">30,000/คน</span></label><div class="iw sfx"><input type="number" id="tp-kids" step="any" placeholder="เช่น 2" min="0" step="1"><span class="isfx">คน</span></div></div>
-      <div class="fg"><label>บุตรคนที่ 2 ขึ้นไปที่เกิดตั้งแต่ปี 2561 <span style="color:var(--text3)">+30,000/คน</span></label><div class="iw sfx"><input type="number" id="tp-kids61" step="any" placeholder="เช่น 1" min="0" step="1"><span class="isfx">คน</span></div></div>
-      <div class="fg"><label>บิดามารดาที่อุปการะ (อายุ 60+) <span style="color:var(--text3)">30,000/คน รวมของคู่สมรส</span></label><div class="iw sfx"><input type="number" id="tp-par" step="any" placeholder="เช่น 2" min="0" step="1"><span class="isfx">คน</span></div></div>
+      <div class="fg"><label>จำนวนบุตรที่ใช้สิทธิ <span style="color:var(--text3)">30,000/คน</span></label><div class="iw sfx"><input type="number" id="tp-kids" step="any" placeholder="เช่น 2" min="0" step="1"><span class="isfx">คน</span></div></div>
+      <div class="fg"><label>บุตรที่ได้สิทธิเพิ่ม <span style="color:var(--text3)">คนที่ 2 ขึ้นไป เกิดตั้งแต่ปี 2561 เพิ่ม 30,000/คน · นับลำดับรวมคนที่หมดสิทธิแล้ว</span></label><div class="iw sfx"><input type="number" id="tp-kids61" step="any" placeholder="เช่น 1" min="0" step="1"><span class="isfx">คน</span></div></div>
+      <div class="fg"><label>บิดามารดาที่อุปการะ (อายุ 60+) <span style="color:var(--text3)">30,000/คน เฉพาะของตนไม่เกิน 2 คน · รวมของคู่สมรสได้ถึง 4 คนเมื่อคู่สมรสไม่มีเงินได้</span></label><div class="iw sfx"><input type="number" id="tp-par" step="any" placeholder="เช่น 2" min="0" step="1"><span class="isfx">คน</span></div></div>
       <div class="fg"><label>ผู้พิการ/ทุพพลภาพที่อุปการะ <span style="color:var(--text3)">60,000/คน</span></label><div class="iw sfx"><input type="number" id="tp-dis" step="any" placeholder="เช่น 0" min="0" step="1"><span class="isfx">คน</span></div></div>
-      <div class="fg"><label>ค่าฝากครรภ์/คลอดบุตร <span style="color:var(--text3)">ไม่เกิน 60,000</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-pre" step="any" placeholder="เช่น 0"></div></div></div>
+      <div class="fg"><label>ค่าฝากครรภ์/คลอดบุตร <span style="color:var(--text3)">กรอกยอดจ่ายปีนี้ตามสิทธิที่เหลือ รวมที่ใช้ในปีก่อนแล้วไม่เกิน 60,000 ต่อการตั้งครรภ์</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-pre" step="any" placeholder="เช่น 0"></div></div></div>
     <div class="card-title" style="margin-top:6px">ประกัน <span style="text-transform:none;letter-spacing:0;font-weight:400">(ว่าง = 0)</span></div>
     <div class="grid2"><div class="fg"><label>เบี้ยประกันชีวิต <span style="color:var(--text3)">ไม่เกิน 100,000</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-life" step="any" placeholder="เช่น 30000"></div></div>
       <div class="fg"><label>เบี้ยประกันสุขภาพ <span style="color:var(--text3)">ไม่เกิน 25,000 · รวมชีวิตไม่เกิน 100,000</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-health" step="any" placeholder="เช่น 20000"></div></div>
@@ -2821,19 +2835,18 @@ tr.dl-best td{color:var(--green);font-weight:700}
     <div class="grid2"><div class="fg"><label>กองทุนสำรองเลี้ยงชีพ (PVD) <span style="color:var(--text3)">ที่ใช้สิทธิได้ตามกฎของกองทุน</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-pvd" step="any" placeholder="เช่น 60000"></div></div>
       <div class="fg"><label>กบข. / กองทุนสงเคราะห์ครูเอกชน</label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-gpf" step="any" placeholder="เช่น 0"></div></div>
       <div class="fg"><label>RMF <span style="color:var(--text3)">≤30% ของเงินได้</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-rmf" step="any" placeholder="เช่น 100000"></div></div>
-      <div class="fg"><label>ประกันชีวิตแบบบำนาญ <span style="color:var(--text3)">≤15% ของเงินได้ และ ≤200,000</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-pens" step="any" placeholder="เช่น 0"></div></div>
-      <div class="fg"><label>SSF <span style="color:var(--text3)">≤30% ของเงินได้ และ ≤200,000 · ตรวจว่าซื้อได้ในปีภาษีนี้</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-ssf" step="any" placeholder="เช่น 0"></div></div>
-      <div class="fg"><label>Thai ESG <span style="color:var(--text3)">≤30% ของเงินได้ และ ≤300,000 · ตรวจช่วงวันที่ซื้อ</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-esg" step="any" placeholder="เช่น 0"></div></div>
-      <div class="fg"><label>กองทุนการออมแห่งชาติ (กอช.) <span style="color:var(--text3)">ไม่เกิน 30,000</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-nsf" step="any" placeholder="เช่น 0"></div></div></div>
+      <div class="fg"><label>ประกันชีวิตแบบบำนาญ <span style="color:var(--text3)">กรอกเบี้ยเต็มจำนวนครั้งเดียว เติมวงเงินชีวิตและสุขภาพที่เหลือก่อน ส่วนเกิน ≤15% ของเงินได้ และ ≤200,000</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-pens" step="any" placeholder="เช่น 0"></div></div>
+      <div class="fg"><label>Thai ESG <span style="color:var(--text3)">≤30% ของเงินได้ · ซื้อปี 2569 ≤300,000 · ปี 2570 ≤100,000</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-esg" step="any" placeholder="เช่น 0"></div></div>
+      <div class="fg"><label>กองทุนการออมแห่งชาติ (กอช.) <span style="color:var(--text3)">ไม่เกิน 30,000 รวมในเพดานเกษียณ 500,000</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-nsf" step="any" placeholder="เช่น 0"></div></div></div>
     <div class="card-title" style="margin-top:6px">อื่น ๆ <span style="text-transform:none;letter-spacing:0;font-weight:400">(ว่าง = 0)</span></div>
     <div class="grid2"><div class="fg"><label>ดอกเบี้ยเงินกู้ซื้อบ้าน <span style="color:var(--text3)">ไม่เกิน 100,000</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-home" step="any" placeholder="เช่น 50000"></div></div>
-      <div class="fg"><label>เงินสมทบประกันสังคม <span style="color:var(--text3)">ไม่เกิน 9,000</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-sso" step="any" placeholder="เช่น 9000"></div></div>
+      <div class="fg"><label>เงินสมทบประกันสังคม <span style="color:var(--text3)">ตามที่จ่ายจริง ไม่เกิน 10,500 (ปี 2569–2571)</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-sso" step="any" placeholder="เช่น 10500"></div></div>
       <div class="fg"><label>ลดหย่อนอื่น ๆ ที่คุณตรวจสิทธิเองแล้ว</label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-oth" step="any" placeholder="เช่น 0"></div></div>
-      <div class="fg"><label>เงินบริจาคทั่วไป <span style="color:var(--text3)">หักได้เท่าที่จ่าย ≤10% ของเงินได้สุทธิก่อนบริจาค</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-dg" step="any" placeholder="เช่น 0"></div></div>
-      <div class="fg"><label>เงินบริจาค e-Donation <span style="color:var(--text3)">นับ 2 เท่า (การศึกษา/กีฬา/รพ.รัฐ)</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-de" step="any" placeholder="เช่น 0"></div></div>
+      <div class="fg"><label>เงินบริจาคทั่วไป <span style="color:var(--text3)">ตามที่จ่ายจริง ≤10% ของยอดที่เหลือหลังหักบริจาค 2 เท่า</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-dg" step="any" placeholder="เช่น 0"></div></div>
+      <div class="fg"><label>เงินบริจาค e-Donation <span style="color:var(--text3)">เฉพาะการศึกษา กีฬา หรือ รพ.รัฐที่เข้าเงื่อนไข 2 เท่า · กรอกยอดจ่ายจริง หักก่อน ≤10% ของเงินได้หลังหักค่าใช้จ่ายและค่าลดหย่อน</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-de" step="any" placeholder="เช่น 0"></div></div>
       <div class="fg"><label>เงินบริจาคพรรคการเมือง <span style="color:var(--text3)">ไม่เกิน 10,000</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-dp" step="any" placeholder="เช่น 0"></div></div></div>
     <div class="card-title" style="margin-top:6px">ลองซื้อเพิ่ม <span style="text-transform:none;letter-spacing:0;font-weight:400">(ไม่บังคับ — ดูว่าภาษีลดลงเท่าไหร่)</span></div>
-    <div class="grid2"><div class="fg"><label>ซื้ออะไรเพิ่ม</label><select id="tp-wi"><option value="rmf" selected>RMF</option><option value="esg">Thai ESG</option><option value="pens">ประกันชีวิตแบบบำนาญ</option><option value="ssf">SSF</option></select></div>
+    <div class="grid2"><div class="fg"><label>ซื้ออะไรเพิ่ม</label><select id="tp-wi"><option value="rmf" selected>RMF</option><option value="esg">Thai ESG</option><option value="pens">ประกันชีวิตแบบบำนาญ</option></select></div>
       <div class="fg"><label>จำนวนเงินที่ซื้อเพิ่ม</label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="tp-wa" step="any" placeholder="เช่น 50000"></div></div></div>
     <div class="btn-row"><button class="btn btn-p" onclick="calcTaxPlan()">คำนวณ</button><button class="btn btn-s" onclick="resetFields('tp')">ล้างค่า</button></div>
     <div class="rbox" id="tp-res"><div class="rgrid">
@@ -2841,7 +2854,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
       <div class="ri"><div class="rl">หักค่าใช้จ่าย (50% ≤100,000)</div><div class="rv" id="tp-o-exp">—</div></div>
       <div class="ri"><div class="rl">ค่าลดหย่อน + บริจาครวม</div><div class="rv c" id="tp-o-ded">—</div></div>
       <div class="ri"><div class="rl">เงินได้สุทธิ</div><div class="rv a" id="tp-o-taxable">—</div></div>
-      <div class="ri"><div class="rl">ภาษีที่ต้องเสีย</div><div class="rv r" id="tp-o-tax">—</div></div>
+      <div class="ri"><div class="rl" id="tp-o-taxl">ภาษีที่ต้องเสีย</div><div class="rv r" id="tp-o-tax">—</div></div>
       <div class="ri"><div class="rl">อัตราภาษีเฉลี่ย</div><div class="rv o" id="tp-o-etr">—</div></div>
       <div class="ri"><div class="rl">อัตราภาษีขั้นสูงสุดที่เสีย</div><div class="rv o" id="tp-o-marg">—</div></div>
       <div class="ri"><div class="rl" id="tp-o-whtl">ได้คืน / จ่ายเพิ่ม</div><div class="rv" id="tp-o-wht">—</div></div>
@@ -2853,14 +2866,16 @@ tr.dl-best td{color:var(--green);font-weight:700}
   <div class="pc-tip-title">📌 ใช้เมื่อไร?</div>
   วางแผนลดหย่อนก่อนสิ้นปี — ดูว่าภาษีที่ต้องเสียเท่าไหร่ ยังซื้อ RMF / Thai ESG / ประกันบำนาญเพิ่มได้อีกกี่บาท และประหยัดภาษีเท่าไหร่<br><br>
   <div class="pc-tip-ex">ตัวอย่าง 1 — พนักงานเงินเดือนสูง</div>
-  เงินได้ ฿900,000/ปี โสด · ประกันชีวิต ฿30,000 + สุขภาพ ฿20,000 · ประกันสังคม ฿9,000 · RMF ฿100,000 · ภาษีถูกหัก ฿40,000<br>→ <b class="pc-ans">ลดหย่อนรวม ฿219,000 · เงินได้สุทธิ ฿581,000 · ภาษี ฿39,650 (เฉลี่ย 4.41% · ขั้นสูงสุด 15%) · ได้คืน ฿350 · ยังซื้อ RMF เพิ่มได้อีก ฿170,000 ซึ่งประหยัดภาษีเพิ่ม ฿21,050</b><br><br>
+  เงินได้ ฿900,000/ปี โสด · ประกันชีวิต ฿30,000 + สุขภาพ ฿20,000 · ประกันสังคม ฿10,500 · RMF ฿100,000 · ภาษีถูกหัก ฿40,000<br>→ <b class="pc-ans">ลดหย่อนรวม ฿220,500 · เงินได้สุทธิ ฿579,500 · ภาษี ฿39,425 (เฉลี่ย 4.38% · ขั้นสูงสุด 15%) · ได้คืน ฿575 · ยังซื้อ RMF เพิ่มได้อีก ฿170,000 ซึ่งประหยัดภาษีเพิ่ม ฿20,975</b><br><br>
   <div class="pc-tip-ex">ตัวอย่าง 2 — ลองซื้อ Thai ESG เพิ่ม</div>
-  ข้อมูลเดิม ลองซื้อ Thai ESG เพิ่ม ฿100,000<br>→ <b class="pc-ans">ภาษีลดลง ฿14,050 (เหลือ ฿25,600) เท่ากับ 14.05% ของเงินที่ลงทุน</b><br><br>
+  ข้อมูลเดิม ลองซื้อ Thai ESG เพิ่ม ฿100,000<br>→ <b class="pc-ans">ภาษีลดลง ฿13,975 (เหลือ ฿25,450) เท่ากับ 13.98% ของเงินที่ลงทุน</b><br><br>
   <div class="pc-tip-ex">ℹ️ ที่มาของเพดาน</div>
-  เพดานและเงื่อนไขอ้างอิงเอกสาร "ผู้มีเงินได้มีสิทธิหักลดหย่อนอะไรได้บ้าง" ของกรมสรรพากร (ไฟล์ tax_deductions_update280168.pdf บน rd.go.th) · อัตราภาษีขั้นบันไดเดียวกับหน้า Payroll<br><br>
+  อ้างอิงคำแนะนำ ภ.ง.ด.91 ของกรมสรรพากรและเพดานค่าจ้าง ม.33 ของ สปส. · บริจาค 2 เท่าตาม พ.ร.ฎ. 809, 810 และ 663 ตรวจสิทธิผู้รับก่อนกรอกและอย่านับยอดซ้ำในช่องทั่วไป<br><br>
   <div class="pc-tip-ex">⚠️ ข้อจำกัดที่ควรรู้</div>
-  • เอกสารไม่ระบุช่วงวันที่ซื้อของ SSF และ Thai ESG — สิทธิขึ้นกับวันที่ซื้อและปีภาษี ให้ตรวจกับกรมสรรพากร/ผู้ออกกองทุน ถ้าซื้อไม่ได้ให้กรอก 0<br>
-  • PVD ไม่ได้คิดเพดานของกองทุนเอง (เช่น % ของค่าจ้าง) — กรอกเฉพาะส่วนที่ใช้สิทธิได้ ; ระบบรวม PVD+กบข.+RMF+ประกันบำนาญไม่เกิน 500,000<br>
+  • Thai ESG: ซื้อ 1 ม.ค. 2567 – 31 ธ.ค. 2569 เพดาน 300,000 ถือ 5 ปี ; ซื้อตั้งแต่ 1 ม.ค. 2570 (ถึง 31 ธ.ค. 2575) เพดาน 100,000 ถือ 8 ปี — ตรวจประกาศล่าสุดอีกครั้งก่อนซื้อ<br>
+  • ไม่มีช่อง SSF เพราะสิทธิลดหย่อนใช้กับการซื้อถึง 31 ธ.ค. 2567 เท่านั้น<br>
+  • ช่อง "ปีภาษีที่คำนวณ" เปลี่ยนเฉพาะเพดาน Thai ESG ; ขั้นภาษีและค่าลดหย่อนอื่นใช้ชุดเดียวกันทั้งสองปี<br>
+  • PVD ไม่ได้คิดเพดานของกองทุนเอง (เช่น % ของค่าจ้าง) — กรอกเฉพาะส่วนที่ใช้สิทธิได้ · ระบบรวม PVD+กบข.+กอช.+RMF+บำนาญส่วนเกษียณไม่เกิน 500,000<br>
   • ไม่รวม Easy E-Receipt และมาตรการเฉพาะกิจที่หมดอายุแล้ว ; ถ้ามีสิทธิอื่นให้ใส่ใน "ลดหย่อนอื่น ๆ"<br>
   • สมมติเงินได้เป็นเงินเดือน (ม.40(1)-(2)) หักค่าใช้จ่าย 50% ไม่เกิน 100,000 ; ไม่คำนวณภาษีขั้นต่ำ 0.5% และเงินได้ประเภทอื่น<br>
   • เป็นการประมาณเพื่อวางแผน ไม่ใช่การยื่นภาษีจริง
@@ -2924,14 +2939,16 @@ tr.dl-best td{color:var(--green);font-weight:700}
       <div class="fg"><label>วงเงินจำนอง (กู้ซื้อ) <span style="color:var(--text3)">ว่าง = ไม่กู้</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="pcost-loan" step="any" placeholder="เช่น 2400000"></div></div>
       <div class="fg"><label>ค่านายหน้าฝั่งผู้ขาย <span style="color:var(--text3)">ว่าง = 0</span></label><div class="iw sfx"><input type="number" id="pcost-comm" step="any" placeholder="เช่น 3"><span class="isfx">%</span></div></div></div>
     <div class="card-title" style="margin-top:6px">ข้อมูลฝั่งผู้ขาย</div>
-    <div class="grid2"><div class="fg"><label>ผู้ขายถือครองมาแล้ว <span style="color:var(--text3)">นับจากวันที่ได้มา · เศษของปีนับเป็น 1 ปีสำหรับภาษีหัก ณ ที่จ่าย</span></label><div class="iw sfx"><input type="number" id="pcost-years" step="any" placeholder="เช่น 4" min="0"><span class="isfx">ปี</span></div></div>
+    <div class="grid2"><div class="fg"><label for="pcost-acquired">วันที่ผู้ขายได้มา (ค.ศ.)</label><input type="date" id="pcost-acquired"></div>
+      <div class="fg"><label for="pcost-transfer">วันโอน (ค.ศ.)</label><input type="date" id="pcost-transfer"></div>
       <div class="fg"><label>ผู้ขายได้ทรัพย์มาโดย</label><select id="pcost-how"><option value="buy" selected>ซื้อ / ได้มาทางอื่น</option><option value="inh">มรดก</option><option value="gift">รับให้โดยเสน่หา</option></select></div>
-      <div class="fg"><label>ที่ตั้งทรัพย์ (ใช้กับมรดก/รับให้เท่านั้น)</label><select id="pcost-loc"><option value="in" selected>ในเขต กทม./เทศบาล/สุขาภิบาล/เมืองพัทยา</option><option value="out">นอกเขตดังกล่าว (ยกเว้น 200,000 แรก)</option></select></div>
+      <div class="fg"><label>ที่ตั้งทรัพย์ (ใช้กับมรดก/รับให้เท่านั้น)</label><select id="pcost-loc"><option value="in" selected>ในเขต กทม./เทศบาล/สุขาภิบาล/เมืองพัทยา</option><option value="out">นอกเขตดังกล่าว (ยังมีสิทธิเต็ม 200,000 บาทในปีนี้)</option></select></div>
       <div class="fg"><label>ผู้ขายมีชื่อในทะเบียนบ้านหลังนี้ครบ 1 ปีขึ้นไป</label><select id="pcost-reg"><option value="0" selected>ไม่ใช่ / ไม่แน่ใจ</option><option value="1">ใช่</option></select></div></div>
     <div class="card-title" style="margin-top:6px">การตกลงและมาตรการ</div>
     <div class="grid2"><div class="fg"><label>ค่าธรรมเนียมการโอนใครจ่าย <span style="color:var(--text3)">ตกลงกันได้</span></label><select id="pcost-split"><option value="half" selected>คนละครึ่ง</option><option value="buyer">ผู้ซื้อทั้งหมด</option><option value="seller">ผู้ขายทั้งหมด</option></select></div>
       <div class="fg"><label>ฐานคิดค่าธรรมเนียมการโอน</label><select id="pcost-base"><option value="appr" selected>ราคาประเมิน (ตามคู่มือค่าธรรมเนียมกรมที่ดิน)</option><option value="high">ราคาที่สูงกว่า (ราคาประเมิน/ราคาซื้อขาย)</option></select></div>
-      <div class="fg"><label>ใช้มาตรการลดค่าโอน-จดจำนองเหลือ 0.01% <span style="color:var(--text3)">ตรวจสิทธิก่อน</span></label><select id="pcost-measure"><option value="0" selected>ไม่ใช้ (อัตราปกติ)</option><option value="1">ใช้ (ที่อยู่อาศัย ≤7 ล้าน ผู้ซื้อบุคคลธรรมดาสัญชาติไทย)</option></select></div></div>
+      <div class="fg"><label>ใช้มาตรการลดค่าโอน-จดจำนอง <span style="color:var(--text3)">ตรวจสิทธิก่อน</span></label><select id="pcost-measure" onchange="$('pcost-res').style.display='none'"><option value="0" selected>ไม่ใช้ (อัตราปกติ)</option><option value="1">ใช้ (ที่อยู่อาศัย ≤7 ล้าน ผู้ซื้อบุคคลธรรมดาสัญชาติไทย)</option></select></div>
+      <div class="fg"><label for="pcost-rate">อัตรามาตรการ (%) <span style="color:var(--text3)">ค่าเริ่มต้น 0.01% ตามมาตรการที่ใช้ถึง 30 มิ.ย. 2570</span></label><div class="iw sfx"><input type="number" id="pcost-rate" step="any" min="0" max="100" value="0.01" placeholder="ว่าง = 0.01" oninput="$('pcost-res').style.display='none'"><span class="isfx">%</span></div></div></div>
     <div class="card-title" style="margin-top:6px">อัตราที่ใช้ <span style="text-transform:none;letter-spacing:0;font-weight:400">(ปรับได้ถ้ากฎเปลี่ยน)</span></div>
     <div class="grid2"><div class="fg"><label>ค่าธรรมเนียมการโอน</label><div class="iw sfx"><input type="number" id="pcost-rt" step="any" placeholder="" value="2"><span class="isfx">%</span></div></div>
       <div class="fg"><label>ค่าจดจำนอง (สูงสุด ฿200,000)</label><div class="iw sfx"><input type="number" id="pcost-rm" step="any" placeholder="" value="1"><span class="isfx">%</span></div></div>
@@ -2950,16 +2967,21 @@ tr.dl-best td{color:var(--green);font-weight:700}
   <div class="pc-tip-title">📌 ใช้เมื่อไร?</div>
   ประเมินเงินสดที่ต้องเตรียมวันโอน — ผู้ซื้อเตรียมกี่บาท ผู้ขายเหลือเท่าไหร่หลังหักภาษีและค่าธรรมเนียม<br><br>
   <div class="pc-tip-ex">ตัวอย่าง 1 — ซื้อบ้านมือสอง กู้ 80%</div>
-  ซื้อ ฿3,000,000 (ราคาประเมิน ฿2,500,000) กู้ ฿2,400,000 · ผู้ขายถือมา 4 ปี ไม่มีชื่อในทะเบียนบ้าน · ค่าโอนคนละครึ่ง<br>→ <b class="pc-ans">ผู้ซื้อจ่าย ฿49,000 (โอน 25,000 + จำนอง 24,000) · ผู้ขายจ่าย ฿160,250 (โอน 25,000 + ภาษีธุรกิจเฉพาะ 99,000 + ภาษีหัก ณ ที่จ่าย 36,250)</b><br><br>
+  ซื้อ ฿3,000,000 (ราคาประเมิน ฿2,500,000) กู้ ฿2,400,000 · ผู้ขายซื้อ 1 ก.ค. 2023 โอน 1 มิ.ย. 2026 (4 ปีปฏิทิน) ไม่มีชื่อในทะเบียนบ้าน · ค่าโอนคนละครึ่ง<br>→ <b class="pc-ans">ผู้ซื้อจ่าย ฿49,000 (โอน 25,000 + จำนอง 24,000) · ผู้ขายจ่าย ฿160,250 (โอน 25,000 + ภาษีธุรกิจเฉพาะ 99,000 + ภาษีหัก ณ ที่จ่าย 36,250)</b><br><br>
   <div class="pc-tip-ex">ตัวอย่าง 2 — ตัวอย่างทางการของกรมที่ดิน</div>
-  ตัวอย่างที่ 3 ในเอกสารกรมที่ดิน: ซื้อมา ราคาประเมิน ฿6,000,000 ราคาขาย ฿6,800,000 ถือครอง 5 ปี<br>→ <b class="pc-ans">ภาษีหัก ณ ที่จ่าย ฿135,000</b> ตรงกับเอกสาร (ตัวอย่างที่ 1 มรดก/รับให้ในเขต = ฿125,000 และตัวอย่างที่ 2 นอกเขต = ฿115,000 ก็ตรงเช่นกัน)<br><br>
+  สมมติได้มา 1 ก.ค. 2022 โอน 1 มิ.ย. 2026 นับ 5 ปีปฏิทิน<br>
+  ซื้อมา ราคาประเมิน ฿6,000,000 ขาย ฿6,800,000 → <b class="pc-ans">หัก ณ ที่จ่าย ฿135,000</b><br>
+  รับให้ ราคาประเมิน ฿4,000,000 ขาย ฿4,800,000 → ในเขต ฿125,000 นอกเขตเมื่อยังมีสิทธิเต็ม ฿115,000<br><br>
   <div class="pc-tip-ex">ที่มาของตัวเลข</div>
-  ยืนยันจากเว็บ/เอกสารกรมที่ดิน: ค่าโอน 2% ของราคาประเมิน · ค่าจดจำนอง 1% สูงสุด 200,000 · ภาษีธุรกิจเฉพาะ 3.3% ของราคาที่สูงกว่า เสียเมื่อขายภายใน 5 ปี (ยกเว้นถือเกิน 5 ปี / ชื่อในทะเบียนบ้านครบ 1 ปี / มรดก) · ภาษีหัก ณ ที่จ่ายตามตารางค่าใช้จ่ายเหมา 92/84/77/71/65/60/55/50% ตามปีถือครอง หารปี คิดขั้นบันได 5–35% (เริ่ม 5% ตั้งแต่บาทแรก) คูณปีกลับ และไม่เกิน 20% ของราคาขาย ; มรดก/รับให้หักค่าใช้จ่าย 50% และนอกเขตยกเว้น 200,000 แรก<br><br>
-  <div class="pc-tip-ex">⚠️ ที่ยังยืนยันจากแหล่งทางการไม่ได้</div>
-  • อากรแสตมป์ 0.5% และการยกเว้นเมื่อเสียภาษีธุรกิจเฉพาะ — ได้จากบทความธนาคารรัฐ ไม่ใช่หน้าทางการของกรม<br>
-  • มาตรการ 0.01% — ข่าวระบุ ครม. อนุมัติ 30 มิ.ย. 2569 (ไทยพีบีเอส) แต่วันเริ่ม/สิ้นสุดและร่างประกาศยังไม่เห็นในราชกิจจาฯ จึงตั้งค่าเริ่มต้นเป็น "ไม่ใช้" ; ตรวจกับสำนักงานที่ดินก่อน<br>
-  • ฐานคิดค่าโอน (ราคาประเมิน vs ที่สูงกว่า) แหล่งข้อมูลทั่วไปไม่ตรงกัน จึงให้เลือก<br>
-  • ค่านายหน้า ประกัน ค่าประเมินหลักประกัน ค่านิติบุคคล ไม่รวม · ผู้ขายนิติบุคคล (หัก 1%) ไม่รองรับ
+  ค่าโอนปกติ 2% ของราคาประเมิน ค่าจดจำนอง 1% สูงสุด ฿200,000<br>
+  ภาษีธุรกิจเฉพาะ 3.3% ของราคาซื้อขายหรือราคาประเมินที่สูงกว่า นับวันชนวัน ครบ 5 ปีพอดียังเสีย ยกเว้นเมื่อเกิน 5 ปี มีชื่อในทะเบียนบ้านครบ 1 ปี หรือได้มาทางมรดก<br>
+  อากรแสตมป์คิดจากราคาที่สูงกว่า ตั้งแต่ ฿200 ขึ้นไป เสีย ฿1 ทุก ฿200 หรือเศษของ ฿200 ยกเว้นเมื่อเสียภาษีธุรกิจเฉพาะ<br>
+  ภาษีหัก ณ ที่จ่ายใช้ราคาประเมิน นับปีปฏิทินรวมทั้งปีที่ได้มาและปีที่โอน สูงสุด 10 ปี หักค่าใช้จ่ายเหมา 92/84/77/71/65/60/55/50% ตามปีถือครอง หารด้วยจำนวนปี คิดภาษีขั้นบันได 5–35% ตั้งแต่บาทแรก แล้วคูณจำนวนปีกลับ<br>
+  มรดกหรือรับให้หักค่าใช้จ่าย 50% หากอยู่นอกเขตที่กำหนด ยกเว้นรวมสูงสุด ฿200,000 ต่อปีภาษี ใช้สิทธิเต็มได้ครั้งเดียวต่อปี โปรแกรมถือว่ายังไม่ได้ใช้สิทธิ หากใช้ครบแล้วให้เลือก “ในเขต” เพื่อคำนวณโดยไม่หักซ้ำ<br><br>
+  <div class="pc-tip-ex">มาตรการลดค่าธรรมเนียมถึง 30 มิ.ย. 2570</div>
+  สำหรับที่อยู่อาศัยที่เข้าเกณฑ์ ผู้ซื้อบุคคลธรรมดาสัญชาติไทย ราคาซื้อขายและราคาประเมินไม่เกิน ฿7 ล้านทั้งคู่ ใช้ช่องอัตรามาตรการคิดค่าโอน (ค่าเริ่มต้น 0.01%) หากจำนองพร้อมโอนและวงเงินไม่เกิน ฿7 ล้านด้วย ใช้ช่องเดียวกันคิดค่าจดจำนอง ตรวจสิทธิและวันโอนก่อนเลือกใช้มาตรการ<br><br>
+  <div class="pc-tip-ex">ขอบเขตการคำนวณ</div>
+  รวมค่านายหน้าฝั่งผู้ขายตามที่กรอก ไม่รวมประกัน ค่าประเมินหลักประกัน และค่านิติบุคคล รองรับเฉพาะผู้ขายบุคคลธรรมดา
 </div>
 </div>
 </div>
@@ -2982,9 +3004,18 @@ tr.dl-best td{color:var(--green);font-weight:700}
       <div class="fg"><label>ผลตอบแทนเฉลี่ยหลังเกษียณ</label><div class="iw sfx"><input type="number" id="mc-rpost" step="any" placeholder="เช่น 4"><span class="isfx">%</span></div></div>
       <div class="fg"><label>ความผันผวน (SD) หลังเกษียณ</label><div class="iw sfx"><input type="number" id="mc-vpost" step="any" placeholder="เช่น 8"><span class="isfx">%</span></div></div>
       <div class="fg"><label>เงินเฟ้อ</label><div class="iw sfx"><input type="number" id="mc-inf" step="any" placeholder="เช่น 2.5"><span class="isfx">%</span></div></div></div>
-    <div class="card-title" style="margin-top:6px">ค่าใช้จ่ายหลังเกษียณ <span style="text-transform:none;letter-spacing:0;font-weight:400">(ใช้มูลค่าเงินวันนี้ ระบบปรับตามเงินเฟ้อให้)</span></div>
-    <div class="grid2"><div class="fg"><label>ค่าใช้จ่ายต่อเดือนหลังเกษียณ</label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="mc-sp" step="any" placeholder="เช่น 40000"></div></div>
-      <div class="fg"><label>รายได้หลังเกษียณต่อเดือน (บำนาญ/ประกันสังคม/ค่าเช่า) <span style="color:var(--text3)">ว่าง = 0</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="mc-pen" step="any" placeholder="เช่น 8000"></div></div></div>
+    <div class="card-title" style="margin-top:6px">ค่าใช้จ่ายและรายได้หลังเกษียณ</div>
+    <div class="grid2"><div class="fg"><label for="mc-sp">ค่าใช้จ่ายต่อเดือน (มูลค่าเงินวันนี้ ปรับตามเงินเฟ้อ)</label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="mc-sp" step="any" placeholder="เช่น 40000"></div></div>
+      <div class="fg"><label for="mc-pen">รายได้ต่อเดือน เช่น บำนาญ ประกันสังคม ค่าเช่า <span style="color:var(--text3)">ว่าง = 0</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="mc-pen" step="any" placeholder="เช่น 8000"></div></div></div>
+    <div class="fg"><label for="mc-penage">อายุที่เริ่มได้รับรายได้ <span style="color:var(--text3)">เว้นว่างหรือกรอกน้อยกว่าอายุเกษียณ จะนับตั้งแต่เกษียณ</span></label>
+      <div class="iw sfx"><input type="number" id="mc-penage" min="15" max="120" step="1" placeholder="จำนวนเต็ม 15–120" oninput="$('mc-res').style.display='none'"><span class="isfx">ปี</span></div>
+    </div>
+    <div class="fg"><label for="mc-pentype">รูปแบบรายได้หลังเกษียณ</label>
+      <select id="mc-pentype" style="width:100%;min-width:0;font-size:.8rem" onchange="$('mc-res').style.display='none'">
+        <option value="fixed" selected>จ่ายคงที่ (บาทที่ได้จริงต่อเดือนหลังเกษียณ)</option>
+        <option value="indexed">ปรับตามเงินเฟ้อ (มูลค่าเงินวันนี้)</option>
+      </select>
+    </div>
     <div class="card-title" style="margin-top:6px">การจำลอง</div>
     <div class="grid2"><div class="fg"><label>จำนวนรอบจำลอง <span style="color:var(--text3)">500–20,000</span></label><div class="iw sfx"><input type="number" id="mc-n" step="any" placeholder="" value="5000" step="1"><span class="isfx">รอบ</span></div></div>
       <div class="fg"><label>Seed <span style="color:var(--text3)">ค่าเดิมให้ผลเดิมทุกครั้ง</span></label><div class="iw sfx"><input type="number" id="mc-seed" step="any" placeholder="" value="12345" step="1"><span class="isfx"></span></div></div></div>
@@ -3000,11 +3031,13 @@ tr.dl-best td{color:var(--green);font-weight:700}
   <div class="pc-tip-title">📌 ใช้เมื่อไร?</div>
   ดูว่าแผนเกษียณ "แข็งแรง" แค่ไหนเมื่อตลาดไม่ได้ให้ผลตอบแทนเท่ากันทุกปี — แผนที่ดูพอใช้เมื่อคิดด้วยค่าเฉลี่ย อาจเงินหมดถ้าเจอตลาดแย่ช่วงต้นเกษียณ<br><br>
   <div class="pc-tip-ex">ตัวอย่าง</div>
-  อายุ 35 เกษียณ 60 วางแผนถึง 90 · เงินออม ฿500,000 ออมเดือนละ ฿15,000 (เพิ่มปีละ 3%) · ผลตอบแทน 7% (SD 15%) ก่อนเกษียณ, 4% (SD 8%) หลังเกษียณ · เงินเฟ้อ 2.5% · ใช้เดือนละ ฿40,000 (มูลค่าวันนี้) มีรายได้อื่น ฿8,000/เดือน · 5,000 รอบ Seed 12345<br>→ <b class="pc-ans">เงินพอถึงอายุ 90 ในโอกาส 38.22% · เงินสะสมตอนเกษียณ (มูลค่าวันนี้) P10 ≈ ฿4.85M / P50 ≈ ฿8.42M / P90 ≈ ฿15.49M</b><br>ถ้าคิดแบบผลตอบแทนคงที่เท่าค่าเฉลี่ยทุกปี แผนนี้ดูเหมือนเงินไม่หมด (เหลือ ≈ ฿231,391) — ส่วนต่างนี้คือความเสี่ยงจากความผันผวนที่การคำนวณด้วยค่าเฉลี่ยมองไม่เห็น<br><br>
+  อายุ 35 เกษียณ 60 วางแผนถึง 90 · เงินออม ฿500,000 ออมเดือนละ ฿15,000 (เพิ่มปีละ 3%) · ผลตอบแทน 7% (SD 15%) ก่อนเกษียณ, 4% (SD 8%) หลังเกษียณ · เงินเฟ้อ 2.5% · ใช้เดือนละ ฿40,000 (มูลค่าเงินวันนี้) มีบำนาญจ่ายคงที่เดือนละ ฿8,000 หลังเกษียณ · 5,000 รอบ Seed 12345<br>→ <b class="pc-ans">โอกาสที่เงินพอถึงอายุ 90 เท่ากับ 28.40%</b><br>เงินสะสมตอนเกษียณ (มูลค่าเงินวันนี้) P10 ฿4,848,040.33 · P50 ฿8,418,175.56 · P90 ฿15,488,535.93<br>ถ้าผลตอบแทนคงที่ตามค่าเฉลี่ยทุกปี เงินหมดที่อายุ 85<br><br>
   <div class="pc-tip-ex">โมเดล</div>
-  รายปี: ผลตอบแทนปีละครั้งแบบ lognormal (ค่าเฉลี่ยเลขคณิต = ที่กรอก, SD = ความผันผวนที่กรอก) · ก่อนเกษียณ: เงิน × (1+ผลตอบแทน) + เงินออมสิ้นปี · หลังเกษียณ: ถอนต้นปีตามค่าใช้จ่ายที่ปรับเงินเฟ้อ (หักรายได้อื่น) แล้วที่เหลือโตตามผลตอบแทน · "เงินพอ" = เงินไม่ติดลบหลังถอนทุกปีจนถึงอายุที่วางแผน<br><br>
+  รายปี: ผลตอบแทนปีละครั้งแบบ lognormal (ค่าเฉลี่ยเลขคณิต = ที่กรอก, SD = ความผันผวนที่กรอก) · ก่อนเกษียณ: เงิน × (1+ผลตอบแทน) + เงินออมสิ้นปี · ตั้งแต่ปีเกษียณถึงปีก่อนอายุสิ้นสุดแผน ถอนต้นปีแล้วนำเงินที่เหลือไปลงทุน · "เงินพอ" = เงินไม่ติดลบหลังถอนทุกปีจนถึงอายุที่วางแผน<br>
+  ก่อนเริ่มรับรายได้ ถอนเต็มค่าใช้จ่ายที่ปรับตามเงินเฟ้อทุกปี ตั้งแต่ปีที่เริ่มรับ ให้หักรายได้ออกจากค่าใช้จ่ายก่อนถอน โดยแบบ “จ่ายคงที่” ใช้จำนวนบาทที่กรอกเท่ากันทุกปี ส่วนแบบ “ปรับตามเงินเฟ้อ” ใช้มูลค่าเงินวันนี้และปรับตามเงินเฟ้อตั้งแต่วันนี้จนถึงปีที่รับ<br><br>
   <div class="pc-tip-ex">⚠️ ข้อจำกัด</div>
-  ผลตอบแทนแต่ละปีเป็นอิสระต่อกัน (ไม่มีวัฏจักรตลาดหรือความสัมพันธ์กับเงินเฟ้อ) · เงินเฟ้อและรายได้อื่นคงที่ · ไม่รวมภาษี ค่าธรรมเนียม ค่ารักษาพยาบาลที่สูงขึ้นตามอายุ หรือการขายทรัพย์สินอื่น · ตัวเลขที่ได้เป็นผลของสมมติฐานที่กรอก ไม่ใช่การพยากรณ์ — ควรลองหลายชุดสมมติฐาน
+  กำหนดอายุเริ่มรับและรูปแบบรายได้ได้อย่างละหนึ่งค่า หากเริ่มรับเมื่อถึงอายุสิ้นสุดแผนหรือหลังจากนั้น จะไม่นับรายได้นี้ในแผน · ถ้ามีทั้งรายได้จ่ายคงที่และรายได้ที่ปรับตามเงินเฟ้อ ให้เลือก “จ่ายคงที่” เพื่อเผื่อไว้ก่อน · ถ้ารายได้เกินค่าใช้จ่าย ระบบจะไม่ถอนเงินและไม่นำส่วนเกินไปลงทุนเพิ่ม<br>
+  ผลตอบแทนแต่ละปีเป็นอิสระต่อกัน (ไม่มีวัฏจักรตลาดหรือความสัมพันธ์กับเงินเฟ้อ) · อัตราเงินเฟ้อคงที่ · ไม่รวมภาษี ค่าธรรมเนียม ค่ารักษาพยาบาลที่สูงขึ้นตามอายุ หรือการขายทรัพย์สินอื่น · ตัวเลขที่ได้เป็นผลของสมมติฐานที่กรอก ไม่ใช่การพยากรณ์ — ควรลองหลายชุดสมมติฐาน
 </div>
 </div>
 </div>
@@ -3145,7 +3178,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
   <div class="pc-tip-title">📌 ใช้เมื่อไร?</div>
   ดูว่าเงินสดจะหมดเมื่อไหร่ และต้องลดรายจ่าย/เพิ่มรายรับเท่าไหร่เพื่อให้อยู่ถึงรอบระดมทุนหรือจุดคุ้มทุน<br><br>
   <div class="pc-tip-ex">ตัวอย่าง</div>
-  เงินสด ฿3,000,000 · รับ ฿200,000/เดือน · จ่าย ฿500,000/เดือน<br>→ <b class="pc-ans">Net Burn ฿300,000/เดือน · Runway 10.0 เดือน</b> (ถ้ารายรับโต 5% และรายจ่ายโต 2% ต่อเดือน → 10.1 เดือน) · อยากอยู่ได้ 18 เดือนต้องลดเงินสดสุทธิที่เผาลง ฿133,333/เดือน<br><br>
+  เงินสด ฿3,000,000 · รับ ฿200,000/เดือน · จ่าย ฿500,000/เดือน<br>→ <b class="pc-ans">Net Burn ฿300,000/เดือน · Runway 10.0 เดือน</b> (ถ้ารายรับโต 5% และรายจ่ายโต 2% ต่อเดือน → 10.1 เดือน) · กรณีรับจ่ายคงที่ หากต้องการให้อยู่ได้ 18 เดือน ต้องลดเงินสดสุทธิที่เผาลง ฿133,333.33/เดือน<br><br>
   <div class="pc-tip-ex">วิธีคิด</div>
   Net Burn = เงินสดจ่าย − เงินสดรับ ต่อเดือน · Runway = เงินสด ÷ Net Burn (กรณีคงที่) · กรณีมีอัตราโต: จำลองรายเดือน รายรับ/จ่ายเดือนที่ t = ค่าเริ่มต้น × (1+อัตราโต)^(t−1) จนเงินสดติดลบ<br><br>
   <div class="pc-tip-ex">⚠️ หมายเหตุ</div>
@@ -3182,8 +3215,8 @@ tr.dl-best td{color:var(--green);font-weight:700}
   <div class="pc-tip-ex">ตัวอย่าง 2 — เทียบ</div>
   จ่ายขั้นต่ำ vs จ่ายคงที่ ฿8k/เดือน (เท่างวดขั้นต่ำงวดแรก)<br>
   → <b class="pc-ans">ขั้นต่ำ 54 เดือน ดอก ~฿19,382 vs ฿8k คงที่ 14 เดือน ดอก ~฿10,130 — ประหยัดดอก ~฿9,250 และเวลา ~3.3 ปี</b><br><br>
-  <div class="pc-tip-ex">ℹ️ กฎ ธปท. (ข้อมูล ณ ต.ค. 2569 — ตรวจสอบกับธนาคารผู้ออกบัตรอีกครั้ง)</div>
-  อัตราชำระขั้นต่ำ <b>8%</b> ของยอดตามใบแจ้งหนี้ มาตรการผ่อนปรนถึง 31 ธ.ค. 2569 (อัตราปกติคือ 10%) และเพดานดอกเบี้ยบัตรเครดิต <b>16%/ปี</b> — ขั้นต่ำต่ำสุดเป็นบาทขึ้นกับแต่ละธนาคาร ถ้าเลยปี 2569 ให้ลองกรอก 10%<br><br>
+  <div class="pc-tip-ex">ℹ️ กฎ ธปท. (ข้อมูล ณ ธ.ค. 2569 — ตรวจสอบกับธนาคารผู้ออกบัตรอีกครั้ง)</div>
+  ผู้ออกบัตรกำหนดอัตราชำระขั้นต่ำได้ไม่ต่ำกว่า <b>8%</b> ของยอดตามใบแจ้งหนี้ ตามมาตรการผ่อนปรนถึง 31 ธ.ค. 2571 (อัตราปกติคือ 10%) บัตรของคุณอาจใช้อัตราสูงกว่า 8% ให้ดูในใบแจ้งหนี้ และเพดานดอกเบี้ยบัตรเครดิต <b>16%/ปี</b> — ช่อง "ขั้นต่ำต่ำสุด (฿)" ให้กรอกยอดขั้นต่ำคงที่ที่บัตรกำหนด (เช่น ฿500) ไม่ใช่ยอดขั้นต่ำที่ต้องจ่ายของงวดนี้ ถ้าเว้นว่าง จำนวนเดือนที่แสดงเป็นค่าประมาณ<br><br>
   <div class="pc-tip-ex">💡 กลยุทธ์ชำระหนี้</div>
   <b>Avalanche</b>: จ่ายหนี้ดอกสูงก่อน — ประหยัดดอกได้มากที่สุด<br>
   <b>Snowball</b>: จ่ายหนี้ยอดน้อยก่อน — จิตวิทยาดี เห็นผลเร็ว<br>
@@ -3323,7 +3356,9 @@ tr.dl-best td{color:var(--green);font-weight:700}
       <div class="fg"><label>ค่าธุรกรรม/ชำระเงิน (% ของราคาขาย)</label><div class="iw sfx"><input type="number" id="plt-pay" step="0.01" min="0" placeholder="ตามที่แพลตฟอร์มแจ้ง (0 = ไม่มี)"><span class="isfx">%</span></div></div>
       <div class="fg"><label>ค่าโฆษณา/โปรแกรมอื่น (% ของราคาขาย) <span style="color:var(--text3);font-size:.78rem">ว่าง = 0</span></label><div class="iw sfx"><input type="number" id="plt-ads" step="0.01" min="0" placeholder="เช่น ค่าโฆษณา คูปองร้าน"><span class="isfx">%</span></div></div>
       <div class="fg"><label>VAT</label>
-        <select id="plt-v" data-default="0"><option value="0" selected>ไม่จด VAT</option><option value="7">จด VAT — ราคาขายรวม VAT 7% แล้ว</option></select>
+        <select id="plt-v" onchange="$('plt-res').style.display='none'" data-default="0"><option value="0" selected>ไม่จด VAT</option><option value="7">จด VAT — ราคาขายรวม VAT แล้ว</option></select>
+      </div>
+      <div class="fg"><label for="plt-vat">อัตรา VAT เมื่อจด VAT (%) <span style="color:var(--text3)">7% ใช้ถึง 30 ก.ย. 2570</span></label><div class="iw sfx"><input type="number" id="plt-vat" step="any" min="0" max="100" value="7" placeholder="ว่าง = 7" oninput="$('plt-res').style.display='none'"><span class="isfx">%</span></div>
       </div>
       <div class="fg"><label>กำหนดกำไรที่ต้องการเป็น</label>
         <select id="plt-gm" data-default="0" onchange="pltMode()"><option value="amt" selected>บาทต่อชิ้น</option><option value="margin">% ของราคาขาย (margin)</option><option value="markup">% ของต้นทุนสินค้า (markup)</option></select>
@@ -3396,7 +3431,9 @@ tr.dl-best td{color:var(--green);font-weight:700}
         <div class="fg"><label>ผลผลิตต่อ kWp ต่อปี (kWh) <span style="color:var(--text3);font-size:.78rem">ค่าประมาณ — ถามผู้ติดตั้ง</span></label><input type="number" id="elc-yld" step="any" min="0" placeholder="" value="1400"></div>
         <div class="fg"><label>ใช้ไฟจากโซลาร์เองกี่ % ของที่ผลิต <span style="color:var(--text3);font-size:.78rem">ที่เหลือขายคืน/ทิ้ง</span></label><div class="iw sfx"><input type="number" id="elc-self" step="any" min="0" placeholder="" value="70"><span class="isfx">%</span></div></div>
         <div class="fg"><label>ค่าไฟที่ประหยัดได้ต่อหน่วย (฿/kWh)</label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="elc-r2" step="0.01" min="0" placeholder="เช่น 4.5"></div></div>
-        <div class="fg"><label>ราคารับซื้อส่วนเกิน (฿/kWh) <span style="color:var(--text3);font-size:.78rem">0 = ไม่ได้ขายคืน</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="elc-sell" step="0.01" min="0" placeholder="" value="0"></div></div>
+        <div class="fg"><label>ราคารับซื้อส่วนเกิน (฿/kWh) <span style="color:var(--text3);font-size:.78rem">0 = ไม่ขาย · รอบ 2.20 บาท/หน่วย ลงทะเบียนถึง 31 มี.ค. 2570</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="elc-sell" step="0.01" min="0" placeholder="" value="0"></div></div>
+        <div class="fg"><label for="elc-cap">เพดานรับซื้อ (หน่วย/เดือน) <span style="color:var(--text3);font-size:.78rem">ว่าง = 700 · 0 = ไม่ขาย</span></label><input type="number" id="elc-cap" step="any" min="0" value="700" oninput="$('elc-resb').style.display='none'"></div>
+        <div class="fg"><label for="elc-term">ระยะสัญญารับซื้อ (ปี) <span style="color:var(--text3);font-size:.78rem">จำนวนเต็ม 0–40 · ว่าง = 20 · 0 = ไม่ขาย</span></label><input type="number" id="elc-term" step="1" min="0" max="40" value="20" oninput="$('elc-resb').style.display='none'"></div>
         <div class="fg"><label>แผงเสื่อมประสิทธิภาพต่อปี</label><div class="iw sfx"><input type="number" id="elc-deg" step="any" min="0" placeholder="" value="0.5"><span class="isfx">%</span></div></div>
         <div class="fg"><label>ค่าไฟขึ้นต่อปี <span style="color:var(--text3);font-size:.78rem">0 = ไม่ขึ้น</span></label><div class="iw sfx"><input type="number" id="elc-esc" step="any" min="0" placeholder="" value="0"><span class="isfx">%</span></div></div>
         <div class="fg"><label>ค่าบำรุงรักษาต่อปี <span style="color:var(--text3);font-size:.78rem">0 = ไม่มี</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="elc-mnt" step="0.01" min="0" placeholder="" value="0"></div></div>
@@ -3404,7 +3441,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
       </div>
       <div class="btn-row"><button class="btn btn-p" type="button" onclick="calcELS()">คำนวณการคืนทุน</button><button class="btn btn-s" type="button" onclick="elcReset()">ล้างค่า</button></div>
       <div class="rbox" id="elc-resb"><div class="rgrid">
-        <div class="ri"><div class="rl">คืนทุนใน</div><div class="rv g" id="elc-pay">—</div></div>
+        <div class="ri"><div class="rl">คืนทุนครั้งแรก</div><div class="rv g" id="elc-pay">—</div></div>
         <div class="ri"><div class="rl">ประหยัดสุทธิปีแรก</div><div class="rv a" id="elc-f1">—</div></div>
         <div class="ri"><div class="rl">กำไรสุทธิตลอดอายุ (หลังหักค่าติดตั้ง)</div><div class="rv o" id="elc-gain">—</div></div>
         <div class="ri"><div class="rl">ต้นทุนไฟโซลาร์ตลอดอายุ</div><div class="rv" id="elc-lc">—</div></div>
@@ -3420,12 +3457,15 @@ tr.dl-best td{color:var(--green);font-weight:700}
   → <b class="pc-ans">แอร์ 288 หน่วย ฿1,296/เดือน · ตู้เย็น 72 หน่วย ฿324/เดือน · รวม ฿1,620/เดือน (฿19,440/ปี)</b>
   <br><br>
   <div class="pc-tip-ex">ตัวอย่าง 2 — โซลาร์ 5 kWp ค่าติดตั้ง ฿150,000</div>
-  ผลผลิต 1,400 kWh/kWp/ปี · ใช้เอง 70% · ค่าไฟ ฿4.5 · รับซื้อส่วนเกิน ฿2.2 · เสื่อม 0.5%/ปี · บำรุงรักษา ฿1,000/ปี · 25 ปี<br>
-  → <b class="pc-ans">ประหยัดสุทธิปีแรก ฿25,670 · คืนทุนใน 5.9 ปี (~71 เดือน) · กำไรสุทธิตลอดอายุ ฿453,237 · ต้นทุนไฟโซลาร์ ฿1.06/หน่วย</b><br><br>
-  <span style="color:var(--text3)">วิธีคิด: หน่วย/เดือน = วัตต์ × จำนวนเครื่อง × ชม./วัน × วัน/เดือน ÷ 1,000 · โซลาร์: ปีที่ t ผลิต = kWp × ผลผลิต × (1−เสื่อม)^(t−1) · ประหยัด = ผลิต × (ใช้เอง% × ค่าไฟ + ส่วนที่เหลือ × ราคารับซื้อ) − ค่าบำรุงรักษา · คืนทุน = ปีที่ผลสะสมถึงค่าติดตั้ง (สอดแทรกเป็นเศษปี)</span><br><br>
+  ผลผลิต 1,400 kWh/kWp/ปี · ใช้เอง 70% · ค่าไฟคงที่ ฿4.50 · ขายส่วนเกิน ฿2.20/หน่วย ไม่เกิน 700 หน่วย/เดือน นาน 20 ปี · เสื่อม 0.5%/ปี · บำรุงรักษา ฿1,000/ปี · นับอายุแผง 25 ปี<br>
+  → <b class="pc-ans">ประหยัดสุทธิปีแรก ฿25,670.00 · คืนทุนครั้งแรก 5.9 ปี (~71 เดือน) · กำไรสุทธิตลอดอายุ ฿432,548.64 · ต้นทุนไฟโซลาร์ ฿1.06/หน่วย</b><br><br>
+  <span style="color:var(--text3)">หน่วย/เดือน = วัตต์ × จำนวนเครื่อง × ชม./วัน × วัน/เดือน ÷ 1,000<br>
+  โซลาร์ปีที่ t ผลิต = kWp × ผลผลิต × (1−เสื่อม)^(t−1) · ระหว่างสัญญา ขายได้เท่ากับค่าที่น้อยกว่าระหว่างไฟส่วนเกิน (ผลิต × สัดส่วนที่ไม่ได้ใช้เอง) กับเพดานรายเดือน × 12 หลังหมดสัญญาไม่มีรายได้ขายไฟ<br>
+  ประหยัดสุทธิ = ไฟที่ใช้เอง × ค่าไฟปีนั้น + หน่วยที่ขายได้ × ราคารับซื้อ − ค่าบำรุงรักษา · คืนทุนครั้งแรกเมื่อยอดสะสมถึงค่าติดตั้ง (คำนวณเป็นเศษปี) หากปีต่อ ๆ ไปประหยัดสุทธิติดลบ ยอดสะสมอาจกลับมาต่ำกว่าค่าติดตั้งได้</span><br><br>
   <div class="pc-tip-ex">⚠️ หมายเหตุ</div>
   <span style="color:var(--text3)">• เครื่องนี้ <b>ไม่มีอัตราค่าไฟของ กฟน./กฟภ. อยู่ในตัว</b> (อัตราก้าวหน้า + ค่า Ft เปลี่ยนตามช่วง) ให้กรอกค่าเฉลี่ยจากบิลเอง<br>
-  • ค่าผลผลิต 1,400 kWh/kWp/ปี เป็นค่าตั้งต้นโดยประมาณ ผลจริงขึ้นกับทิศ มุมเอียง เงาบัง และพื้นที่ — ใช้ตัวเลขจากใบเสนอราคาของผู้ติดตั้ง<br>
+  • โปรแกรมคำนวณรายปี จึงใช้เพดานรายเดือนแบบเฉลี่ย เดือนที่ผลิตมากอาจขายได้น้อยกว่านี้ โปรดตรวจราคา เพดาน และระยะรับซื้อในสัญญาของคุณ<br>
+      • ค่าผลผลิต 1,400 kWh/kWp/ปี เป็นค่าตั้งต้นโดยประมาณ ผลจริงขึ้นกับทิศ มุมเอียง เงาบัง และพื้นที่ — ใช้ตัวเลขจากใบเสนอราคาของผู้ติดตั้ง<br>
   • ไม่รวมค่าเปลี่ยนอินเวอร์เตอร์กลางอายุ (ใส่เฉลี่ยรวมไว้ใน "ค่าบำรุงรักษาต่อปี"), ภาษี, ดอกเบี้ยเงินกู้ หรือเงินที่เสียโอกาสถ้าเอาไปลงทุนอย่างอื่น · เครื่องใช้ไฟฟ้าที่ไม่ได้กินไฟคงที่ (ตู้เย็น แอร์อินเวอร์เตอร์) ให้ใส่ชั่วโมงเทียบเท่าที่กินไฟเต็มกำลังเอง</span>
 </div>
 </div>
@@ -3798,7 +3838,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
   ซื้อของชิ้นใหญ่ที่ใช้ซ้ำ (จักรยาน เครื่องชงกาแฟ เครื่องออกกำลังกาย สมาชิกรายปี) แล้วสงสัยว่าซื้อดีกว่าเช่า/จ่ายรายครั้งไหม<br><br>
   <div class="pc-tip-ex">ตัวอย่าง — จักรยาน</div>
   ซื้อ ฿12,000 · ขายต่อ ฿3,000 · บำรุงรักษา ฿500/ปี · ใช้ 5 ปี ปีละ 100 ครั้ง · เทียบกับเช่าครั้งละ ฿50<br>
-  → <b class="pc-ans">ต้นทุน ฿11,500 / 500 ครั้ง = ฿23 ต่อครั้ง · ต้องใช้ ≥ 230 ครั้งถึงจะถูกกว่าเช่า → คุ้ม ประหยัด ฿13,500</b><br><br>
+  → <b class="pc-ans">ต้นทุน ฿11,500 / 500 ครั้ง = ฿23 ต่อครั้ง · ต้องใช้ ≥ 230 ครั้งถึงจะไม่แพงกว่าเช่า → คุ้ม ประหยัด ฿13,500</b><br><br>
   <span style="color:var(--text3)">ค่าบำรุงรักษาถือว่าเท่ากันทุกปี และไม่ขึ้นกับจำนวนครั้ง · ไม่คิดดอกเบี้ยของเงินที่จ่ายไปก่อน · ตัวเลขคุ้ม/ไม่คุ้มขึ้นกับว่าใช้จริงตามที่ตั้งใจไหม (ของที่ซื้อแล้วไม่ได้ใช้ ไม่คุ้มทุกกรณี)</span>
 </div>
 </div>
@@ -4006,7 +4046,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
   <div class="pc-row">
     <div class="card pc-calc">
       <div class="pc-num">3</div>
-      <div class="pc-head">% การเปลี่ยนแปลง <span class="pc-formula">((Y−X)/X) × 100</span></div>
+      <div class="pc-head">% การเปลี่ยนแปลง <span class="pc-formula" style="font-family:Sarabun,sans-serif">((Y−X)/|X|) × 100</span></div>
       <div class="pc-desc">เพิ่มขึ้น / ลดลง กี่ %?</div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
         <div class="fg" style="flex:1;min-width:90px;margin:0"><label style="font-size:.75rem;color:#4a5268">ค่าเดิม (X)</label><input type="number" id="pc3-x" placeholder="ค่าเดิม"></div>
@@ -4200,7 +4240,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
   <div class="pc-row">
     <div class="card pc-calc">
       <div class="pc-num" style="background:#0dd3bb;color:#0b0d13">9</div>
-      <div class="pc-head">YoY / MoM Growth <span class="pc-formula">(ปัจจุบัน − ก่อนหน้า) ÷ ก่อนหน้า × 100</span></div>
+      <div class="pc-head">YoY / MoM Growth <span class="pc-formula" style="font-family:Sarabun,sans-serif">(ปัจจุบัน − X) ÷ |X| × 100 โดย X = งวดก่อนหน้า</span></div>
       <div class="pc-desc">เติบโตเทียบปีก่อน / เดือนก่อน กี่ %?</div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
         <div class="fg" style="flex:1;min-width:90px;margin:0"><label style="font-size:.75rem;color:#4a5268">งวดก่อนหน้า</label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="pb9-p" placeholder="ปีก่อน / เดือนก่อน"></div></div>
@@ -4889,7 +4929,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
       <div class="fg"><label>อัตราภาษี (%) <span style="color:#4a5268">WHT Rate</span></label><div class="iw sfx"><input type="number" id="wht-rate" placeholder="ว่าง = ตามประเภทที่เลือก" step="0.5" min="0" max="100"><span class="isfx">%</span></div></div>
       <div class="fg"><label>VAT (%) <span style="color:#4a5268">ถ้ามี — WHT คิดจากยอดก่อน VAT</span></label><div class="iw sfx"><input type="number" id="wht-vatr" placeholder="เช่น 7 (ว่าง = ไม่มี VAT)" step="0.1" min="0"><span class="isfx">%</span></div></div>
       <div class="fg"><label>แบบฟอร์ม <span style="color:#4a5268">Form Type</span></label>
-        <select id="wht-form" data-default="1">
+        <select id="wht-form" data-default="1" onchange="delete this.dataset.auto;this.dataset.manual='1'">
           <option value="ภ.ง.ด.2">ภ.ง.ด.2 — ดอกเบี้ย/ปันผล ที่จ่ายให้บุคคลธรรมดา</option>
           <option value="ภ.ง.ด.3" selected>ภ.ง.ด.3 — บุคคลธรรมดา</option>
           <option value="ภ.ง.ด.53">ภ.ง.ด.53 — นิติบุคคล</option>
@@ -4919,6 +4959,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
     ค่าโฆษณา: <b class="pc-ans">2%</b> | ค่าขนส่ง: <b class="pc-ans">1%</b><br>
     ดอกเบี้ย (บุคคลธรรมดา): <b class="pc-ans">15%</b> (ผู้รับอื่นขึ้นกับประเภท — ตรวจกับสรรพากร)<br>
     เงินปันผล: <b class="pc-ans">10%</b><br>
+    หากนำส่งผ่าน e-Withholding Tax ตาม ม.3 ปัณรส สำหรับค่าบริการ/จ้างทำของ ค่าโฆษณา ค่าเช่า หรือค่าวิชาชีพอิสระที่เข้าเงื่อนไขและจ่ายถึง 31 ธ.ค. 2570 ให้กรอกอัตรา 1% ทับหลังเลือกประเภท<br>
     ฐานภาษี = ยอด<b>ก่อน</b> VAT เสมอ (ยอดโอน = ยอด + VAT − WHT)<br><br>
     <div class="pc-tip-ex">ตัวอย่าง</div>
     ค่าจ้างออกแบบ ฿50,000<br>
@@ -4948,10 +4989,10 @@ tr.dl-best td{color:var(--green);font-weight:700}
           <option value="married">สมรส — คู่สมรสไม่มีเงินได้ (+60,000)</option>
         </select>
       </div>
-      <div class="fg"><label>จำนวนบุตร <span style="color:#4a5268">30,000/คน (ชอบด้วยกฎหมาย อายุ ≤20 ปี หรือศึกษา ≤25 ปี)</span></label><input type="number" id="pr-child" min="0" step="1" placeholder="เช่น 2"></div>
-      <div class="fg"><label>บุตรคนที่ 2+ ที่เกิดตั้งแต่ปี 2561 (คน) <span style="color:#4a5268">+30,000/คน</span></label><input type="number" id="pr-child61" min="0" step="1" placeholder="เช่น 1"></div>
-      <div class="fg"><label>ลดหย่อนอื่น ๆ (บาท/ปี) <span style="color:#4a5268">ประกัน, RMF/SSF, ดอกเบี้ยบ้าน ฯลฯ</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="pr-extra" placeholder="เช่น 50000"></div></div>
-      <div class="fg"><label>เพดานลดหย่อนประกันสังคม (บาท/ปี) <span style="color:#4a5268">ว่าง = 9,000 · 0 = ไม่ลดหย่อน</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="pr-ssocap" min="0" value="9000" placeholder="9000"></div></div>
+      <div class="fg"><label>จำนวนบุตรที่ใช้สิทธิ <span style="color:#4a5268">30,000/คน (ชอบด้วยกฎหมาย อายุ ≤20 ปี หรือศึกษา ≤25 ปี)</span></label><input type="number" id="pr-child" min="0" step="1" placeholder="เช่น 2"></div>
+      <div class="fg"><label>บุตรที่ได้สิทธิเพิ่ม <span style="color:#4a5268">คนที่ 2 ขึ้นไป เกิดตั้งแต่ปี 2561 เพิ่ม 30,000/คน · นับลำดับรวมคนที่หมดสิทธิแล้ว</span></label><input type="number" id="pr-child61" min="0" step="1" placeholder="เช่น 1"></div>
+      <div class="fg"><label>ลดหย่อนอื่น ๆ (บาท/ปี) <span style="color:#4a5268">ประกัน, RMF, ดอกเบี้ยบ้าน ฯลฯ</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="pr-extra" placeholder="เช่น 50000"></div></div>
+      <div class="fg"><label>เพดานลดหย่อนประกันสังคม (บาท/ปี) <span style="color:#4a5268">ว่าง = ยอดสมทบที่คำนวณตามปี · 0 = ไม่ลดหย่อน</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="pr-ssocap" min="0" placeholder="อัตโนมัติตามปี"></div></div>
       <div class="fg"><label>ปีที่ใช้กำหนดเพดานค่าจ้างประกันสังคม <span style="color:#4a5268">พ.ศ. หรือ ค.ศ. · ว่าง = ปีปัจจุบันของเครื่อง</span></label><input type="number" id="pr-year" step="1" placeholder="เช่น 2572"></div>
     </div>
     <div class="btn-row"><button class="btn btn-p" onclick="calcPayroll()">คำนวณ</button><button class="btn btn-s" onclick="resetFields('pr')">ล้างค่า</button></div>
@@ -4981,13 +5022,13 @@ tr.dl-best td{color:var(--green);font-weight:700}
     ปรับเป็น ฿20,000 (พ.ศ. 2572) และ ฿23,000 (พ.ศ. 2575) — ตรวจประกาศ สปส. อีกครั้ง<br>
     เลือกเพดานตามช่อง "ปีที่ใช้กำหนดเพดาน" (ว่าง = ปีปัจจุบันของเครื่อง ; ก่อน พ.ศ. 2569 ใช้ ฿15,000) และปัดเงินสมทบเป็นบาทเต็ม/เดือน<br>
     ช่องปีมีผลเฉพาะเพดานประกันสังคม — ขั้นภาษีและค่าลดหย่อนเป็นของปัจจุบัน<br><br>
-  <div class="pc-tip-ex">ตัวอย่าง: เงินเดือน ฿50,000 โสด</div>
+  <div class="pc-tip-ex">ตัวอย่าง: เงินเดือน ฿50,000 โสด ปี 2569</div>
   รายได้/ปี = ฿600,000<br>
-  SSO จ่ายจริง ฿10,500 (ลดหย่อนภาษีได้ไม่เกิน ฿9,000) + ค่าใช้จ่าย ฿100,000 + ลดหย่อน ฿60,000<br>
-  เงินได้สุทธิ ≈ ฿431,000 → ภาษี <b class="pc-ans">฿20,600/ปี</b><br>
-  สุทธิ/เดือน ≈ <b class="pc-ans">฿47,408</b> (เฉลี่ย ไม่รวมกองทุนสำรองเลี้ยงชีพ)<br><br>
+  SSO จ่ายจริง ฿10,500 (ลดหย่อนได้เต็มจำนวน) + ค่าใช้จ่าย ฿100,000 + ลดหย่อน ฿60,000<br>
+  เงินได้สุทธิ = ฿429,500 → ภาษี <b class="pc-ans">฿20,450/ปี</b><br>
+  สุทธิ/เดือน ≈ <b class="pc-ans">฿47,420.83</b> (เฉลี่ย ไม่รวมกองทุนสำรองเลี้ยงชีพ)<br><br>
   <div class="pc-tip-ex">💡 ลดหย่อนที่ใส่เพิ่มได้</div>
-  ประกันชีวิต สูงสุด ฿100,000 | RMF/SSF สูงสุด 30% รายได้<br>
+  ประกันชีวิต สูงสุด ฿100,000 | RMF สูงสุด 30% รายได้<br>
   บิดามารดา ฿30,000/คน | ดอกเบี้ยบ้าน สูงสุด ฿100,000
   </div>
   </div>
@@ -5195,7 +5236,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
     ตัวเลขชัดเจน = ปิดดีลง่ายขึ้น!<br><br>
     <div class="pc-tip-ex">แบบระมัดระวัง — ใช้กำไรส่วนเพิ่มและคิดลด</div>
     ลงทุน ฿500K ประหยัด ฿500K/ปี + รายได้เพิ่ม ฿1M/ปี ที่มีกำไรส่วนเพิ่ม 20% · 3 ปี · คิดลด 10%<br>
-    → ผลประโยชน์ <b class="pc-ans">฿700,000/ปี</b> · ROI 3 ปี (คิดลด) <b class="pc-ans">248.16%</b> · NPV <b class="pc-ans">฿1,240,796</b> · คืนทุน (คิดลด) <b class="pc-ans">9.43 เดือน</b><br>
+    → ผลประโยชน์ <b class="pc-ans">฿700,000/ปี</b> · ROI 3 ปี (คิดลด) <b class="pc-ans">248.16%</b> · NPV <b class="pc-ans">฿1,240,796</b> · คืนทุน (คิดลด) <b class="pc-ans">9.43 เดือน (เฉลี่ยในปี)</b><br>
     <span style="color:var(--text3)">เมื่อกรอกอัตราคิดลด ROI ทั้งสองช่องเป็นค่าคิดลด (ไม่คิดลด ROI 3 ปี = 320%) และถือว่าผลประโยชน์เข้าปลายปี ; เว้น 2 ช่องใหม่ไว้ = นับรายได้เต็ม 100% และไม่คิดลด (เหมือนเดิม)</span>
   </div>
   </div>
@@ -5246,7 +5287,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
     <div class="pc-tip-ex">เทคนิคการขาย</div>
     เน้นยอดผ่อนรายเดือนให้ดูน้อย<br>
     เทียบกับต้นทุนที่ลูกค้าเคยจ่าย<br>
-    "เพิ่มแค่วันละ ≈ ฿391 ก็ได้ของแล้ว!" (฿11,745÷30วัน)<br><br>
+    "เพิ่มแค่วันละ ≈ ฿391.50 ก็ได้ของแล้ว!" (฿11,745÷30วัน)<br><br>
   <div class="pc-tip-ex">⚠️ Effective vs Flat Rate</div>
   ค่าเริ่มต้นคือ Effective Rate (ลดต้นลดดอก — ดอกเบี้ยคิดจากเงินต้นคงเหลือ)<br>
   เลือก "Flat Rate" ถ้าใบเสนอระบุอัตราแบบคงที่: ค่างวด = (ยอดกู้ + ยอดกู้ × อัตรา × ปี) ÷ งวด<br>
@@ -5433,12 +5474,12 @@ tr.dl-best td{color:var(--green);font-weight:700}
 
 <!-- ═══════════════════════════════════════════════════
      PAGE: Club VI Graham Formula (VI-2.png)
-     สูตร: V = EPS × (8.5 + 2g) × 2.52 / y
+     สูตร: V = EPS × (8.5 + 2g) × 4.4 / y
      ═══════════════════════════════════════════════════ -->
 <div class="page" id="page-clubvi">
   <div class="page-header">
     <div class="page-title">สูตร Club VI — Graham Growth Formula</div>
-    <div class="page-sub">V = EPS × (8.5 + 2g) × 2.52 / y — สูตรประเมินมูลค่าหุ้นเติบโตของ Benjamin Graham</div>
+    <div class="page-sub">V = EPS × (8.5 + 2g) × 4.4 / y (เมื่อใช้ค่าเริ่มต้น) — สูตรประเมินมูลค่าหุ้นเติบโตของ Benjamin Graham</div>
   </div>
   <div class="pc-row">
   <div class="card pc-calc" style="margin:0">
@@ -5447,7 +5488,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
       <div class="fg"><label>EPS ของหุ้นล่าสุด <span style="color:var(--text3)">Earnings Per Share (บาท)</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="vi-eps" placeholder="เช่น 1.20" step="0.01" style="color:#dde4f0;-webkit-text-fill-color:#dde4f0;background:#181c28"></div></div>
       <div class="fg"><label>อัตราการเติบโต 7-10 ปีหน้า (g) <span style="color:var(--text3)">Expected Growth %</span></label><div class="iw sfx"><input type="number" id="vi-g" placeholder="เช่น 15" step="0.1" style="color:#dde4f0;-webkit-text-fill-color:#dde4f0;background:#181c28"><span class="isfx">%</span></div></div>
       <div class="fg"><label>อัตราดอกเบี้ยของหุ้นกู้ AAA (y) <span style="color:var(--text3)">Corporate Bond Yield AAA %</span></label><div style="display:flex;align-items:center;gap:5px;margin-top:-6px;margin-bottom:10px;flex-wrap:wrap"><span style="font-size:.71rem;color:var(--text3);white-space:nowrap">📎 อ้างอิง:</span><a href="https://www.thaibma.or.th" target="_blank" style="display:inline-flex;align-items:center;gap:3px;background:rgba(79,142,247,.12);border:1px solid rgba(79,142,247,.35);border-radius:20px;padding:2px 9px;font-size:.72rem;color:var(--accent);text-decoration:none;white-space:nowrap;font-weight:600">🇹🇭 ThaiBMA หุ้นกู้</a><a href="https://www.aimc.or.th" target="_blank" style="display:inline-flex;align-items:center;gap:3px;background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.35);border-radius:20px;padding:2px 9px;font-size:.72rem;color:var(--accent);text-decoration:none;white-space:nowrap;font-weight:600">📋 AIMC Fund Info</a></div><div class="iw sfx"><input type="number" id="vi-y" placeholder="เช่น 3.50" step="0.01" style="color:#dde4f0;-webkit-text-fill-color:#dde4f0;background:#181c28"><span class="isfx">%</span></div></div>
-      <div class="fg"><label>ตัวคูณอ้างอิงของสูตร <span style="color:var(--text3)">Reference Yield % — เว้นว่าง = 2.52 (ค่าในสูตรด้านบน)</span></label><div class="iw sfx"><input type="number" id="vi-bond" placeholder="เว้นว่าง = 2.52" step="0.01" style="color:#dde4f0;-webkit-text-fill-color:#dde4f0;background:#181c28"><span class="isfx">%</span></div></div>
+      <div class="fg"><label>ตัวคูณอ้างอิงของสูตร <span style="color:var(--text3)">ผลตอบแทนพันธบัตรรัฐบาล หรือ หุ้นกู้คุณภาพสูง AAA — ค่าเริ่มต้น 4.4%</span></label><div class="iw sfx"><input type="number" id="vi-bond" value="4.4" placeholder="เว้นว่าง = 4.4" step="0.01" style="color:#dde4f0;-webkit-text-fill-color:#dde4f0;background:#181c28"><span class="isfx">%</span></div></div>
     </div>
     <div class="btn-row"><button class="btn btn-p" onclick="calcClubVI()">คำนวณมูลค่า (V)</button><button class="btn btn-s" onclick="resetPage('clubvi')">ล้างค่า</button></div>
     <div class="res-box" id="vi-result" style="display:none">
@@ -5466,14 +5507,16 @@ tr.dl-best td{color:var(--green);font-weight:700}
   <div class="card pc-tip">
     <div class="pc-tip-title">💡 สูตร Graham Growth Formula คืออะไร?</div>
     Benjamin Graham พัฒนาสูตรนี้เพื่อประเมินหุ้นเติบโต:<br><br>
-    <b>V = EPS × (8.5 + 2g) × 2.52 / y</b><br><br>
+    <b>V = EPS × (8.5 + 2g) × 4.4 / y</b><br><br>
     <div class="pc-tip-ex">ความหมายของตัวแปร</div>
     <b>EPS</b> = กำไรต่อหุ้นล่าสุด<br>
     <b>g</b> = อัตราการเติบโตที่คาดหวัง 7-10 ปี<br>
     <b>8.5</b> = P/E ของหุ้นที่ไม่มีการเติบโตเลย<br>
-    <b>2.52</b> = อัตราพันธบัตรรัฐบาล AAA ณ ปีที่ Graham ศึกษา<br>
+    <b>4.4</b> = ค่าเริ่มต้นของตัวคูณอ้างอิงจากผลตอบแทนพันธบัตรรัฐบาล หรือ หุ้นกู้คุณภาพสูง AAA<br>
     <b>y</b> = อัตราดอกเบี้ยหุ้นกู้ AAA ปัจจุบัน<br>
-    <b>ช่องตัวคูณอ้างอิง</b> = เว้นว่างเพื่อใช้ 2.52 (กรอกเฉพาะเมื่อต้องการใช้ค่าอื่นแทน 2.52)<br><br>
+    <b>ช่องตัวคูณอ้างอิง</b> กรอกค่าอื่นแทน 4.4 ได้ หากเว้นว่างจะใช้ 4.4<br><br>
+      <div class="pc-tip-ex">ตัวอย่างเมื่อใช้ค่าเริ่มต้น</div>
+      EPS ฿2, g 10%, y 4% → 2 × (8.5 + 2 × 10) × 4.4 ÷ 4 = <b class="pc-ans">฿62.70 ต่อหุ้น</b><br><br>
     <div class="pc-tip-ex">ข้อควรระวัง</div>
     ⚠️ g ไม่ควรเกิน 20% เพราะยิ่งสูงยิ่ง optimistic เกินจริง<br>
     ⚠️ ใช้ดูเป็น reference เท่านั้น ไม่ใช่คำตอบสุดท้าย<br>
@@ -5486,7 +5529,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
      PAGE: DCF แบบง่าย (VI-3.png)
      สูตร: FCF เติบโต g% 10 ปี → Discount ด้วย K
             Terminal Value = FCF10 × (1+r) / (K-r)
-            มูลค่า = (Σ DCF + TV) / จำนวนหุ้น
+            มูลค่า = (Σ DCF + PV ของ TV − หนี้สุทธิ) / จำนวนหุ้น
      ═══════════════════════════════════════════════════ -->
 <div class="page" id="page-dcfsimple">
   <div class="page-header">
@@ -5503,6 +5546,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
       <div class="fg"><label>จำนวนหุ้นสามัญ <span style="color:var(--text3)">Shares (ล้านหุ้น)</span></label><input type="number" id="ds-shares" placeholder="เช่น 1000" step="0.01" style="color:#dde4f0;-webkit-text-fill-color:#dde4f0;background:#181c28"></div>
       <div class="fg"><label>อัตราเงินเฟ้อ (r) <span style="color:var(--text3)">Terminal Growth Rate %</span></label><div class="iw sfx"><input type="number" id="ds-r" placeholder="เช่น 3" step="0.1" style="color:#dde4f0;-webkit-text-fill-color:#dde4f0;background:#181c28"><span class="isfx">%</span></div></div>
       <div class="fg"><label>Margin of Safety ที่ต้องการ <span style="color:var(--text3)">กำหนดเอง %</span></label><div class="iw sfx"><input type="number" id="ds-mos-custom" placeholder="เช่น 30" step="any" min="0.01" max="99.99" style="color:#dde4f0;-webkit-text-fill-color:#dde4f0;background:#181c28"><span class="isfx">%</span></div></div>
+      <div class="fg"><label for="ds-debt">หนี้สุทธิ <span style="color:var(--text3)">หน่วยล้าน สกุลเดียวกับ FCF (ว่าง = 0)</span></label><input type="number" id="ds-debt" step="any" placeholder="หนี้สินที่มีดอกเบี้ย − เงินสด" style="color:#dde4f0;-webkit-text-fill-color:#dde4f0;background:#181c28"></div>
     </div>
     <div class="btn-row"><button class="btn btn-p" onclick="calcDCFSimple()">คำนวณ DCF</button><button class="btn btn-s" onclick="resetPage('dcfsimple')">ล้างค่า</button></div>
     <div class="res-box" id="ds-result" style="display:none">
@@ -5512,9 +5556,9 @@ tr.dl-best td{color:var(--green);font-weight:700}
       </div>
       <div class="ri"><div class="rl">ผลรวม DCF 10 ปี</div><div class="rv a" id="ds-sumdcf">—</div></div>
       <div class="ri"><div class="rl">มูลค่าปัจจุบันของ CF เป็นอนันต์ (Terminal Value)</div><div class="rv a" id="ds-tv">—</div></div>
-      <div class="ri"><div class="rl" style="font-weight:700">มูลค่าที่แท้จริง (รวม)</div><div class="rv c" id="ds-total">—</div></div>
-      <div class="ri"><div class="rl" style="font-weight:700;color:var(--accent)">มูลค่าที่แท้จริง / หุ้น</div><div class="rv c" id="ds-pershare">—</div></div>
-      <div class="card-title" style="margin-top:14px">Margin of Safety</div>
+      <div class="ri"><div class="rl" style="font-weight:700">มูลค่าผู้ถือหุ้นหลังหักหนี้สุทธิ</div><div class="rv c" id="ds-total">—</div></div>
+      <div class="ri"><div class="rl" style="font-weight:700;color:var(--accent)">มูลค่าต่อหุ้น (สกุลเงินเดียวกับ FCF)</div><div class="rv c" id="ds-pershare">—</div></div>
+      <div class="card-title" style="margin-top:14px">ราคาเมื่อเผื่อ Margin of Safety (สกุลเงินเดียวกับ FCF)</div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;text-align:center;margin-top:6px">
         <div style="background:var(--surf2);border-radius:8px;padding:8px"><div style="font-size:.72rem;color:var(--text3)">MoS 10%</div><div class="rv c" id="ds-mos10">—</div></div>
         <div style="background:var(--surf2);border-radius:8px;padding:8px"><div style="font-size:.72rem;color:var(--text3)">MoS 15%</div><div class="rv c" id="ds-mos15">—</div></div>
@@ -5530,13 +5574,13 @@ tr.dl-best td{color:var(--green);font-weight:700}
     1️⃣ ประมาณ FCF เติบโต g% ต่อปี 10 ปีข้างหน้า<br>
     2️⃣ Discount แต่ละปีกลับมาปัจจุบันด้วย K<br>
     3️⃣ คำนวณ Terminal Value ของ CF ที่เหลือหลังปีที่ 10<br>
-    4️⃣ รวมทั้งหมด ÷ จำนวนหุ้น<br><br>
+    4️⃣ (ผลรวมมูลค่าปัจจุบันทั้งหมด − หนี้สุทธิ) ÷ จำนวนหุ้น<br><br>
     <div class="pc-tip-ex">สูตร Terminal Value</div>
     TV = FCF₁₀ × (1+r) / (K − r)<br>
     แล้ว Discount กลับ: TV / (1+K)¹⁰<br><br>
     <div class="pc-tip-ex">ข้อแนะนำ</div>
     ✅ g ≤ 8% (อนุรักษ์นิยม)<br>
-    ✅ K ควรเท่า ROE 5 ปี หรือ EPS 5 ปีล่าสุด<br>
+    ✅ K คืออัตราคิดลดต่อปี (%) ต้องสูงกว่า r<br>
     ✅ r = อัตราเงินเฟ้อระยะยาว (2-3%)<br>
     ⚠️ เป็นการประมาณการเท่านั้น ใช้ประกอบการตัดสินใจ
   </div>
@@ -5804,13 +5848,13 @@ tr.dl-best td{color:var(--green);font-weight:700}
         </div>
       </div>
       <div class="fg">
-        <label>Threshold เตือน <span style="color:var(--text3)">ถ้าตัวใดเกิน % นี้</span></label>
+        <label>Threshold เตือน <span style="color:var(--text3)">ถ้าตัวใดถึงหรือเกิน % นี้</span></label>
         <div class="iw sfx"><input type="number" id="pf-thresh" value="60" min="1" max="100" step="1" style="color:#dde4f0;-webkit-text-fill-color:#dde4f0;background:#181c28"><span class="isfx">%</span></div>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:2fr 2fr 2fr 1.2fr;gap:6px;margin-bottom:6px;padding:0 2px">
       <div style="font-size:.76rem;color:#7e8ba3;font-weight:600">ชื่อหุ้น</div>
-      <div style="font-size:.76rem;color:#7e8ba3;font-weight:600;text-align:right">ราคาทุน (฿)</div>
+      <div style="font-size:.76rem;color:#7e8ba3;font-weight:600;text-align:right">ต้นทุนรวม (฿)</div>
       <div style="font-size:.76rem;color:#7e8ba3;font-weight:600;text-align:right">มูลค่าปัจจุบัน (฿)</div>
       <div style="font-size:.76rem;color:#7e8ba3;font-weight:600;text-align:center">Target %</div>
     </div>
@@ -5826,10 +5870,10 @@ tr.dl-best td{color:var(--green);font-weight:700}
   </div>
   <div class="pc-tip">
     <div class="pc-tip-title">💡 Portfolio Rebalancing</div>
-    ช่วยบริหารพอร์ตให้สัดส่วนตามที่ต้องการ และเตือนเมื่อหุ้นตัวใดครองพอร์ตเกิน threshold<br><br>
+    ช่วยบริหารพอร์ตให้สัดส่วนตามที่ต้องการ และเตือนเมื่อหุ้นตัวใดมีสัดส่วนถึงหรือเกิน threshold<br><br>
     <b>วิธีใช้</b><br>
     1. ใส่จำนวนหุ้น กด "สร้างตาราง"<br>
-    2. ใส่ชื่อ, ราคาทุน (ไม่บังคับ), มูลค่าปัจจุบัน<br>
+    2. ใส่ชื่อ, ต้นทุนรวม (฿) (ไม่บังคับ), มูลค่าปัจจุบัน<br>
     3. ตั้ง Target % (ผลรวมควร = 100%)<br>
     4. กด "คำนวณ Rebalance"<br><br>
     <div class="pc-tip-ex">ตัวอย่างจากโจทย์</div>
@@ -6065,8 +6109,9 @@ tr.dl-best td{color:var(--green);font-weight:700}
     ปันผล → ซื้อหุ้นเพิ่ม → ได้ปันผลมากขึ้น → ซื้อหุ้นเพิ่มอีก<br><br>
     <div class="pc-tip-ex">ตัวอย่าง</div>
     ราคา ฿50, หุ้น 1,000 หุ้น<br>
-    Yield 5%, โตปีละ 3%<br>
-    ภาษี 10%, เป็นเวลา 10 ปี<br><br>
+    Yield 5%, ปันผลต่อหุ้นและราคาหุ้นโตปีละ 3% ทั้งคู่<br>
+    ภาษี 10%, เป็นเวลา 10 ปี<br>
+      → <b class="pc-ans">มี 1,533.60 หุ้น มูลค่าพอร์ต ฿103,051.58</b><br><br>
     <b>สมการแต่ละปี:</b><br>
     ปันผล = หุ้น × (ราคาเริ่มต้น × yield × (1+โตปันผล)^(ปี−1))<br>
     ราคาสิ้นปี = ราคา × (1 + growth)<br>
@@ -6116,7 +6161,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
     มูลค่าซื้อ = ฿50,000<br>
     ค่าคอม = 50,000 × 0.15% × 1.07 = ฿80.25<br>
     ต้นทุนรวม = ฿50,080.25<br>
-    Break-even ≈ ฿100.32/หุ้น<br><br>
+    Break-even ปัดขึ้นเป็นสตางค์ = ฿100.33/หุ้น<br><br>
     <span style="color:var(--text3)">ใส่ "ค่านายหน้าขั้นต่ำ" และ "ค่าธรรมเนียมอื่น" ได้ถ้าโบรกเกอร์คิดแยก (ค่าเริ่มต้น 0 = ไม่คิด) เช่น ค่าธรรมเนียม ตลท./ชำระราคา/กำกับ (ประมาณ 0.007% รวม — ตรวจอัตราและการคิด VAT จริงกับโบรกเกอร์ของคุณ) ส่วนมากรวมอยู่ในอัตราค่าคอมแล้ว โปรแกรมคิด VAT ให้ทั้งค่าคอมและค่าธรรมเนียมอื่น</span>
   </div>
   </div>
@@ -6174,9 +6219,9 @@ tr.dl-best td{color:var(--green);font-weight:700}
     <div class="pc-tip-ex">ตัวอย่าง</div>
     ซื้อ 3 ครั้ง: ฿10, ฿8, ฿12<br>
     ครั้งละ ฿10,000<br>
-    หุ้น: 1000, 1250, 833 = 3083 หุ้น<br>
+    หุ้น: 1,000 + 1,250 + 833.3333 ≈ 3,083.3333 หุ้น<br>
     ต้นทุน = ฿30,000<br>
-    เฉลี่ย = 30,000÷3,083 = ฿9.73/หุ้น
+    เฉลี่ย ≈ 30,000 ÷ 3,083.3333 ≈ ฿9.73/หุ้น
   </div>
   </div>
 </div>
@@ -6191,7 +6236,8 @@ tr.dl-best td{color:var(--green);font-weight:700}
       <div class="fg"><label>% ความเสี่ยงต่อ Trade <span style="color:var(--text3)">Max Risk %</span></label><div class="iw sfx"><input type="number" id="ps-risk" placeholder="เช่น 2" step="0.01" style="background:#181c28;border:1px solid #2d3350;border-radius:7px;color:#dde4f0;-webkit-text-fill-color:#dde4f0;font-family:'Sarabun',sans-serif;font-size:.83rem;padding:8px 10px;outline:none;width:100%;box-sizing:border-box"><span class="isfx">%</span></div></div>
       <div class="fg"><label>ราคาซื้อ (Entry) <span style="color:var(--text3)">฿</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="ps-entry" placeholder="เช่น 100" step="0.01" style="background:#181c28;border:1px solid #2d3350;border-radius:7px;color:#dde4f0;-webkit-text-fill-color:#dde4f0;font-family:'Sarabun',sans-serif;font-size:.83rem;padding:8px 10px 8px 26px;outline:none;width:100%;box-sizing:border-box"></div></div>
       <div class="fg"><label>ราคา Stop Loss <span style="color:var(--text3)">฿</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="ps-sl" placeholder="เช่น 95" step="0.01" style="background:#181c28;border:1px solid #2d3350;border-radius:7px;color:#dde4f0;-webkit-text-fill-color:#dde4f0;font-family:'Sarabun',sans-serif;font-size:.83rem;padding:8px 10px 8px 26px;outline:none;width:100%;box-sizing:border-box"></div></div>
-      <div class="fg"><label>ค่าคอม <span style="color:var(--text3)">% ต่อฝั่ง (คิดทั้งซื้อและขาย ; โปรแกรมบวก VAT 7% ให้)</span></label><div class="iw sfx"><input type="number" id="ps-comm" placeholder="0.15" value="0.15" step="0.001" style="background:#181c28;border:1px solid #2d3350;border-radius:7px;color:#dde4f0;-webkit-text-fill-color:#dde4f0;font-family:'Sarabun',sans-serif;font-size:.83rem;padding:8px 10px;outline:none;width:100%;box-sizing:border-box"><span class="isfx">%</span></div></div>
+      <div class="fg"><label>ค่าคอม <span style="color:var(--text3)">% ต่อฝั่ง (คิดทั้งซื้อและขาย ก่อน VAT)</span></label><div class="iw sfx"><input type="number" id="ps-comm" placeholder="0.15" value="0.15" step="0.001" style="background:#181c28;border:1px solid #2d3350;border-radius:7px;color:#dde4f0;-webkit-text-fill-color:#dde4f0;font-family:'Sarabun',sans-serif;font-size:.83rem;padding:8px 10px;outline:none;width:100%;box-sizing:border-box"><span class="isfx">%</span></div></div>
+      <div class="fg"><label for="ps-vat">อัตรา VAT ค่าคอม (%) <span style="color:var(--text3)">7% ใช้ถึง 30 ก.ย. 2570</span></label><div class="iw sfx"><input type="number" id="ps-vat" step="any" min="0" max="100" value="7" placeholder="ว่าง = 7" oninput="$('ps-res').style.display='none'"><span class="isfx">%</span></div></div>
     </div>
     <div class="btn-row"><button class="btn btn-p" onclick="calcPosSize()">คำนวณ Position</button><button class="btn btn-s" onclick="resetFields('ps')">ล้างค่า</button></div>
     <div class="rbox" id="ps-res" style="display:none">
@@ -6235,7 +6281,8 @@ tr.dl-best td{color:var(--green);font-weight:700}
       <div class="fg"><label>Stop Loss <span style="color:var(--text3)">฿</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="st-sl" placeholder="เช่น 95" step="0.01" style="background:#181c28;border:1px solid #2d3350;border-radius:7px;color:#dde4f0;-webkit-text-fill-color:#dde4f0;font-family:'Sarabun',sans-serif;font-size:.83rem;padding:8px 10px 8px 26px;outline:none;width:100%;box-sizing:border-box"></div></div>
       <div class="fg"><label>Take Profit <span style="color:var(--text3)">฿</span></label><div class="iw pfx"><span class="ipfx">฿</span><input type="number" id="st-tp" placeholder="เช่น 110" step="0.01" style="background:#181c28;border:1px solid #2d3350;border-radius:7px;color:#dde4f0;-webkit-text-fill-color:#dde4f0;font-family:'Sarabun',sans-serif;font-size:.83rem;padding:8px 10px 8px 26px;outline:none;width:100%;box-sizing:border-box"></div></div>
       <div class="fg"><label>จำนวนหุ้น <span style="color:var(--text3)">ไม่บังคับ</span></label><input type="number" id="st-qty" placeholder="เช่น 1000" step="1" style="background:#181c28;border:1px solid #2d3350;border-radius:7px;color:#dde4f0;-webkit-text-fill-color:#dde4f0;font-family:'Sarabun',sans-serif;font-size:.83rem;padding:8px 10px;outline:none;width:100%;box-sizing:border-box"></div>
-      <div class="fg"><label>ค่าคอม <span style="color:var(--text3)">% ต่อฝั่ง (บวก VAT 7% ให้ ; ใช้เฉพาะยอดรวมหุ้น)</span></label><div class="iw sfx"><input type="number" id="st-comm" placeholder="0.15" value="0.15" step="0.001" style="background:#181c28;border:1px solid #2d3350;border-radius:7px;color:#dde4f0;-webkit-text-fill-color:#dde4f0;font-family:'Sarabun',sans-serif;font-size:.83rem;padding:8px 10px;outline:none;width:100%;box-sizing:border-box"><span class="isfx">%</span></div></div>
+      <div class="fg"><label>ค่าคอม <span style="color:var(--text3)">% ต่อฝั่ง (ก่อน VAT ใช้เฉพาะยอดรวมหุ้น)</span></label><div class="iw sfx"><input type="number" id="st-comm" placeholder="0.15" value="0.15" step="0.001" style="background:#181c28;border:1px solid #2d3350;border-radius:7px;color:#dde4f0;-webkit-text-fill-color:#dde4f0;font-family:'Sarabun',sans-serif;font-size:.83rem;padding:8px 10px;outline:none;width:100%;box-sizing:border-box"><span class="isfx">%</span></div></div>
+      <div class="fg"><label for="st-vat">อัตรา VAT ค่าคอม (%) <span style="color:var(--text3)">7% ใช้ถึง 30 ก.ย. 2570</span></label><div class="iw sfx"><input type="number" id="st-vat" step="any" min="0" max="100" value="7" placeholder="ว่าง = 7" oninput="$('st-res').style.display='none'"><span class="isfx">%</span></div></div>
     </div>
     <div class="btn-row"><button class="btn btn-p" onclick="calcSLTP()">คำนวณ R:R</button><button class="btn btn-s" onclick="resetFields('st')">ล้างค่า</button></div>
     <div class="rbox" id="st-res" style="display:none">
@@ -6259,7 +6306,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
     <b>Win Rate ขั้นต่ำ (ยังไม่รวมค่าคอม):</b><br>
     = 1 ÷ (1 + Reward÷Risk) × 100%<br>
     1 : 1 → ต้องชนะ &gt; 50%<br>
-    1 : 2 → ต้องชนะ &gt; 33%<br>
+    1 : 2 → ต้องชนะ &gt; 33.33%<br>
     1 : 3 → ต้องชนะ &gt; 25%<br><br>
     <b>Long เท่านั้น:</b> SL ต้องต่ำกว่า Entry และ TP ต้องสูงกว่า Entry<br><br>
     <div class="pc-tip-ex">ตัวอย่าง</div>
@@ -6310,7 +6357,7 @@ tr.dl-best td{color:var(--green);font-weight:700}
     01/01/2023: −฿100,000 (ซื้อ)<br>
     01/07/2023: +฿3,000 (ปันผล)<br>
     01/01/2024: +฿115,000 (ขาย)<br>
-    XIRR ≈ 18% ต่อปี
+    XIRR ≈ 18.26% ต่อปี
   </div>
   </div>
 </div>
@@ -6455,6 +6502,13 @@ tr.dl-best td{color:var(--green);font-weight:700}
 
 <script>
 'use strict';
+// WebKit อาจคืนค่าผิดช่องหรือทำให้ select ว่างตั้งแต่ก่อนรันสคริปต์
+// เริ่มจากค่าใน HTML ก่อนตั้งค่าเฉพาะหน้า เช่น ปีภาษีตามวันที่
+document.querySelectorAll('select').forEach(el=>{el.selectedIndex=_selDef(el);});
+document.querySelectorAll('input,textarea').forEach(el=>{
+  if(el.type==='checkbox'||el.type==='radio')el.checked=el.defaultChecked;
+  else if(el.value!==el.defaultValue)el.value=el.defaultValue;
+});
 /* ─── UTILS ─── */
 const $=id=>document.getElementById(id);
 const fN=(n,d=2)=>{
@@ -6474,6 +6528,32 @@ const fBig=n=>{
   return sign+'฿'+fN(abs/u,2)+lbl;
 };
 const fB=n=>{if(isFinite(n)&&Math.abs(n)>=1e18)return fBig(n);const s=fN(n);return s==='—'?'฿—':(s[0]==='-'?'-฿'+s.slice(1):'฿'+s)};
+// จำนวนบาท × ตัวคูณ ÷ ตัวหาร → จำนวนสตางค์เต็ม (BigInt) ส่งตัวตั้งแยกจากอัตราเพื่อไม่เสียเศษก่อนปัด
+function satangUnits(amount,factor,divisor,up){
+  function decimal(x){
+    const [m,e='0']=String(x).toLowerCase().split('e');
+    const [whole,frac='']=m.split('.');
+    return [BigInt(whole+frac),Number(e)-frac.length];
+  }
+  const [a,i]=decimal(amount),[b,j]=decimal(factor),[c,k]=decimal(divisor);
+  if(c<=0n)throw new RangeError('ตัวหารต้องมากกว่า 0');
+  const shift=i+j-k+2;
+  const n=a*b*10n**BigInt(Math.max(0,shift)),d=c*10n**BigInt(Math.max(0,-shift));
+  const q=n/d,r=n%d;
+  if(up)return r>0n?q+1n:q;
+  return 2n*r>=d?q+1n:2n*r<=-d?q-1n:q;
+}
+const roundSatang=(amount,factor=1,divisor=1)=>satangUnits(amount,factor,divisor,false);
+const ceilSatang=(amount,factor=1,divisor=1)=>satangUnits(amount,factor,divisor,true);
+// แปลงค่าที่กรอกเป็นจำนวนเต็มฐานเดียวกันก่อนใช้ S2 กับหลายอัตรา
+function satangScale(values){
+  const parts=values.map(x=>{
+    const [m,e=0]=String(x).split('e');
+    return [BigInt(m.replace('.','')),(m.split('.')[1]||'').length-Number(e)];
+  });
+  const places=Math.max(0,...parts.map(x=>x[1]));
+  return [10n**BigInt(places),...parts.map(([n,k])=>n*10n**BigInt(places-k))];
+}
 const fP=n=>{const s=fN(n,2);return s==='—'?s:s+'%'};
 // วันที่ท้องถิ่น YYYY-MM-DD (toISOString ใช้ UTC ทำให้คลาด 1 วันช่วง 00:00–07:00 เวลาไทย)
 const isoLocal=(d=new Date())=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
@@ -6656,7 +6736,7 @@ function tvmSolve(solveFor) {
   const rVal   = $('tvm-r').value   !== '' ? parseFloat($('tvm-r').value)   : null;
   const nVal   = $('tvm-n').value   !== '' ? parseFloat($('tvm-n').value)   : null;
 
-  let ans, label, dispAns, earDisp = null;
+  let ans, label, dispAns, earDisp = null, solvedRate = null;
 
   const tvmErr = (title, msg) => {
     $('tvm-for').textContent = title;
@@ -6709,6 +6789,7 @@ function tvmSolve(solveFor) {
         tvmErr('อัตราดอกเบี้ย', 'ไม่มีคำตอบ — PV/PMT/FV ต้องมีทั้งเงินออกและเงินเข้า (เครื่องหมายตรงข้ามกัน)');
         return;
       }
+      solvedRate = rPer;
       // EAR ต่อปีจาก rate ต่องวด
       const earRate = (Math.pow(1 + rPer, rateFreq) - 1) * 100;
       if (isEffective) {
@@ -6755,8 +6836,8 @@ function tvmSolve(solveFor) {
 
     // ── Growth Table ──
     try {
-      // อ่านค่าจากช่อง (หลัง Solve แล้ว) เพื่อให้ถูกทั้งกรณี Solve Rate / Solve N ; n2 = จำนวนงวดการจ่าย (ตามความถี่ rateFreq)
-      const r2 = tvmGetPerPeriodRate(parseFloat($('tvm-r').value) || 0, rateFreq, compFreq, isEffective);
+      // เมื่อหา RATE ให้ใช้ค่าต่องวดเต็มก่อนปัดแสดงในช่องอัตรารายปี
+      const r2 = solvedRate ?? tvmGetPerPeriodRate(parseFloat($('tvm-r').value) || 0, rateFreq, compFreq, isEffective);
       const n2 = (parseFloat($('tvm-n').value) || 0) * (rateFreq / nFreq);
       const pv2 = parseFloat($('tvm-pv').value) || 0;
       const fv2 = parseFloat($('tvm-fv').value) || 0;
@@ -6848,6 +6929,10 @@ function roiReset(){
   $('roi-date-row').style.display='none';
   $('roi-res').style.display='none';
 }
+const returnDateMsg='ปีของวันที่ต้องเป็น ค.ศ. 1900–2200 (ถ้าเป็น พ.ศ. ให้ลบ 543)';
+function validReturnDate(d){
+  return d.length===10&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>='1900-01-01'&&d<='2200-12-31';
+}
 function calcROI(){
   const c=v('roi-c'),r=v('roi-r'),useDate=$('roi-use-date').checked;
   const y1=v('roi-y'),m1=v('roi-mo'),d1s=$('roi-d1').value,d2s=$('roi-d2').value;
@@ -6857,6 +6942,7 @@ function calcROI(){
     [r<0,'มูลค่าที่ได้คืนต้องไม่ติดลบ'],
     [!useDate&&(y1<0||m1<0),'ระยะเวลา (ปี/เดือน) ต้องไม่ติดลบ'],
     [useDate&&(!d1s||!d2s),'กรุณาเลือกวันที่เริ่มและวันที่สิ้นสุดให้ครบ (หรือยกเลิกการติ๊กช่วงวันที่)'],
+    [useDate&&(!validReturnDate(d1s)||!validReturnDate(d2s)),returnDateMsg],
     [useDate&&d1s&&d2s&&new Date(d2s)<=new Date(d1s),'วันที่สิ้นสุดต้องอยู่หลังวันที่เริ่ม']
   ]);
   if(bad){vfail('roi-res',bad);return;}
@@ -6943,14 +7029,15 @@ function calcIRR(){
   if(bad){vfail('irr-res',bad);return;}
   const np=npv_(rate,cfs),irr=irr_(cfs)*100;
   if(!isFinite(np)){vfail('irr-res',LOAN_BIG_MSG);return;}
-  $('irr-npv').textContent=fBig(np);$('irr-npv').className='rv '+(np>=0?'g':'r');
+  const acceptsNPV=value=>value>-0.005;
+  $('irr-npv').textContent=fBig(np);$('irr-npv').className='rv '+(acceptsNPV(np)?'g':'r');
   $('irr-irr').textContent=isFinite(irr)?fN(irr,2)+'%':'ไม่พบ IRR (ไม่มีอัตราที่ทำให้ NPV = 0 ในช่วงที่คำนวณได้)';
-  $('irr-ver').innerHTML=np>=0?'<span class="badge bg">✓ ยอมรับ</span>':'<span class="badge br">✗ ปฏิเสธ</span>';
+  $('irr-ver').innerHTML=acceptsNPV(np)?'<span class="badge bg">✓ ยอมรับ</span>':'<span class="badge br">✗ ปฏิเสธ</span>';
   show('irr-res');
   // CF Table
   let h='<div class="twrap" style="margin-top:14px"><div class="tscroll"><table><thead><tr><th>งวด</th><th>Cash Flow</th><th>PV ของ CF</th><th>NPV สะสม</th></tr></thead><tbody>';
   let cumNPV=0;
-  cfs.forEach((cf,i)=>{const pv=cf/Math.pow(1+rate,i);cumNPV+=pv;h+=`<tr><td>${i}</td><td style="color:${cf>=0?'#27c97e':'#ff5470'}">${fB(cf)}</td><td>${fB(pv)}</td><td style="color:${cumNPV>=0?'#27c97e':'#ff5470'};font-weight:600">${fB(cumNPV)}</td></tr>`;});
+  cfs.forEach((cf,i)=>{const pv=cf/Math.pow(1+rate,i);cumNPV+=pv;h+=`<tr><td>${i}</td><td style="color:${cf>=0?'#27c97e':'#ff5470'}">${fB(cf)}</td><td>${fB(pv)}</td><td style="color:${acceptsNPV(cumNPV)?'#27c97e':'#ff5470'};font-weight:600">${fB(cumNPV)}</td></tr>`;});
   h+='</tbody></table></div></div>';
   if(!$('irr-tw')){const d=document.createElement('div');d.id='irr-tw';$('irr-res').appendChild(d);}
   $('irr-tw').innerHTML='<div class="tbl-section"><button class="tbl-toggle" onclick="toggleTbl(this)"><span class="tbl-arrow">&#9662;</span><span class="tbl-lbl">ซ่อนตาราง</span><span style="color:#4a5268;font-weight:400;margin-left:4px">(Cash Flow / NPV)</span></button><div class="tbl-body">'+h+'</div></div>';
@@ -7025,7 +7112,7 @@ function calcR72(){
 /* ─── COLLEGE ─── */
 function calcCollege(){
   const cost=v('col-c'),sv=v('col-s'),yrs=v('col-y'),dur=v('col-d'),inf=v('col-inf')/100,ret=v('col-r')/100;
-  const n=Math.round(yrs*12),yy=n/12,mr=ret/12;
+  const n=Math.floor((yrs*1200+5)/100),yy=n/12,mr=ret/12; // เผื่อ 0.05 เดือน คิดเป็นหน่วย 1/100 เดือนที่ขอบ
   const bad=firstErr([
     [!(cost>0),'กรุณากรอกค่าเล่าเรียนให้มากกว่า 0'],
     [sv<0,'เงินออมปัจจุบันต้องไม่ติดลบ'],
@@ -7097,7 +7184,7 @@ function calcMF(){
 
 /* ─── SAVINGS ─── */
 function calcSav(){
-  const g=v('sv-g'),init=v('sv-i'),t=v('sv-t'),r=v('sv-r')/100,n=Math.round(t*12),mr=r/12;
+  const g=v('sv-g'),init=v('sv-i'),t=v('sv-t'),r=v('sv-r')/100,n=Math.floor((t*1200+5)/100),mr=r/12; // เผื่อ 0.05 เดือนเช่นเดียวกับค่าเรียน
   const bad=firstErr([
     [!(g>0),'กรุณากรอกเป้าหมายให้มากกว่า 0'],
     [init<0,'เงินเริ่มต้นต้องไม่ติดลบ'],
@@ -7149,8 +7236,15 @@ function calcCD(){
     [t<0||t>1,'อัตราภาษีต้องอยู่ในช่วง 0 – 100%']
   ]);
   if(bad){vfail('cd-res',bad);return;}
-  const int=simple?p*r*yrs:p*Math.expm1(n*yrs*Math.log1p(r/n)),netInt=int*(1-t); // int = FV − p (ทบต้น: รูปแบบเสถียรเมื่ออัตราเล็ก)
-  if(!isFinite(int)){vfail('cd-res',LOAN_BIG_MSG);return;}
+  let int=p*r*yrs; // ดอกอย่างง่าย หรือหัก 100% จึงไม่มีดอกสุทธิไปทบ
+  if(!simple&&t<1){
+    const periods=mo*n/12,full=Math.floor(periods);
+    const gain=Math.expm1(full*Math.log1p(r/n*(1-t)));
+    // ดอกก่อนภาษีสะสมของงวดเต็ม บวกดอกอย่างง่ายของงวดเศษ
+    int=p*gain/(1-t)+p*(1+gain)*(r/n)*(periods-full);
+  }
+  const netInt=int*(1-t);
+  if(!isFinite(int)||!isFinite(p+netInt)){vfail('cd-res',LOAN_BIG_MSG);return;}
   $('cd-fv').textContent=fB(p+netInt);$('cd-int').textContent=fB(int);$('cd-net').textContent=fB(netInt);show('cd-res');
 }
 
@@ -7170,7 +7264,7 @@ function addDCFStage(){
 }
 
 function resetDCF(){
-  ['dcf-f','dcf-w','dcf-tg','dcf-sh','dcf-mkt'].forEach(id=>{const el=$(id);if(el)el.value='';});
+  ['dcf-f','dcf-w','dcf-tg','dcf-sh','dcf-mkt','dcf-debt'].forEach(id=>{const el=$(id);if(el)el.value='';});
   $('dcf-stages').innerHTML='';
   $('dcf-res').style.display='none';
   $('dcf-tw').innerHTML='';
@@ -7181,6 +7275,8 @@ function calcDCF(){
   const fail=msg=>{$('dcf-tw').innerHTML='';vfail('dcf-res',msg);};
   const fcf=v('dcf-f'), wacc=v('dcf-w')/100, tg=v('dcf-tg')/100, sh=v('dcf-sh');
   const mktPrice=v('dcf-mkt');
+  const debt=v('dcf-debt');
+  if($('dcf-debt').validity.badInput){fail('กรุณาตรวจตัวเลขหนี้สุทธิ');return;}
   // ช่วงการเติบโต: แถวที่ว่างทั้งคู่ข้ามได้ ; แถวที่กรอกครึ่งเดียว/ค่าไม่ถูกต้อง -> ปฏิเสธ (ไม่ตีเป็น 0 / ไม่ทิ้งแถวเงียบ ๆ)
   const stages=[]; let stageErr='';
   [...document.querySelectorAll('.dcf-stage')].forEach((r,i)=>{
@@ -7220,12 +7316,12 @@ function calcDCF(){
 
   const tv=cf*(1+tg)/(wacc-tg);
   const pvtv=tv/Math.pow(1+wacc,yr);
-  const iv=pv+pvtv;
+  const iv=dcfEquity(pv+pvtv,debt);
   if(!isFinite(iv)){fail('ผลลัพธ์เกินช่วงที่คำนวณได้ — ตรวจสอบค่า g, WACC และจำนวนปี');return;}
   const ps=sh>0?iv/(sh*1e6):0;
 
   // Margin of Safety = (มูลค่าต่อหุ้น − ราคาตลาด) ÷ มูลค่าต่อหุ้น
-  const mos=(mktPrice>0&&sh>0)?(ps-mktPrice)/ps*100:null;
+  const mos=(mktPrice>0&&sh>0&&ps>0)?(ps-mktPrice)/ps*100:null;
   let verdict='';
   if(mktPrice>0 && sh>0){
     if(ps>mktPrice*1.1) verdict='<span style="color:#27c97e">✅ Undervalued</span>';
@@ -7236,7 +7332,7 @@ function calcDCF(){
   $('dcf-iv').textContent=fBig(iv);
   $('dcf-tv').textContent=fBig(pvtv);
   $('dcf-ps').textContent=sh>0?fB(ps):fBig(iv)+' (ไม่ได้ใส่จำนวนหุ้น)';
-  $('dcf-mos').textContent=mos!==null?fN(mos,2)+'%':(mktPrice>0?'— (ไม่ได้ใส่จำนวนหุ้น)':'— (ไม่ได้ใส่ราคาตลาด)');
+  $('dcf-mos').textContent=mos!==null?fN(mos,2)+'%':(mktPrice>0&&sh>0?'— (มูลค่าต่อหุ้นไม่เป็นบวก)':mktPrice>0?'— (ไม่ได้ใส่จำนวนหุ้น)':'— (ไม่ได้ใส่ราคาตลาด)');
   $('dcf-mos').className='rv '+(mos===null?'c':mos>=20?'g':mos>=10?'o':'r');
   $('dcf-verdict').innerHTML=verdict||'—';
   show('dcf-res');
@@ -7245,8 +7341,15 @@ function calcDCF(){
   let h='<div class="twrap"><table><thead><tr><th>ปีที่</th><th>ช่วงที่</th><th>g%</th><th>FCF</th><th>PV ของ FCF</th><th>PV สะสม</th></tr></thead><tbody>';
   rows.forEach(r=>h+='<tr><td>'+r.yr+'</td><td>'+r.stage+'</td><td>'+fN(r.g,2)+'%</td><td>'+fB(r.cf)+'</td><td>'+fB(r.d)+'</td><td>'+fB(r.pvCum)+'</td></tr>');
   h+='<tr class="hl"><td colspan="3">Terminal Value</td><td>'+fB(tv)+'</td><td style="color:#4f8ef7;font-weight:600">'+fB(pvtv)+'</td><td>—</td></tr>';
-  h+='<tr style="background:#12151f"><td colspan="3"><b>Intrinsic Value รวม</b></td><td colspan="3" style="color:#27c97e;font-weight:700">'+fB(iv)+'</td></tr>';
+  if(debt)h+='<tr><td colspan="3">หนี้สุทธิที่นำไปหัก</td><td colspan="3">'+fB(debt)+'</td></tr>';
+  h+='<tr style="background:#12151f"><td colspan="3"><b>มูลค่าผู้ถือหุ้นหลังหักหนี้สุทธิ</b></td><td colspan="3" style="color:#27c97e;font-weight:700">'+fB(iv)+'</td></tr>';
   $('dcf-tw').innerHTML='<div class="tbl-section"><button class="tbl-toggle" onclick="toggleTbl(this)"><span class="tbl-arrow">&#9662;</span><span class="tbl-lbl">ซ่อนตาราง</span><span style="color:#4a5268;font-weight:400;margin-left:4px">(FCF รายปีทุกช่วง)</span></button><div class="tbl-body">'+h+'</tbody></table></div></div></div>';
+}
+
+// เมื่อหนี้เท่ามูลค่ากิจการ ตัดเศษจากการคิดลดก่อนนำไปหารคำนวณ MoS
+function dcfEquity(value,debt){
+  const equity=value-debt;
+  return debt>0&&Math.abs(equity)<=8*Number.EPSILON*debt?0:equity;
 }
 
 /* ─── LOAN ─── */
@@ -7505,7 +7608,7 @@ function calcBW(){
   const yBW=periods/26,faster=n/12-yBW,savInt=totM-paidBW;
   $('bw-pm').textContent=fB(bwPmt);$('bw-fast').textContent=fN(faster,2)+' ปี';$('bw-sav').textContent=fBig(savInt);show('bw-res');
   // Yearly comparison table
-  let h='<div class="twrap" style="margin-top:14px"><div class="tscroll"><table><thead><tr><th>ปี</th><th>คงเหลือ (รายเดือน)</th><th>คงเหลือ (2 สัปดาห์)</th><th>ประหยัดได้</th></tr></thead><tbody>';
+  let h='<div class="twrap" style="margin-top:14px"><div class="tscroll"><table><thead><tr><th>ปี</th><th>คงเหลือ (รายเดือน)</th><th>คงเหลือ (2 สัปดาห์)</th><th>ผลต่างยอดหนี้คงเหลือ</th></tr></thead><tbody>';
   let balM=a, balB=a;
   for(let yr=1;yr<=Math.ceil(y);yr++){
     for(let m=1;m<=12;m++){const ip=balM*mr,pp=pm-ip;balM=Math.max(0,balM-pp);}
@@ -7839,10 +7942,12 @@ function calcFib(){
 /* ─── DIV TAX ─── */
 function calcDivTax(){
   const d=v('dt-div'),whtP=v('dt-wht'),pitP=v('dt-pit'),citP=v('dt-cit');
+  const base=pfRead($('dt-base'),'เงินได้สุทธิก่อนรวมปันผล',{neg:1});
   const err=firstErr([
     [d<=0,'กรุณากรอกเงินปันผลมากกว่า 0'],
     [isBlank('dt-wht')||whtP<=0||whtP>=100,'กรุณากรอกอัตราหัก ณ ที่จ่ายของปันผลไทย (มากกว่า 0 และน้อยกว่า 100%, ปกติ 10%)'],
-    [isBlank('dt-pit')||pitP<0||pitP>35,'กรุณากรอกอัตราภาษีเงินได้บุคคล 0–35% (0 ถ้าอยู่ขั้นยกเว้น)'],
+    [!!base.err,base.err],
+    [base.blank&&(isBlank('dt-pit')||pitP<0||pitP>35),'กรุณากรอกอัตราภาษีเงินได้บุคคล 0–35% (0 ถ้าอยู่ขั้นยกเว้น)'],
     [isBlank('dt-cit')||citP<0||citP>50,'กรุณากรอกอัตราภาษีนิติบุคคลที่บริษัทจ่าย 0–50% (0 ถ้าบริษัทได้ยกเว้นภาษี/ไม่มีเครดิต)']
   ]);
   if(err){vfail('dt-res',err);return;}
@@ -7850,9 +7955,10 @@ function calcDivTax(){
   const wt=d*wht,net=d-wt;
   // ทางเลือก ก) WHT เป็นภาษีสุดท้าย (ม.48(3) วรรคสอง) : ภาษีรวม = WHT
   const taxA=wt;
-  // ทางเลือก ข) รวมเงินได้ : เงินได้ = ปันผล + เครดิต (ปันผล × CIT/(1−CIT) = 20/80) ; ภาษีสุทธิ = เงินได้ × PIT − เครดิต (WHT ถูกนำมาหักด้วย)
+  // ทางเลือก ข) หาภาษีส่วนเพิ่มจากการรวมปันผลและเครดิต แล้วหักเครดิต
   const credit=d*cit/(1-cit);
-  const taxB=(d+credit)*pit-credit;
+  const extraTax=base.blank?(d+credit)*pit:tpTax(base.v+d+credit)-tpTax(base.v);
+  const taxB=extraTax-credit;
   const useB=Math.round(taxB*100)<Math.round(taxA*100); // เทียบที่หน่วยสตางค์ (ตรงกับที่แสดง) : เสมอกัน เช่นที่ PIT จุดคุ้มทุน ให้เลือก ก)
   const taxBest=useB?taxB:taxA;
   $('dt-wt').textContent=fB(wt);
@@ -7939,6 +8045,15 @@ function calcTip(){
   $('tip-t').textContent=fB(tip);$('tip-tt').textContent=fB(tt);$('tip-pp').textContent=fB(tt/n);show('tip-res');}
 
 /* ─── DISC TAX ─── */
+// ปัดหลังลดครบทุกชั้น แล้วคิด VAT จากฐานที่ปัดแล้ว เก็บยอดเป็นสตางค์จนถึงตอนแสดง
+function discountedSatang(price,discounts,vatPct){
+  const [scale,...rates]=satangScale(discounts);
+  const pct=100n*scale;
+  const factor=rates.reduce((a,d)=>a*(pct-d),1n);
+  const base=roundSatang(price,factor,pct**BigInt(rates.length));
+  const vat=roundSatang(base,vatPct,10000);
+  return {base,vat,total:base+vat};
+}
 function calcDTax(){
   const p=v('dtx-p'),d=v('dtx-d')/100,t=v('dtx-t')/100;
   const bad=firstErr([
@@ -7954,7 +8069,8 @@ function calcDTax(){
     vat=Math.round(final*t/(1+t)*100+1e-9)/100;
     disc=Math.round((final-vat)*100)/100;
   }else{
-    disc=p*(1-d);vat=disc*t;final=disc+vat;
+    const bill=discountedSatang(p,[v('dtx-d')],v('dtx-t'));
+    disc=Number(bill.base)/100;vat=Number(bill.vat)/100;final=Number(bill.total)/100;
   }
   if(!isFinite(final)){vfail('dtx-res',PB_BIG);return;}
   $('dtx-disc').textContent=fB(disc);$('dtx-vat').textContent=fB(vat);$('dtx-final').textContent=fB(final);show('dtx-res');}
@@ -8532,13 +8648,18 @@ function fxReset(){
 
 /* ─── RESET HELPERS ─── */
 function resetFields(pfx){
+  if(pfx==='wht'){
+    const f=$('wht-form');
+    delete f.dataset.auto;
+    delete f.dataset.manual;
+  }
   document.querySelectorAll('[id^="'+pfx+'-"]').forEach(el=>{
     if(el.tagName==='INPUT' && el.type==='hidden'){
       // hidden ของกลุ่ม radio (.rb): กดปุ่ม default เพื่อให้ทั้ง UI และค่าซ่อนกลับเป็นค่าเริ่มต้นพร้อมกัน
       const g=el.closest('.fg'), d0=g&&g.querySelector('.rb[data-def]'); if(d0) d0.click();
       return;
     }
-    if(el.tagName==='INPUT' && el.type!=='checkbox' && el.type!=='date' && el.type!=='radio') el.value=el.defaultValue||'';
+    if(el.tagName==='INPUT' && el.type!=='checkbox' && (el.type!=='date'||pfx==='pcost') && el.type!=='radio') el.value=el.defaultValue||'';
     if(el.tagName==='SELECT') el.selectedIndex=_selDef(el);
     if(el.classList.contains('rbox')) el.style.display='none';
   });
@@ -8720,19 +8841,19 @@ function calcClubVI(){
   const eps  = v('vi-eps');
   const g    = v('vi-g');
   const y    = v('vi-y');
-  const bondBlank = isBlank('vi-bond'), bond = v('vi-bond');   // ตัวคูณอ้างอิงของสูตร (ค่าเริ่มต้น 2.52 ตามที่หน้าระบุ)
+  const bondBlank = isBlank('vi-bond'), bond = v('vi-bond');   // ตัวคูณอ้างอิงของสูตร (ค่าเริ่มต้น 4.4 ตามที่หน้าระบุ)
 
   const err = firstErr([
     [isBlank('vi-eps')||isBlank('vi-g')||isBlank('vi-y'), 'กรุณากรอกข้อมูลให้ครบ (EPS, g, y) — g กรอก 0 ถ้าไม่มีการเติบโต'],
     [eps <= 0, 'EPS ต้องมากกว่า 0 (บริษัทขาดทุนใช้สูตรนี้ไม่ได้)'],
     [g < 0, 'อัตราการเติบโต g ต้องไม่ติดลบ'],
     [y <= 0, 'อัตราดอกเบี้ย y ต้องมากกว่า 0'],
-    [!bondBlank && bond <= 0, 'ตัวคูณอ้างอิงต้องมากกว่า 0 (เว้นว่างเพื่อใช้ 2.52)']
+    [!bondBlank && bond <= 0, 'ตัวคูณอ้างอิงต้องมากกว่า 0 (เว้นว่างเพื่อใช้ 4.4)']
   ]);
   if(err){ vfail('vi-result', err); return; }
 
-  // V = EPS × (8.5 + 2g) × refBond / y   (ตรงกับสูตรที่แสดงบนหน้า: refBond = 2.52)
-  const refBond = bondBlank ? 2.52 : bond;
+  // V = EPS × (8.5 + 2g) × refBond / y   (ตรงกับสูตรที่แสดงบนหน้า: refBond = 4.4)
+  const refBond = bondBlank ? 4.4 : bond;
   const peAdj   = 8.5 + 2 * g;
   const V       = eps * peAdj * (refBond / y);
   if(!isFinite(V)){ vfail('vi-result','ผลลัพธ์ใหญ่เกินกว่าจะแสดงได้ — ตรวจอินพุต'); return; }
@@ -8749,6 +8870,8 @@ function calcClubVI(){
 /* ─── DCF Simple (FCF-based) ─── */
 function calcDCFSimple(){
   const fcf0   = v('ds-fcf');
+  const debt   = v('ds-debt');
+  if($('ds-debt').validity.badInput){vfail('ds-result','กรุณาตรวจตัวเลขหนี้สุทธิ');return;}
   const g      = v('ds-g') / 100;
   const k      = v('ds-k') / 100;
   const shares = v('ds-shares');
@@ -8792,20 +8915,21 @@ function calcDCFSimple(){
   // TV = FCF₁₀ × (1+r) / (K−r) → Discount กลับปัจจุบัน ÷ (1+K)^10
   const fcf10 = fcf0 * Math.pow(1 + g, 10);
   const tv    = (fcf10 * (1 + r)) / (k - r) / Math.pow(1 + k, 10);
-  const total = sumDCF + tv;
-  // pershare: total(ล้าน) ÷ shares(ล้านหุ้น) = บาท/หุ้น ✅
+  const total = dcfEquity(sumDCF + tv,debt);
+  // มูลค่าผู้ถือหุ้น (ล้าน) ÷ จำนวนหุ้น (ล้านหุ้น)
   const pershare = total / shares;
 
   $('ds-sumdcf').textContent  = fN(sumDCF, 2)  + ' ล้าน';
   $('ds-tv').textContent      = fN(tv, 2)       + ' ล้าน';
   $('ds-total').textContent   = fN(total, 2)    + ' ล้าน';
-  $('ds-pershare').textContent = fB(pershare);
-  $('ds-mos10').textContent   = fB(pershare * 0.9);
-  $('ds-mos15').textContent   = fB(pershare * 0.85);
-  $('ds-mos20').textContent   = fB(pershare * 0.8);
+  $('ds-pershare').textContent = fN(pershare);
+  const mosPrice=factor=>pershare>0?fN(pershare*factor):'—';
+  $('ds-mos10').textContent   = mosPrice(0.9);
+  $('ds-mos15').textContent   = mosPrice(0.85);
+  $('ds-mos20').textContent   = mosPrice(0.8);
   if(!mosBlank){
     $('ds-mos-custom-label').textContent='MoS '+mosCustomPct+'%';
-    $('ds-mos-custom-val').textContent=fB(pershare*(1-mosCustomPct/100));
+    $('ds-mos-custom-val').textContent=mosPrice(1-mosCustomPct/100);
   } else {
     $('ds-mos-custom-label').textContent='MoS —%';
     $('ds-mos-custom-val').textContent='—';
@@ -9236,9 +9360,9 @@ function calcAR(){
   const sales=v('ar-sales'),ar=v('ar-ar'),cogs=v('ar-cogs'),inv=v('ar-inv'),ap=v('ar-ap'),pur=v('ar-pur');
   if([sales,ar,cogs,inv,ap,pur].some(x=>x<0)){vfail('ar-res','กรุณากรอกจำนวนเงินไม่ติดลบ');return;}
   // ตัวหารเป็น 0 → null แสดง "—" (ไม่แสดง 0.00 วันที่ทำให้ CCC ผิด)
-  const dso=sales>0?ar/sales*365:null;
-  const dio=cogs>0?inv/cogs*365:null;
-  const dpo=pur>0?ap/pur*365:null;
+  const dso=sales>0&&!isBlank('ar-ar')?ar/sales*365:null;
+  const dio=cogs>0&&!isBlank('ar-inv')?inv/cogs*365:null;
+  const dpo=pur>0&&!isBlank('ar-ap')?ap/pur*365:null;
   const dd=x=>x===null?'—':fN(x,2)+' วัน';
   // ธุรกิจบริการที่ไม่มีสต็อก/เจ้าหนี้การค้า (เว้นว่างทั้งคู่) นับ DIO/DPO = 0 ในการหา CCC; ถ้ากรอกครึ่งเดียวถือว่าข้อมูลไม่ครบ
   const dioC=dio!==null?dio:(cogs===0&&inv===0?0:null), dpoC=dpo!==null?dpo:(pur===0&&ap===0?0:null);
@@ -9281,6 +9405,7 @@ function whtAutoRate(){
   if(o&&o.dataset.rate!==undefined) $('wht-rate').value=o.dataset.rate; // "กำหนดเอง" ไม่มี data-rate → คงค่าที่ผู้ใช้กรอก
   // ดอกเบี้ย/ปันผลที่จ่ายให้บุคคลธรรมดา → ภ.ง.ด.2 อัตโนมัติ; เปลี่ยนไปประเภทอื่นให้กลับค่าเริ่มต้น (ประเภทอื่นขึ้นกับผู้รับ ให้ผู้ใช้เลือกเอง)
   const f=$('wht-form');
+  if(f.dataset.manual)return;
   if(o&&o.dataset.form){f.value=o.dataset.form;f.dataset.auto='1';}
   else if(f.dataset.auto==='1'){f.selectedIndex=_selDef(f);f.dataset.auto='';}
 }
@@ -9291,43 +9416,50 @@ function calcWHT(){
   if(isNaN(_rr)&&isNaN(typeRate)){vfail('wht-res','เลือก "กำหนดเอง" ต้องกรอกอัตราภาษี (%)');return;}
   if(!isNaN(_rr)&&(_rr<0||_rr>100)){vfail('wht-res','อัตราภาษีต้องอยู่ระหว่าง 0–100%');return;}
   if(gross<0){vfail('wht-res','กรุณากรอกยอดไม่ติดลบ');return;}
-  const rate=(isNaN(_rr)?typeRate:_rr)/100; // ว่าง = อัตราตามประเภทที่เลือก, พิมพ์ 0 = 0% จริง
+  const rate=isNaN(_rr)?typeRate:_rr>0&&_rr<100?$('wht-rate').value:_rr; // ว่าง = อัตราตามประเภทที่เลือก, พิมพ์ 0 = 0% จริง
   const _vr=parseFloat($('wht-vatr').value);
   if(!isNaN(_vr)&&(_vr<0||_vr>100)){vfail('wht-res','อัตรา VAT ต้องอยู่ระหว่าง 0–100%');return;}
-  const vatRate=isNaN(_vr)?0:_vr/100; // ว่าง = ไม่มี VAT
+  const vatRate=isNaN(_vr)?0:_vr>0&&_vr<100?$('wht-vatr').value:_vr; // ว่าง = ไม่มี VAT
   const form=$('wht-form').value;
-  const tax=gross*rate, net=gross-tax;
-  const vat=gross*vatRate, xfer=gross+vat-tax; // WHT คิดจากยอดก่อน VAT เสมอ
-  $('wht-g').textContent=fB(gross);
-  $('wht-tax').textContent=fB(tax);
-  $('wht-net').textContent=fB(net);
-  $('wht-vat').textContent=fB(vat);
-  $('wht-xfer').textContent=fB(xfer);
+  // เก็บข้อความฐานสิบไว้จนกว่าจะปัด ยอดใหญ่ที่แปลงเป็น Number ก่อนอาจเสียสตางค์
+  const g=roundSatang(gross===0?0:$('wht-gross').value);
+  const tax=roundSatang(g,rate,10000),net=g-tax;
+  const vat=roundSatang(g,vatRate,10000),xfer=net+vat; // ฐานเป็นสตางค์ อัตราเป็นเปอร์เซ็นต์
+  const money=s=>'฿'+(s/100n).toLocaleString('th-TH')+'.'+String(s%100n).padStart(2,'0');
+  $('wht-g').textContent=money(g);
+  $('wht-tax').textContent=money(tax);
+  $('wht-net').textContent=money(net);
+  $('wht-vat').textContent=money(vat);
+  $('wht-xfer').textContent=money(xfer);
   $('wht-f').textContent=form;
   show('wht-res');
 }
 
 /* ─── PAYROLL ─── */
+const ssoWageCap=y=>y>=2032?23000:y>=2029?20000:y>=2026?17500:15000;
+const childExtraError='จำนวนบุตรที่ได้สิทธิเพิ่มต้องไม่เกินจำนวนบุตรที่ใช้สิทธิ';
 function calcPayroll(){
   const sal=v('pr-sal'), other=v('pr-other')||0;
   const _dedRaw=parseFloat($('pr-ded').value);const dedIn=isNaN(_dedRaw)?60000:_dedRaw;
   const status=$('pr-status').value;
-  const nChild=Math.max(0,Math.floor(v('pr-child'))), nChild61=Math.max(0,Math.floor(v('pr-child61')));
+  const children=pfCollect([['pr-child','จำนวนบุตร',{int:1,max:20}],['pr-child61','จำนวนบุตรที่ได้สิทธิเพิ่ม',{int:1,max:20}]]);
+  if(children.err){vfail('pr-res',children.err);return;}
+  const nChild=children.vals['pr-child'],nChild61=children.vals['pr-child61'];
   const extraDed=v('pr-extra');
-  // เพดานลดหย่อนประกันสังคม: ว่าง = ค่าเริ่มต้นของช่อง (defaultValue ใน HTML), 0 = ไม่ให้ลดหย่อน
-  const _sc=parseFloat($('pr-ssocap').value), ssoCapIn=isNaN(_sc)?(parseFloat($('pr-ssocap').defaultValue)||0):_sc;
+  // ว่าง = ตามยอดสมทบทั้งปี กรอก 0 = ไม่ใช้สิทธิ
+  const ssoCapIn=isBlank('pr-ssocap')?Infinity:v('pr-ssocap');
   if(ssoCapIn<0){vfail('pr-res','เพดานลดหย่อนประกันสังคมต้องไม่ติดลบ');return;}
   // ปีที่ใช้เลือกเพดานค่าจ้าง สปส.: ว่าง = ปีปัจจุบันของเครื่อง ; รับ พ.ศ. (>= 2400) หรือ ค.ศ.
   const _yrRaw=parseFloat($('pr-year').value), _yrCE=isNaN(_yrRaw)?NaN:(_yrRaw>=2400?_yrRaw-543:_yrRaw);
   if(!isNaN(_yrRaw)&&(!Number.isInteger(_yrRaw)||_yrCE<2014||_yrCE>2100)){vfail('pr-res','ปีต้องเป็นจำนวนเต็ม ในช่วง พ.ศ. 2557–2643 (ค.ศ. 2014–2100) หรือเว้นว่างเพื่อใช้ปีปัจจุบัน');return;}
-  if(sal<0||other<0||dedIn<0||extraDed<0||v('pr-child')<0||v('pr-child61')<0){vfail('pr-res','กรุณากรอกจำนวนเงิน/จำนวนบุตรไม่ติดลบ');return;}
+  if(sal<0||other<0||dedIn<0||extraDed<0){vfail('pr-res','กรุณากรอกจำนวนเงิน/จำนวนบุตรไม่ติดลบ');return;}
   if(!(sal+other>0)){vfail('pr-res','กรุณากรอกเงินเดือน');return;}
-  if(nChild61>Math.max(0,nChild-1)){vfail('pr-res','จำนวนบุตรที่เกิดตั้งแต่ปี 2561 (คนที่ 2 ขึ้นไป) ต้องไม่เกินจำนวนบุตรลบ 1');return;}
+  if(nChild61>nChild){vfail('pr-res',childExtraError);return;}
   const grossMo=sal+other, grossYr=grossMo*12;
   // SSO (ม.33): 5% ของค่าจ้าง ฐานต่ำสุด 1,650 เพดาน 17,500 (875/เดือน) ตั้งแต่ 1 ม.ค. 2569;
   // 20,000 (1,000) ตั้งแต่ พ.ศ. 2572 (ค.ศ. 2029); 23,000 (1,150) ตั้งแต่ พ.ศ. 2575 (ค.ศ. 2032) — ตรวจกับประกาศ สปส. ก่อนใช้ปีหน้า
   const _y=isNaN(_yrCE)?new Date().getFullYear():_yrCE;
-  const ssoCap=_y>=2032?23000:_y>=2029?20000:_y>=2026?17500:15000;
+  const ssoCap=ssoWageCap(_y);
   // ปัดเงินสมทบรายเดือนเป็นบาทเต็ม (ฐานต่ำสุด 1,650 → 83 บาท) — ตรวจกับ สปส.
   const ssoMo=grossMo>0?Math.round(Math.min(Math.max(grossMo,1650),ssoCap)*0.05):0, ssoYr=ssoMo*12;
   // ลดหย่อนตามสถานะ (ลดหย่อนส่วนตัว 60k อยู่ใน dedIn แล้ว): คู่สมรส 60k, บุตร 30k/คน, บุตรคนที่ 2+ เกิดตั้งแต่ 2561 เพิ่มอีก 30k/คน
@@ -9335,7 +9467,6 @@ function calcPayroll(){
   if(status==='married') dedStatus+=60000;
   // Expense deduction (50% but max 100,000)
   const expDed=Math.min(grossYr*0.5,100000);
-  // ลดหย่อนเงินสมทบประกันสังคมได้ตามที่จ่ายจริงแต่ไม่เกินเพดาน (ค่าเริ่มต้น 9,000 บาท/ปี แก้ได้ในช่อง pr-ssocap; ว่าง = 9,000)
   const ssoDed=Math.min(ssoYr,ssoCapIn);
   const taxable=Math.max(0, grossYr - ssoDed - expDed - dedIn - dedStatus);
   // Thai PIT progressive (อัตราขั้นบันไดที่ใช้ตั้งแต่ปีภาษี 2560)
@@ -9452,11 +9583,12 @@ function calcMultiDisc(){
     [!(qty>=1)||!Number.isInteger(qty),'จำนวน (ชิ้น) ต้องเป็นจำนวนเต็ม ตั้งแต่ 1 ขึ้นไป']
   ]);
   if(bad){vfail('md-res',bad);return;}
-  const vatRate=vatPct/100;
-  let after=price;
-  d.forEach(disc=>{after=after*(1-disc/100);});
-  const totDisc=price-after, totPct=totDisc/price*100;
-  const vatAmt=after*vatRate, withVat=after+vatAmt, grandTot=withVat*qty;
+  const bill=discountedSatang(price,d,vatPct);
+  const after=Number(bill.base)/100, totDisc=Number(roundSatang(price)-bill.base)/100;
+  const rawAfter=d.reduce((a,disc)=>a*(1-disc/100),price);
+  const totPct=(price-rawAfter)/price*100;
+  const vatAmt=Number(bill.vat)/100, withVat=Number(bill.total)/100;
+  const lineBase=bill.base*BigInt(qty), grandTot=Number(lineBase+roundSatang(lineBase,vatPct,10000))/100;
   $('md-after').textContent=fB(after);
   $('md-totdisc').textContent=fB(totDisc); $('md-totpct').textContent=fP(totPct);
   $('md-vatamt').textContent=fB(vatAmt); $('md-withvat').textContent=fB(withVat);
@@ -9521,7 +9653,7 @@ function calcCustROI(){
   $('cr-totbenefit').textContent=fB(totBenefit)+'/ปี';
   $('cr-roi1').textContent=fP(roi1); $('cr-roi1').className='rv '+(roi1>=100?'g':roi1>=0?'o':'r');
   $('cr-roitot').textContent=fP(roiTot); $('cr-roitot').className='rv '+(roiTot>=200?'g':roiTot>=0?'o':'r');
-  $('cr-payback').textContent=isFinite(payback)?fN(payback,2)+' ปี ('+fN(payback*12,2)+' เดือน)'+(dr>0&&payback>yrs?' — เกินระยะประเมิน':''):(totBenefit>0?'ไม่คืนทุน (ผลประโยชน์หลังคิดลดไม่พอคืนเงินลงทุน)':'ไม่คืนทุน (ไม่มีผลประโยชน์)');
+  $('cr-payback').textContent=isFinite(payback)?fN(payback,2)+' ปี ('+fN(payback*12,2)+' เดือน)'+(dr>0?' (เฉลี่ยในปี)':'')+(dr>0&&payback>yrs?' — เกินระยะประเมิน':''):(totBenefit>0?'ไม่คืนทุน (ผลประโยชน์หลังคิดลดไม่พอคืนเงินลงทุน)':'ไม่คืนทุน (ไม่มีผลประโยชน์)');
   $('cr-npv').textContent=fB(npv); $('cr-npv').className='rv '+(npv>=0?'g':'r');
   const drTxt=parseFloat((dr*100).toFixed(4))+'%';
   $('cr-npvlbl').textContent=dr>0?'NPV (คิดลด '+drTxt+'/ปี)':'มูลค่าสุทธิรวม (ไม่คิดลด)';
@@ -9765,6 +9897,7 @@ const escH=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,
 function pfBuildRows(){
   const nRaw=$('pf-count').value.trim(),n=Number(nRaw);
   if(nRaw===''||!Number.isInteger(n)||n<1||n>20){alert('จำนวนหุ้นต้องเป็นจำนวนเต็ม 1–20');return;}
+  hide('pf-res');
   const container=$('pf-rows');
   const oldRows=[...container.querySelectorAll('.pf-row')];
   const existing=oldRows.map(r=>({
@@ -9816,7 +9949,7 @@ function calcPortfolio(){
     if(!err){
       if(tb===''||isNaN(tgt))err=name+': กรุณาใส่ Target % (ใส่ 0 ถ้าต้องการขายออกทั้งหมด)';
       else if(tgt<0||tgt>100)err=name+': Target % ต้องอยู่ระหว่าง 0–100';
-      else if(val<0||cost<0)err=name+': มูลค่าปัจจุบันและราคาทุนต้องไม่ติดลบ';
+      else if(val<0||cost<0)err=name+': มูลค่าปัจจุบันและต้นทุนรวมต้องไม่ติดลบ';
     }
     return {name,cost,val,tgt};
   });
@@ -9825,10 +9958,11 @@ function calcPortfolio(){
   if(!err&&!(total>0&&isFinite(total)))err='มูลค่ารวมต้องมากกว่า 0 และไม่ใหญ่เกินไป';
   if(err){pfFail(err);return;}
   const tgtSum=stocks.reduce((a,s)=>a+s.tgt,0);
+  const nearTarget=Math.abs(tgtSum-100)<=0.1+Number.EPSILON*100*stocks.length;
   const thDec=thresh/100;
   stocks.forEach(s=>{
     s.pct=s.val*100/total;
-    s.tgtAmt=s.tgt/100*total;
+    s.tgtAmt=s.tgt/(nearTarget?tgtSum:100)*total;
     s.diff=s.val-s.tgtAmt;
     s.pl=s.cost>0?s.val-s.cost:null;
     s.plPct=s.cost>0?(s.val-s.cost)/s.cost*100:null;
@@ -9840,10 +9974,10 @@ function calcPortfolio(){
   let sumHtml=`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
     <div class="ri" style="flex:1;min-width:120px"><div class="rl">พอร์ตรวม</div><div class="rv a">${fBig(total)}</div></div>
     <div class="ri" style="flex:1;min-width:100px"><div class="rl">จำนวนหุ้น</div><div class="rv">${stocks.length} ตัว</div></div>
-    <div class="ri" style="flex:1;min-width:140px"><div class="rl">เกิน Threshold ${thresh}%</div><div class="rv ${overCount>0?'r':'g'}">${overCount>0?overCount+' ตัว ⚠️':'ไม่มี ✓'}</div></div>
+    <div class="ri" style="flex:1;min-width:140px"><div class="rl">ถึงหรือเกิน Threshold ${thresh}%</div><div class="rv ${overCount>0?'r':'g'}">${overCount>0?overCount+' ตัว ⚠️':'ไม่มี ✓'}</div></div>
   </div>`;
-  if(Math.abs(tgtSum-100)>0.1)sumHtml+=`<div style="background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.35);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:.82rem;color:#f5a623">⚠️ Target % รวม ${fN(tgtSum,2)}% (ควรเท่ากับ 100%)</div>`;
-  if(overCount>0){const names=stocks.filter(s=>s.overThresh).map(s=>escH(s.name)).join(', ');sumHtml+=`<div style="background:rgba(255,84,112,.12);border:1px solid rgba(255,84,112,.4);border-radius:10px;padding:12px 16px;margin-bottom:12px;font-size:.84rem">🔴 <b>เกิน Threshold ${thresh}%:</b> ${names} — ควรพิจารณา Rebalance</div>`;}
+  if(!nearTarget)sumHtml+=`<div style="background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.35);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:.82rem;color:#f5a623">⚠️ Target % รวม ${fN(tgtSum,2)}% (ควรเท่ากับ 100%)</div>`;
+  if(overCount>0){const names=stocks.filter(s=>s.overThresh).map(s=>escH(s.name)).join(', ');sumHtml+=`<div style="background:rgba(255,84,112,.12);border:1px solid rgba(255,84,112,.4);border-radius:10px;padding:12px 16px;margin-bottom:12px;font-size:.84rem">🔴 <b>ถึงหรือเกิน Threshold ${thresh}%:</b> ${names} — ควรพิจารณา Rebalance</div>`;}
   let h='<div class="twrap"><div class="tscroll"><table><thead><tr>'
     +'<th>หุ้น</th><th style="text-align:right">มูลค่าปัจจุบัน</th><th style="text-align:right">สัดส่วน %</th>'
     +'<th style="text-align:right">Target %</th><th style="text-align:right">ซื้อ / ขาย</th>'
@@ -9853,7 +9987,7 @@ function calcPortfolio(){
     const diffStr=Math.abs(s.diff)<0.01?'—':s.diff>0
       ?`<span style="color:#ff5470">ขาย ${fBig(s.diff)}</span>`
       :`<span style="color:#27c97e">ซื้อ ${fBig(-s.diff)}</span>`;
-    const thStr=s.overThresh?'<span style="color:#ff5470">🔴 เกินแล้ว</span>':(isFinite(s.valAtThresh)?fBig(s.valAtThresh):'—');
+    const thStr=s.overThresh?'<span style="color:#ff5470">🔴 ถึงหรือเกินแล้ว</span>':(isFinite(s.valAtThresh)?fBig(s.valAtThresh):'—');
     const plStr=s.pl!==null?`<span style="${s.pl>=0?'color:#27c97e':'color:#ff5470'}">${s.pl>=0?'+':''}${fBig(s.pl)}<br><small>${s.plPct>=0?'+':''}${fN(s.plPct,2)}%</small></span>`:'—';
     h+=`<tr><td style="font-weight:600">${s.overThresh?'🔴 ':''}${escH(s.name)}</td><td style="text-align:right">${fBig(s.val)}</td>`
       +`<td style="text-align:right;${pctSt}">${fN(s.pct,2)}%</td><td style="text-align:right;color:#4f8ef7">${fN(s.tgt,2)}%</td>`
@@ -10237,17 +10371,22 @@ function calcStockCom(){
   if(isBlank('sc-comm')||isBlank('sc-vat')){vfail('sc-res','กรุณากรอกอัตราค่าคอมและ VAT (กรอก 0 ถ้าไม่มี)');return;}
   if(comm<0||vat<0||mkt<0||minFee<0||oth<0){vfail('sc-res','อัตราค่าคอม VAT ค่าธรรมเนียม และราคาตลาด ต้องไม่ติดลบ');return;}
   const vf=1+vat/100;
-  if((comm+oth)/100*vf>=1){vfail('sc-res','ค่าคอมและค่าธรรมเนียมรวม VAT สูงเกินไป (ต้องน้อยกว่า 100% ของมูลค่า)');return;}
+  const [s,p,q,c,t,m,o]=satangScale([price,qty,comm,vat,minFee,oth]);
+  const pct=100n*s, tax=pct+t, unit=pct*pct, rateNet=unit-(c+o)*tax;
+  if((comm+oth)/100*vf>=1||rateNet<=0n){vfail('sc-res','ค่าคอมและค่าธรรมเนียมรวม VAT สูงเกินไป (ต้องน้อยกว่า 100% ของมูลค่า)');return;}
   // ค่าธรรมเนียมต่อฝั่ง = (max(ค่านายหน้าขั้นต่ำ, มูลค่า × ค่าคอม%) + มูลค่า × ค่าธรรมเนียมอื่น%) × (1+VAT)
   const feeOf=val=>(Math.max(minFee,val*comm/100)+val*oth/100)*vf;
   const buyVal=price*qty;
   const commAmt=feeOf(buyVal);
   const totalCost=buyVal+commAmt;
   const costPS=totalCost/qty;
-  // Break-even : หา มูลค่าขาย V ที่ V − feeOf(V) = ต้นทุนรวม (คิดฝั่งอัตรา% ก่อน ถ้าค่าคอมต่ำกว่าขั้นต่ำให้ใช้ฝั่งขั้นต่ำ)
-  const vRate=totalCost/(1-(comm+oth)/100*vf);
-  const vBE=(vRate*comm/100>=minFee)?vRate:(totalCost+minFee*vf)/(1-oth/100*vf);
-  const breakEven=vBE/qty;
+  // ปัดเฉพาะ Break-even ที่แสดง ใช้เศษส่วนเพื่อไม่ปัดเกินเมื่อราคาลงตัวพอดี
+  const buy=p*q, fee=buy*c>m*s*pct?buy*c:m*s*pct;
+  const cost=buy*unit+(fee+buy*o)*tax;
+  // ราคาขายต้องพอทั้งกรณีคิดคอมตามอัตราและกรณีคิดขั้นต่ำ
+  const byRate=ceilSatang(cost,1,s*q*rateNet);
+  const byMin=ceilSatang(cost+m*s*pct*tax,1,s*q*(unit-o*tax));
+  const breakEven=Number(byRate>byMin?byRate:byMin)/100;
   $('sc-buyval').textContent=fBig(buyVal);
   $('sc-commamt').textContent=fB(commAmt);
   $('sc-totalcost').textContent=fBig(totalCost);
@@ -10331,32 +10470,39 @@ function p9OHLC(txt){
 // --- DCA ---
 let dcaMode='shares';
 function dcaSetMode(mode,btn){
+  if(mode===dcaMode)return;
   dcaMode=mode;
   document.querySelectorAll('#page-dca .rb').forEach(b=>b.classList.remove('on'));
   btn.classList.add('on');
   $('dca-col2-hdr').textContent=mode==='shares'?'จำนวนหุ้น':'จำนวนเงิน (฿)';
-  dcaBuildRows();
+  hide('dca-res');
+  const rows=$('dca-rows').children;
+  if(!rows.length)dcaBuildRows();
+  for(const row of rows){
+    const c=row.querySelector('.dca-col2');
+    c.value='';
+    c.placeholder=mode==='shares'?'หุ้น':'เงิน';
+    row.querySelector('.dca-cost').textContent='—';
+  }
 }
 function dcaBuildRows(){
-  // จำนวนแถวต้องอยู่ในช่วง 1–30 (ตามที่ช่อง input ระบุ) ; ปรับค่าในช่องให้ตรงกับที่สร้างจริง ; สร้างตารางใหม่ = ล้างอินพุต ผลเก่าต้องไม่ค้าง
-  const raw=parseInt($('dca-count').value);
+  // เก็บแถวเดิมไว้และปรับจำนวนแถวให้อยู่ในช่วง 1–30
+  const raw=Math.trunc(Number($('dca-count').value||3));
   const n=Math.min(30,Math.max(1,isNaN(raw)?3:raw));
   $('dca-count').value=n;
   hide('dca-res');
   const container=$('dca-rows');
   const iBase='background:#181c28;border:1px solid #2d3350;border-radius:7px;color:#dde4f0;-webkit-text-fill-color:#dde4f0;font-family:Sarabun,sans-serif;font-size:.83rem;outline:none;box-sizing:border-box;width:100%';
-  container.innerHTML='';
-  for(let i=0;i<n;i++){
+  while(container.childElementCount>n)container.lastElementChild.remove();
+  for(let i=container.childElementCount;i<n;i++){
     const row=document.createElement('div');
     row.style.cssText='display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:7px;align-items:center';
     row.innerHTML=`<div class="iw pfx" style="margin:0"><span class="ipfx">฿</span><input type="number" class="dca-price" placeholder="ราคา" step="any" style="${iBase};padding:8px 10px 8px 26px"></div>`
       +`<input type="number" class="dca-col2" placeholder="${dcaMode==='shares'?'หุ้น':'เงิน'}" step="any" style="${iBase};padding:8px 10px;text-align:right">`
       +`<div class="dca-cost" style="font-size:.8rem;color:#7e8ba3;text-align:right;padding-right:4px">—</div>`;
     container.appendChild(row);
-  }
-  // live cost update
-  container.querySelectorAll('.dca-price,.dca-col2').forEach(inp=>{
-    inp.addEventListener('input',()=>{
+    // ผูกตัวอัปเดตต้นทุนเฉพาะแถวที่เพิ่ม
+    row.addEventListener('input',()=>{
       container.querySelectorAll('[style*="grid"]').forEach(r=>{
         const p=parseFloat(r.querySelector('.dca-price').value)||0;
         const c=parseFloat(r.querySelector('.dca-col2').value)||0;
@@ -10364,7 +10510,7 @@ function dcaBuildRows(){
         r.querySelector('.dca-cost').textContent=cost>0?'฿'+fN(cost,2):'—';
       });
     });
-  });
+  }
 }
 function calcDCA(){
   const rows=[...($('dca-rows').querySelectorAll('[style*="grid"]'))];
@@ -10410,6 +10556,7 @@ function dcaReset(){
   dcaMode='shares';
   document.querySelectorAll('#page-dca .rb').forEach(b=>b.classList.toggle('on',b.id==='dca-mode-shares'));
   $('dca-col2-hdr').textContent='จำนวนหุ้น';
+  $('dca-rows').textContent='';
   dcaBuildRows();
   const r=$('dca-res');if(r)r.style.display='none';
   const mkt=$('dca-mkt');if(mkt)mkt.value='';
@@ -10428,14 +10575,17 @@ function calcPosSize(){
   const port=v('ps-port'),risk=v('ps-risk'),entry=v('ps-entry'),sl=v('ps-sl'),comm=v('ps-comm');
   if(sl>=entry){vfail('ps-res','Stop Loss ต้องต่ำกว่าราคาซื้อ (เครื่องคำนวณนี้รองรับเฉพาะฝั่งซื้อ/Long)');return;}
   const maxLoss=port*(risk/100);
-  const commFactor=(comm/100)*1.07*2;
+  const vat=pfRead($('ps-vat'),'อัตรา VAT (%)',{max:100});
+  if(vat.err){vfail('ps-res',vat.err);return;}
+  const vf=1+(vat.blank?7:vat.v)/100;
+  const commFactor=(comm/100)*vf*2;
   const riskPS=entry-sl;
   const effectiveRisk=riskPS+entry*commFactor;
   const shares=Math.floor(maxLoss/effectiveRisk*(1+1e-12));   // กันเศษ float (เช่น 1e6*0.7/100 = 6999.999999999999 ทำให้ขาดไป 1 หุ้น)
   const investAmt=shares*entry;
   const portPct=investAmt/port*100;
-  const commBuy=investAmt*(comm/100)*1.07;
-  const commSell=sl*shares*(comm/100)*1.07;
+  const commBuy=investAmt*(comm/100)*vf;
+  const commSell=sl*shares*(comm/100)*vf;
   const realLoss=(entry-sl)*shares+commBuy+commSell;
   if(![maxLoss,shares,investAmt,portPct,realLoss].every(isFinite)){vfail('ps-res','ผลลัพธ์ใหญ่เกินกว่าจะแสดงได้ — ตรวจอินพุต');return;}
   const warn=$('ps-warn');
@@ -10478,7 +10628,9 @@ function calcSLTP(){
   $('st-tppct').textContent=fP(tpPct);
   $('st-winbe').textContent=fP(winBE);
   if(qty>0){
-    const commF=(comm/100)*1.07;
+    const vat=pfRead($('st-vat'),'อัตรา VAT (%)',{max:100});
+    if(vat.err){vfail('st-res',vat.err);return;}
+    const commF=(comm/100)*(1+(vat.blank?7:vat.v)/100);
     const totalRisk=(risk+entry*commF+sl*commF)*qty;
     const totalRew=(reward-entry*commF-tp*commF)*qty;
     $('st-totalrisk').textContent=fBig(totalRisk);
@@ -10495,19 +10647,31 @@ function calcSLTP(){
 // --- XIRR ---
 function xirrBuildRows(){
   // จำนวนแถวต้องอยู่ในช่วง 2–50 (ตามที่ช่อง input ระบุ) ; ปรับค่าในช่องให้ตรงกับที่สร้างจริง
-  const raw=parseInt($('xirr-count').value);
+  const raw=Math.trunc(Number($('xirr-count').value||3));
   const n=Math.min(50,Math.max(2,isNaN(raw)?3:raw));
-  $('xirr-count').value=n;
-  hide('xirr-res');                              // สร้างตารางใหม่ = ล้างอินพุต ผลเก่าต้องไม่ค้าง
   const container=$('xirr-rows');
+  const hasInput=row=>{
+    const cf=row.querySelector('.xirr-cf'),dt=row.querySelector('.xirr-date');
+    return cf.value!==''||cf.validity.badInput||dt.value!==dt.defaultValue||dt.validity.badInput;
+  };
+  const rows=Array.from(container.children);
+  const keep=rows.some(hasInput);
+  const removed=rows.slice(n);
+  if(removed.some(hasInput)&&!confirm('แถวที่จะลบมีข้อมูลที่กรอกไว้ ยืนยันการลบ '+removed.length+' แถวท้ายหรือไม่?')){
+    $('xirr-count').value=container.childElementCount;
+    return;
+  }
+  $('xirr-count').value=n;
+  hide('xirr-res');
+  if(keep)removed.forEach(row=>row.remove());
+  else container.textContent='';
   const iBase='background:#181c28;border:1px solid #2d3350;border-radius:7px;color:#dde4f0;-webkit-text-fill-color:#dde4f0;font-family:Sarabun,sans-serif;font-size:.83rem;outline:none;box-sizing:border-box;width:100%';
-  container.innerHTML='';
   const today=new Date();
-  for(let i=0;i<n;i++){
+  for(let i=container.childElementCount;i<n;i++){
     const k=Math.max(0,n-1-i)*3;                  // ย้อนหลังทีละไตรมาส ; ถ้าวันที่เกินวันสุดท้ายของเดือนเป้าหมายให้ใช้วันสุดท้าย (กัน 31 ส.ค. -> 3 มี.ค.)
     const d=new Date(today.getFullYear(),today.getMonth()-k,1);
     d.setDate(Math.min(today.getDate(),new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));
-    const ds=isoLocal(d);
+    const ds=keep?'':isoLocal(d);
     const row=document.createElement('div');
     row.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px;align-items:center';
     row.innerHTML=`<input type="date" class="xirr-date" value="${ds}" style="${iBase};padding:8px 10px">`
@@ -10530,6 +10694,7 @@ function calcXIRR(){
     if(cfStr===''&&cfIn.validity&&cfIn.validity.badInput){bad=bad||('แถวที่ '+(i+1)+' จำนวนเงินไม่ใช่ตัวเลขที่ถูกต้อง');return;}
     if(cfStr==='')return;                       // แถวที่ไม่กรอกจำนวนเงิน = ข้าม (วันที่ถูกใส่ไว้ล่วงหน้า)
     if(!dt){bad=bad||('แถวที่ '+(i+1)+' กรอกจำนวนเงินแล้วแต่ยังไม่ได้เลือกวันที่');return;}
+    if(!validReturnDate(dt)){bad=bad||returnDateMsg;return;}
     dates.push(new Date(dt));
     cfs.push(parseFloat(cfStr));
   });
@@ -10544,7 +10709,7 @@ function calcXIRR(){
   const rr=Math.round(rate*100)/100;           // ตัดสินตามค่าที่แสดง (2 ทศนิยม)
   let interp;
   if(rr>15)interp='ผลตอบแทนดีมาก 🟢 (>15%/ปี)';
-  else if(rr>8)interp='ผลตอบแทนดี 🟡 (8–15%/ปี)';
+  else if(rr>=8)interp='ผลตอบแทนดี 🟡 (8–15%/ปี)';
   else if(rr>0)interp='ผลตอบแทนต่ำ 🟠 (<8%/ปี)';
   else if(rr===0)interp='เท่าทุน ⚪ (0%/ปี)';
   else interp='ขาดทุน 🔴';
@@ -10553,6 +10718,7 @@ function calcXIRR(){
 }
 function xirrReset(){
   const c=$('xirr-count'); c.value=c.defaultValue;
+  $('xirr-rows').textContent='';
   xirrBuildRows();
   const r=$('xirr-res');if(r)r.style.display='none';
 }
@@ -10718,10 +10884,21 @@ function efSim(have,save,i,target,cap){
   return -1;
 }
 // ออมต่อเดือนที่ต้องใช้เพื่อถึง target ภายใน n เดือน (ฝากสิ้นเดือน) ; <=0 = ไม่ต้องออมเพิ่ม
-function efNeed(have,i,target,n){
-  if(!(i>0))return (target-have)/n;
-  const g1=Math.expm1(n*Math.log1p(i));
-  return (target-have*(1+g1))/(g1/i);
+function efNeed(have,annual,expenses,mo,n){
+  // ใช้เศษส่วนฐานสิบก่อนปัดขึ้น เพื่อไม่ให้ยอดที่ลงตัวเกินไปอีกหนึ่งสตางค์
+  const parts=[...expenses,mo,have,annual].map(x=>{
+    const [m,e=0]=String(x).split('e');
+    return [BigInt(m.replace('.','')),(m.split('.')[1]||'').length-Number(e)];
+  });
+  const places=Math.max(0,...parts.map(x=>x[1])),scale=10n**BigInt(places);
+  const [a,b,c,d,months,balance,rate]=parts.map(([v,k])=>v*10n**BigInt(places-k));
+  const target=(a+b+c+d)*months,initial=balance*scale,unit=scale*scale;
+  if(target<=initial)return 0;
+  if(rate===0n)return Number(ceilSatang(target-initial,1,unit*BigInt(n)))/100;
+  // อัตรารายเดือน = rate/base และตัวคูณทบต้น = end/start
+  const base=1200n*scale,start=base**BigInt(n),end=(base+rate)**BigInt(n);
+  const gap=target*start-initial*end;
+  return gap<=0n?0:Number(ceilSatang(gap,rate,unit*base*(end-start)))/100;
 }
 function calcEfund(){
   const c=pfCollect([['efund-rent','ค่าที่อยู่อาศัย'],['efund-food','ค่าอาหาร/เดินทาง/สาธารณูปโภค'],['efund-debt','ค่าผ่อนหนี้ขั้นต่ำ'],['efund-oth','ค่าใช้จ่ายจำเป็นอื่น ๆ'],
@@ -10741,7 +10918,7 @@ function calcEfund(){
   $('efund-pct').textContent=fP(pct);
   $('efund-eta').textContent=eta===0?'ครบเป้าแล้ว ✓':eta>0?pfDur(eta):'⚠️ ไม่ถึงเป้าภายใน 100 ปี — เพิ่มเงินออมต่อเดือน';
   let need='—';
-  if(by>0){const nd=efNeed(have,i,target,by);need=!isFinite(nd)?'—':nd<=0?'ไม่ต้องออมเพิ่ม ✓':fB(nd)+'/เดือน';}
+  if(by>0){const nd=efNeed(have,V['efund-r'],[V['efund-rent'],V['efund-food'],V['efund-debt'],V['efund-oth']],mo,by);need=!isFinite(nd)?'—':nd<=0?'ไม่ต้องออมเพิ่ม ✓':fB(nd)+'/เดือน';}
   $('efund-need').textContent=need;
   const ms=[1,3,6,9,12];if(!ms.includes(mo))ms.push(mo);ms.sort((a,b)=>a-b);
   let h='<div class="twrap" style="margin-top:14px"><div class="tscroll"><table><thead><tr><th>กองทุนฉุกเฉิน</th><th>ยอดเป้า</th><th>ขาดอีก</th><th>ถึงเป้าใน</th></tr></thead><tbody>';
@@ -10934,8 +11111,10 @@ function tpTax(t){
   for(const [band,r] of TP_BR){const x=Math.min(rem,band);tax+=x*r;rem-=x;if(rem<=0)break;}
   return tax;
 }
-function tpMarg(t){let lo=0;for(const [band,r] of TP_BR){const hi=lo+band;if(t<hi)return r;lo=hi;}return 0.35;} // อัตราของขั้นที่บาทถัดไปตกอยู่ (ขอบขั้น = ขั้นถัดไป)
+function tpMarg(t){let lo=0;for(const [band,r] of TP_BR){const hi=lo+band;if(t<=hi)return r;lo=hi;}return 0.35;}
 // ที่มาเพดาน: เอกสาร "ผู้มีเงินได้มีสิทธิหักลดหย่อนอะไรได้บ้าง" กรมสรรพากร (tax_deductions_update280168.pdf) ; แต่ละรายการเรียกด้านล่าง
+// Thai ESG: ซื้อถึง 31 ธ.ค. 2569 เพดาน 300,000 ; ตั้งแต่ปี 2570 เหลือ 100,000 (ทั้งสองช่วงไม่เกิน 30% ของเงินได้)
+const tpEsgCap=year=>year>=2570?100000:300000;
 function tpCompute(p){
   const I=p.inc,exp=Math.min(I*0.5,100000);
   const it={};
@@ -10946,47 +11125,49 @@ function tpCompute(p){
   it.dis=p.dis*60000;
   it.pre=Math.min(p.pre,60000);
   const life=Math.min(p.life,100000),health=Math.min(p.health,25000);
-  it.lh=Math.min(life+health,100000);                // ประกันชีวิต+สุขภาพรวมกันไม่เกิน 100,000
+  const lh=Math.min(life+health,100000),pensLife=Math.min(p.pens,100000-lh);
+  it.lh=lh+pensLife;
   it.lifeSp=p.sp?Math.min(p.lifeSp,10000):0;   // ลดหย่อนได้เฉพาะเมื่อมีคู่สมรสที่ไม่มีเงินได้
   it.hpar=Math.min(p.hpar,15000);
-  const gpf=Math.min(p.gpf,500000),rmfC=Math.min(p.rmf,0.30*I),pensC=Math.min(p.pens,0.15*I,200000);
-  it.grp=Math.min(p.pvd+gpf+rmfC+pensC,500000);      // กลุ่มเกษียณ รวมกันไม่เกิน 500,000
-  it.ssf=Math.min(p.ssf,0.30*I,200000);
-  it.esg=Math.min(p.esg,0.30*I,300000);
-  it.nsf=Math.min(p.nsf,30000);
+  const gpf=Math.min(p.gpf,500000),rmfC=Math.min(p.rmf,0.30*I),pensC=Math.min(p.pens-pensLife,0.15*I,200000);
+  const nsf=Math.min(p.nsf,30000);
+  it.grp=Math.min(p.pvd+gpf+rmfC+pensC+nsf,500000);
+  it.esg=Math.min(p.esg,0.30*I,tpEsgCap(p.year));
   it.home=Math.min(p.home,100000);
-  it.sso=Math.min(p.sso,9000);
+  it.sso=Math.min(p.sso,ssoWageCap(p.year-543)*0.05*12);
   it.oth=p.oth;
   it.pol=Math.min(p.dp,10000);
   let ded=0;for(const k in it)ded+=it[k];
   const base=Math.max(0,I-exp-ded);
-  const don=Math.min(p.dg+2*p.de,0.10*base);        // บริจาค (e-Donation นับ 2 เท่า) รวมไม่เกิน 10% ของเงินได้หลังหักค่าใช้จ่ายและลดหย่อน
+  const don2=Math.min(2*p.de,base/10);
+  const don1=Math.min(p.dg,(base-don2)/10),don=don2+don1;
   const taxable=Math.max(0,I-exp-ded-don);
-  return {I,exp,it,ded,don,taxable,tax:tpTax(taxable),rmfC,pensC,gpf};
+  return {I,exp,it,ded,don,don1,don2,taxable,tax:tpTax(taxable),rmfC,pensC,gpf,nsf};
 }
 // เพดานที่ยังเพิ่มได้ของแต่ละกอง (กองอื่นคงเดิม)
 function tpRooms(p,r){
-  const I=p.inc,grpUsed=p.pvd+r.gpf;
+  const I=p.inc,grpUsed=p.pvd+r.gpf+r.nsf;
   return {
     rmf:Math.max(0,Math.min(0.30*I,500000-grpUsed-r.pensC)-r.rmfC),
-    pens:Math.max(0,Math.min(0.15*I,200000,500000-grpUsed-r.rmfC)-r.pensC),
-    ssf:Math.max(0,Math.min(0.30*I,200000)-Math.min(p.ssf,0.30*I,200000)),
-    esg:Math.max(0,Math.min(0.30*I,300000)-Math.min(p.esg,0.30*I,300000))};
+    pens:100000-r.it.lh+Math.max(0,Math.min(0.15*I,200000,500000-grpUsed-r.rmfC)-r.pensC),
+    esg:Math.max(0,Math.min(0.30*I,tpEsgCap(p.year))-Math.min(p.esg,0.30*I,tpEsgCap(p.year)))};
 }
-const TP_NAME={rmf:'RMF',pens:'ประกันชีวิตแบบบำนาญ',ssf:'SSF',esg:'Thai ESG'};
+const TP_NAME={rmf:'RMF',pens:'ประกันชีวิตแบบบำนาญ',esg:'Thai ESG'};
+// ปีภาษีเริ่มต้น = ปีปัจจุบันของเครื่อง (ก่อน 2570 ใช้ 2569) ; ตั้ง defaultSelected ด้วย ปุ่มล้างค่าจึงกลับมาปีเดียวกัน
+if(new Date().getFullYear()>=2027){const y=$('tp-year');y.options[1].defaultSelected=true;y.selectedIndex=1;}
 function tpRead(){
   const c=pfCollect([['tp-inc','เงินได้พึงประเมินทั้งปี',{req:1,gt0:1}],
     ['tp-kids','จำนวนบุตร',{int:1,max:20}],['tp-kids61','จำนวนบุตรคนที่ 2 ขึ้นไปที่เกิดตั้งแต่ปี 2561',{int:1,max:20}],
-    ['tp-par','จำนวนบิดามารดาที่อุปการะ',{int:1,max:4}],['tp-dis','จำนวนผู้พิการ/ทุพพลภาพที่อุปการะ',{int:1,max:20}],
+    ['tp-par','จำนวนบิดามารดาที่อุปการะ',{int:1,max:$('tp-sp').value==='1'?4:2}],['tp-dis','จำนวนผู้พิการ/ทุพพลภาพที่อุปการะ',{int:1,max:20}],
     ['tp-pre','ค่าฝากครรภ์/คลอดบุตร'],['tp-life','เบี้ยประกันชีวิต'],['tp-lifesp','เบี้ยประกันชีวิตคู่สมรส'],['tp-health','เบี้ยประกันสุขภาพ'],['tp-hpar','เบี้ยประกันสุขภาพบิดามารดา'],
-    ['tp-pvd','เงินสะสมกองทุนสำรองเลี้ยงชีพ'],['tp-gpf','เงินสะสม กบข./กองทุนครูเอกชน'],['tp-rmf','RMF'],['tp-pens','เบี้ยประกันชีวิตแบบบำนาญ'],['tp-ssf','SSF'],['tp-esg','Thai ESG'],['tp-nsf','เงินสะสม กอช.'],
+    ['tp-pvd','เงินสะสมกองทุนสำรองเลี้ยงชีพ'],['tp-gpf','เงินสะสม กบข./กองทุนครูเอกชน'],['tp-rmf','RMF'],['tp-pens','เบี้ยประกันชีวิตแบบบำนาญ'],['tp-esg','Thai ESG'],['tp-nsf','เงินสะสม กอช.'],
     ['tp-home','ดอกเบี้ยเงินกู้ซื้อบ้าน'],['tp-sso','เงินสมทบประกันสังคม'],['tp-oth','ลดหย่อนอื่น ๆ'],
     ['tp-dg','เงินบริจาคทั่วไป'],['tp-de','เงินบริจาค e-Donation'],['tp-dp','เงินบริจาคพรรคการเมือง'],['tp-wht','ภาษีที่ถูกหัก ณ ที่จ่ายแล้ว'],['tp-wa','จำนวนเงินที่ลองซื้อเพิ่ม']]);
   if(c.err)return c;
   const V=c.vals;
-  if(V['tp-kids61']>Math.max(0,V['tp-kids']-1))return {err:'บุตรคนที่ 2 ขึ้นไปที่เกิดตั้งแต่ปี 2561 ต้องไม่เกินจำนวนบุตรลบ 1'};
-  return {p:{inc:V['tp-inc'],sp:$('tp-sp').value==='1',kids:V['tp-kids'],kids61:V['tp-kids61'],par:V['tp-par'],dis:V['tp-dis'],pre:V['tp-pre'],life:V['tp-life'],lifeSp:V['tp-lifesp'],health:V['tp-health'],hpar:V['tp-hpar'],
-    pvd:V['tp-pvd'],gpf:V['tp-gpf'],rmf:V['tp-rmf'],pens:V['tp-pens'],ssf:V['tp-ssf'],esg:V['tp-esg'],nsf:V['tp-nsf'],home:V['tp-home'],sso:V['tp-sso'],oth:V['tp-oth'],dg:V['tp-dg'],de:V['tp-de'],dp:V['tp-dp']},
+  if(V['tp-kids61']>V['tp-kids'])return {err:childExtraError};
+  return {p:{inc:V['tp-inc'],year:Number($('tp-year').value),sp:$('tp-sp').value==='1',kids:V['tp-kids'],kids61:V['tp-kids61'],par:V['tp-par'],dis:V['tp-dis'],pre:V['tp-pre'],life:V['tp-life'],lifeSp:V['tp-lifesp'],health:V['tp-health'],hpar:V['tp-hpar'],
+    pvd:V['tp-pvd'],gpf:V['tp-gpf'],rmf:V['tp-rmf'],pens:V['tp-pens'],esg:V['tp-esg'],nsf:V['tp-nsf'],home:V['tp-home'],sso:V['tp-sso'],oth:V['tp-oth'],dg:V['tp-dg'],de:V['tp-de'],dp:V['tp-dp']},
     wht:V['tp-wht'],wa:V['tp-wa'],wi:$('tp-wi').value};
 }
 function calcTaxPlan(){
@@ -10996,23 +11177,25 @@ function calcTaxPlan(){
   if(![r.tax,r.ded,r.don].every(isFinite)){p4Fail('tp-res',LOAN_BIG_MSG,'tp-tw');return;}
   $('tp-o-inc').textContent=fB(r.I);$('tp-o-exp').textContent=fB(r.exp);$('tp-o-ded').textContent=fB(r.ded+r.don);
   $('tp-o-taxable').textContent=fB(r.taxable);$('tp-o-tax').textContent=fB(r.tax);
+  $('tp-o-taxl').textContent='ภาษีที่ต้องเสีย (ปีภาษี '+p.year+')';
   $('tp-o-etr').textContent=fP(r.tax/r.I*100);$('tp-o-marg').textContent=fN(tpMarg(r.taxable)*100,0)+'%';
   const wl=$('tp-o-whtl'),wv=$('tp-o-wht');
   if(d.wht>0){const diff=d.wht-r.tax;wl.textContent=diff>=0?'ภาษีที่ได้คืน':'ภาษีที่ต้องจ่ายเพิ่ม';wv.textContent=fB(Math.abs(diff));wv.className='rv '+(diff>=0?'g':'r');}
   else{wl.textContent='ได้คืน / จ่ายเพิ่ม';wv.textContent='— (ไม่ได้กรอกภาษีที่ถูกหัก)';wv.className='rv';}
-  const L=[['personal','ส่วนตัว'],['spouse','คู่สมรส'],['kids','บุตร'],['par','อุปการะบิดามารดา'],['dis','อุปการะผู้พิการ'],['pre','ฝากครรภ์/คลอดบุตร'],['lh','ประกันชีวิต + สุขภาพ'],['lifeSp','ประกันชีวิตคู่สมรส'],['hpar','ประกันสุขภาพบิดามารดา'],['grp','กลุ่มเกษียณ (PVD/กบข./RMF/บำนาญ)'],['ssf','SSF'],['esg','Thai ESG'],['nsf','กอช.'],['home','ดอกเบี้ยบ้าน'],['sso','ประกันสังคม'],['oth','ลดหย่อนอื่น ๆ'],['pol','บริจาคพรรคการเมือง']];
+  const L=[['personal','ส่วนตัว'],['spouse','คู่สมรส'],['kids','บุตร'],['par','อุปการะบิดามารดา'],['dis','อุปการะผู้พิการ'],['pre','ฝากครรภ์/คลอดบุตร'],['lh','ประกันชีวิต + สุขภาพ (รวมบำนาญส่วนแรก)'],['lifeSp','ประกันชีวิตคู่สมรส'],['hpar','ประกันสุขภาพบิดามารดา'],['grp','กลุ่มเกษียณ (PVD/กบข./กอช./RMF/บำนาญส่วนที่เหลือ)'],['esg','Thai ESG'],['home','ดอกเบี้ยบ้าน'],['sso','ประกันสังคม'],['oth','ลดหย่อนอื่น ๆ'],['pol','บริจาคพรรคการเมือง']];
   let h='<div class="twrap" style="margin-top:14px"><div class="tscroll"><table><thead><tr><th>ค่าลดหย่อนที่ใช้สิทธิ</th><th>จำนวนที่หักได้จริง</th></tr></thead><tbody>';
   L.forEach(x=>{if(r.it[x[0]]>0)h+='<tr><td>'+x[1]+'</td><td>'+fB(r.it[x[0]])+'</td></tr>';});
-  if(r.don>0)h+='<tr><td>เงินบริจาค (e-Donation นับ 2 เท่า · ไม่เกิน 10%)</td><td>'+fB(r.don)+'</td></tr>';
+  if(r.don2>0)h+='<tr><td>บริจาค 2 เท่า (หลังจำกัดเพดาน 10%)</td><td>'+fB(r.don2)+'</td></tr>';
+  if(r.don1>0)h+='<tr><td>บริจาคทั่วไป (ไม่เกิน 10% ของยอดที่เหลือ)</td><td>'+fB(r.don1)+'</td></tr>';
   h+='<tr style="font-weight:700"><td>รวมค่าลดหย่อน + บริจาค</td><td>'+fB(r.ded+r.don)+'</td></tr></tbody></table></div></div>';
   const rooms=tpRooms(p,r);
   h+='<div class="twrap" style="margin-top:14px"><div class="tscroll"><table><thead><tr><th>กองทุน/ประกันลดหย่อน</th><th>ซื้อไว้แล้ว</th><th>ซื้อเพิ่มได้อีก</th><th>ภาษีที่ประหยัดได้ถ้าซื้อเต็มสิทธิ</th></tr></thead><tbody>';
-  ['rmf','pens','ssf','esg'].forEach(k=>{
+  ['rmf','pens','esg'].forEach(k=>{
     const q=Object.assign({},p);q[k]=p[k]+rooms[k];
     const sv=r.tax-tpCompute(q).tax;
     h+='<tr><td>'+TP_NAME[k]+'</td><td>'+fB(p[k])+'</td><td>'+(rooms[k]>0?fB(rooms[k]):'เต็มสิทธิแล้ว')+'</td><td>'+(rooms[k]>0?fB(sv):'—')+'</td></tr>';
   });
-  h+='</tbody></table></div></div><div style="margin-top:8px;font-size:.76rem;color:var(--text3);line-height:1.6">เพดาน 500,000 ของกลุ่มเกษียณใช้ร่วมกันระหว่าง PVD · กบข. · RMF · ประกันบำนาญ ; แต่ละแถวคำนวณโดยให้กองอื่นคงเดิม จึงรวมแถวเข้าด้วยกันไม่ได้เสมอไป</div>';
+  h+='</tbody></table></div></div><div style="margin-top:8px;font-size:.76rem;color:var(--text3);line-height:1.6">เพดาน 500,000 ของกลุ่มเกษียณใช้ร่วมกันระหว่าง PVD · กบข. · กอช. · RMF · บำนาญส่วนที่เกินวงเงินชีวิตและสุขภาพ · แต่ละแถวคำนวณโดยให้กองอื่นคงเดิม จึงรวมแถวเข้าด้วยกันไม่ได้เสมอไป</div>';
   $('tp-tw').innerHTML=h;
   // ลองซื้อเพิ่ม
   const wi=d.wi,amt=d.wa;let wiT='ใส่จำนวนเงินในช่อง "ลองซื้อเพิ่ม" เพื่อดูภาษีที่ประหยัดได้';
@@ -11104,38 +11287,48 @@ function pcTax(t){
   return tax;
 }
 // ภาษีเงินได้หัก ณ ที่จ่ายของผู้ขายที่เป็นบุคคลธรรมดา (จากราคาประเมิน)
-function pcWht(appr,sale,years,how,outCity){
-  const yrs=Math.min(10,Math.max(1,Math.ceil(years-1e-9)));          // เศษของปีนับเป็น 1 ปี ; เกิน 10 ปีนับ 10
+function pcWht(appr,yrs,how,outCity){
   let base=appr;
   if(how!=='buy'&&outCity)base=Math.max(0,appr-200000);              // มรดก/รับให้ นอกเขต: ยกเว้น 200,000
   const exp=how==='buy'?PC_EXP[Math.min(yrs,8)-1]:0.5;
   const net=base*(1-exp);
   const tax=pcTax(net/yrs)*yrs;
-  return {yrs,exp,tax:Math.min(tax,0.2*sale),capped:tax>0.2*sale,raw:tax};
+  return {yrs,exp,tax};
 }
 function pcCompute(p){
   const hi=Math.max(p.sale,p.appr);
-  const elig=p.measure&&p.sale<=7e6&&p.appr<=7e6&&p.loan<=7e6;
+  const elig=p.measure&&p.sale<=7e6&&p.appr<=7e6;
+  const mortgageElig=elig&&p.loan<=7e6;
   const tBase=p.feeBase==='appr'?p.appr:hi;
-  const transfer=tBase*(elig?0.0001:p.rt/100);
-  const mortgage=Math.min(p.loan*(elig?0.0001:p.rm/100),200000);
-  const sbtOn=p.how!=='inh'&&p.years<=5&&!p.reg;
+  const measureRate=(p.measureRate??0.01)/100;
+  const transfer=tBase*(elig?measureRate:p.rt/100);
+  const mortgage=Math.min(p.loan*(mortgageElig?measureRate:p.rm/100),200000);
+  const diff=Number(p.transfer.slice(0,4))-Number(p.acquired.slice(0,4));
+  // เทียบเดือน-วันแบบ ISO โดยตรง กรณี 29 ก.พ. ปีที่ห้า 1 มี.ค. จึงเกิน
+  const within5=diff<5||(diff===5&&p.transfer.slice(5)<=p.acquired.slice(5));
+  const sbtOn=p.how!=='inh'&&within5&&!p.reg;
   const sbt=sbtOn?hi*p.rs/100:0;
-  const stamp=sbtOn?0:hi*p.ra/100;
-  const w=pcWht(p.appr,p.sale,p.years,p.how,p.outCity);
+  const stamp=sbtOn?0:p.ra===0.5?(hi<200?0:Math.ceil(hi/200)):hi*p.ra/100;
+  const w=pcWht(p.appr,Math.min(10,diff+1),p.how,p.outCity);
   const comm=p.sale*p.comm/100;
   const tb=p.split==='buyer'?transfer:p.split==='seller'?0:transfer/2,ts=transfer-tb;
   const buyer=tb+mortgage,seller=ts+sbt+stamp+w.tax+comm;
-  return {hi,elig,transfer,mortgage,sbtOn,sbt,stamp,wht:w,comm,tb,ts,buyer,seller};
+  return {hi,elig,mortgageElig,transfer,mortgage,sbtOn,sbt,stamp,wht:w,comm,tb,ts,buyer,seller};
 }
 function calcProp(){
-  const c=pfCollect([['pcost-sale','ราคาซื้อขาย',{req:1,gt0:1}],['pcost-appr','ราคาประเมินทุนทรัพย์',{req:1,gt0:1}],['pcost-loan','วงเงินจำนอง'],['pcost-years','ระยะเวลาที่ผู้ขายถือครอง',{req:1,gt0:1,max:100}],
+  const c=pfCollect([['pcost-sale','ราคาซื้อขาย',{req:1,gt0:1}],['pcost-appr','ราคาประเมินทุนทรัพย์',{req:1,gt0:1}],['pcost-loan','วงเงินจำนอง'],
     ['pcost-comm','ค่านายหน้า',{max:20}],['pcost-rt','อัตราค่าธรรมเนียมการโอน',{req:1,max:10}],['pcost-rm','อัตราค่าจดจำนอง',{req:1,max:10}],['pcost-rs','อัตราภาษีธุรกิจเฉพาะ',{req:1,max:20}],['pcost-ra','อัตราอากรแสตมป์',{req:1,max:10}]]);
   if(c.err){p4Fail('pcost-res',c.err,'pcost-tw');return;}
+  const rate=pfRead($('pcost-rate'),'อัตรามาตรการ (%)',{max:100});
+  if(rate.err){p4Fail('pcost-res',rate.err,'pcost-tw');return;}
   const V=c.vals;
-  const p={sale:V['pcost-sale'],appr:V['pcost-appr'],loan:V['pcost-loan'],years:V['pcost-years'],comm:V['pcost-comm'],rt:V['pcost-rt'],rm:V['pcost-rm'],rs:V['pcost-rs'],ra:V['pcost-ra'],
-    how:$('pcost-how').value,reg:$('pcost-reg').value==='1',outCity:$('pcost-loc').value==='out',split:$('pcost-split').value,feeBase:$('pcost-base').value,measure:$('pcost-measure').value==='1'};
-  const bad=firstErr([[p.loan>p.sale*1.5,'วงเงินจำนองสูงกว่าราคาซื้อขายมากผิดปกติ — ตรวจตัวเลข']]);
+  const p={sale:V['pcost-sale'],appr:V['pcost-appr'],loan:V['pcost-loan'],acquired:$('pcost-acquired').value,transfer:$('pcost-transfer').value,comm:V['pcost-comm'],rt:V['pcost-rt'],rm:V['pcost-rm'],rs:V['pcost-rs'],ra:V['pcost-ra'],
+    how:$('pcost-how').value,reg:$('pcost-reg').value==='1',outCity:$('pcost-loc').value==='out',split:$('pcost-split').value,feeBase:$('pcost-base').value,measureRate:rate.blank?0.01:rate.v,measure:$('pcost-measure').value==='1'};
+  const bad=firstErr([
+    [!p.acquired||!p.transfer||p.acquired.length!==10||p.transfer.length!==10,'กรุณากรอกวันที่ได้มาและวันโอนให้ครบ (ปี ค.ศ. 4 หลัก)'],
+    [[p.acquired,p.transfer].some(d=>d<'1900'||d>'2201'),'ปีของวันที่ได้มาและวันโอนต้องเป็น ค.ศ. 1900–2200 (ถ้าเป็น พ.ศ. ให้ลบ 543)'],
+    [p.transfer<p.acquired,'วันโอนต้องไม่ก่อนวันที่ได้มา'],
+    [p.loan>p.sale*1.5,'วงเงินจำนองสูงกว่าราคาซื้อขายมากผิดปกติ — ตรวจตัวเลข']]);
   if(bad){p4Fail('pcost-res',bad,'pcost-tw');return;}
   const r=pcCompute(p);
   if(![r.buyer,r.seller,r.wht.tax].every(isFinite)){p4Fail('pcost-res',LOAN_BIG_MSG,'pcost-tw');return;}
@@ -11143,16 +11336,18 @@ function calcProp(){
   $('pcost-net').textContent=fB(p.sale-r.seller);$('pcost-total').textContent=fB(r.buyer+r.seller);
   const row=(a,b,c2)=>'<tr><td>'+a+'</td><td>'+b+'</td><td>'+c2+'</td></tr>';
   let h='<div class="twrap" style="margin-top:14px"><div class="tscroll"><table><thead><tr><th>รายการ</th><th>ผู้ซื้อ</th><th>ผู้ขาย</th></tr></thead><tbody>';
-  h+=row('ค่าธรรมเนียมการโอน ('+fN(r.elig?0.01:p.rt,2)+'%'+(r.elig?' · มาตรการลด':'')+')',fB(r.tb),fB(r.ts));
-  h+=row('ค่าจดจำนอง ('+fN(r.elig?0.01:p.rm,2)+'%'+(r.elig?' · มาตรการลด':', ไม่เกิน ฿200,000')+')',fB(r.mortgage),'—');
+  h+=row('ค่าธรรมเนียมการโอน ('+(r.elig?p.measureRate:fN(p.rt,2))+'%'+(r.elig?' · มาตรการลด':'')+')',fB(r.tb),fB(r.ts));
+  h+=row('ค่าจดจำนอง ('+(r.mortgageElig?p.measureRate:fN(p.rm,2))+'%'+(r.mortgageElig?' · มาตรการลด':', ไม่เกิน ฿200,000')+')',fB(r.mortgage),'—');
   h+=row('ภาษีธุรกิจเฉพาะ ('+fN(p.rs,2)+'%)'+(r.sbtOn?'':' <span style="color:var(--text3)">ไม่เข้าข่าย</span>'),'—',r.sbtOn?fB(r.sbt):'—');
   h+=row('อากรแสตมป์ ('+fN(p.ra,2)+'%)'+(r.sbtOn?' <span style="color:var(--text3)">ยกเว้นเมื่อเสียภาษีธุรกิจเฉพาะ</span>':''),'—',r.sbtOn?'—':fB(r.stamp));
-  h+=row('ภาษีเงินได้หัก ณ ที่จ่าย (ถือครอง '+r.wht.yrs+' ปี · หักค่าใช้จ่าย '+fN(r.wht.exp*100,0)+'%)'+(r.wht.capped?' <span style="color:var(--gold)">ติดเพดาน 20% ของราคาขาย</span>':''),'—',fB(r.wht.tax));
+  h+=row('ภาษีเงินได้หัก ณ ที่จ่าย (นับ '+r.wht.yrs+' ปีปฏิทิน · หักค่าใช้จ่าย '+fN(r.wht.exp*100,0)+'%)','—',fB(r.wht.tax));
   if(p.comm>0)h+=row('ค่านายหน้า ('+fN(p.comm,2)+'%)','—',fB(r.comm));
   h+='<tr style="font-weight:700"><td>รวม</td><td>'+fB(r.buyer)+'</td><td>'+fB(r.seller)+'</td></tr></tbody></table></div></div>';
   const notes=[];
-  if(p.measure&&!r.elig)notes.push('⚠️ ไม่เข้าเงื่อนไขมาตรการ 0.01% (ราคาซื้อขาย ราคาประเมิน และวงเงินจำนองต้องไม่เกิน ฿7,000,000) — คิดอัตราปกติ');
-  if(p.measure&&r.elig)notes.push('ใช้อัตรา 0.01% ตามที่ติ๊กไว้ — ต้องตรวจเงื่อนไขและช่วงเวลาของมาตรการกับสำนักงานที่ดินก่อนใช้จริง');
+  if(p.measure&&!r.elig)notes.push('⚠️ ราคาซื้อขายหรือราคาประเมินเกิน ฿7,000,000 จึงคิดทั้งค่าโอนและค่าจดจำนองในอัตราปกติ');
+  if(r.elig&&!r.mortgageElig)notes.push('ลดเฉพาะค่าโอนเหลือ '+p.measureRate+'% วงเงินจำนองเกิน ฿7,000,000 จึงคิดค่าจดจำนองอัตราปกติ');
+  if(r.elig)notes.push('โปรดตรวจสิทธิกับสำนักงานที่ดิน มาตรการถึง 30 มิ.ย. 2570 โปรแกรมไม่ตรวจช่วงวันโอนอัตโนมัติ');
+  if(p.how!=='buy'&&p.outCity)notes.push('คำนวณโดยถือว่ายังไม่ได้ใช้วงเงินยกเว้น ฿200,000 ในปีภาษีนี้ หากเคยใช้แล้วอย่าหักซ้ำ');
   notes.push('ภาษีหัก ณ ที่จ่ายคิดสำหรับผู้ขายที่เป็นบุคคลธรรมดาจากราคาประเมิน ; ไม่รวมค่าประเมินหลักประกัน ประกันอัคคีภัย ค่านิติบุคคลอาคารชุด ค่าดำเนินการอื่น ๆ');
   $('pcost-tw').innerHTML=h+'<div style="margin-top:10px;font-size:.78rem;color:var(--text2);line-height:1.7">'+notes.map(x=>'• '+escH(x)).join('<br>')+'</div>';
   show('pcost-res');
@@ -11171,21 +11366,58 @@ function mcNormals(seed,count){
 }
 // ผลตอบแทนรายปีแบบ lognormal ที่ค่าเฉลี่ยเลขคณิตของ (1+R) = 1+mu และ SD ของ R = sig
 function mcLogP(mu,sig){const s2=Math.log(1+sig*sig/((1+mu)*(1+mu)));return {m:Math.log(1+mu)-s2/2,s:Math.sqrt(s2),mu,sig};}
-// p: age,ret,end,w0,c(รายเดือน),cg,rpre,vpre,rpost,vpost,inf,sp,pen,n (อัตราเป็นเศษส่วน) ; z = ตัวสุ่มปกติมาตรฐาน n*Y ค่า
+// p: age,ret,end,w0,c(รายเดือน),cg,rpre,vpre,rpost,vpost,inf,sp,pen,penAge,penType,n (อัตราเป็นเศษส่วน) ; z = ตัวสุ่มปกติมาตรฐาน n*Y ค่า
 function mcRun(p,z){
   const Y=p.end-p.age,ret=p.ret-p.age,n=p.n,A=mcLogP(p.rpre,p.vpre),B=mcLogP(p.rpost,p.vpost);
-  const need=Math.max(0,(p.sp-p.pen)*12),c0=p.c*12;
+  const indexedNeed=Math.max(0,(p.sp-p.pen)*12),c0=p.c*12;
   const wRet=new Float64Array(n),wEnd=new Float64Array(n),ruin=new Int16Array(n).fill(-1);
   const dRet=Math.pow(1+p.inf,ret),dEnd=Math.pow(1+p.inf,Y);
+  // เมื่อยอดหลังถอนใกล้ศูนย์ ตรวจซ้ำเป็นเศษส่วนฐานสิบ ใช้ผลตอบแทนสุ่มชุดเดิม
+  // เก็บอัตราคงที่จากช่อง % ก่อนหารด้วย 100 เพื่อไม่ขยายเศษจากการแปลงหน่วย
+  const fixed=(ret===0||!A.sig)&&!B.sig,checked=[];
+  function checkBalance(s,last){
+    if(fixed&&checked[last]!==undefined)return checked[last];
+    const factors=[];
+    for(let i=0;i<last;i++){
+      const L=i<ret?A:B;
+      factors.push(L.sig?1+(Math.exp(L.m+L.s*z[s*Y+i])-1):0);
+    }
+    const [unit,start,save,sp,pen,cg,inf,pre,post,...growth]=satangScale([
+      p.w0,p.c,p.sp,p.pen,...(p.pct||[p.cg,p.inf,p.rpre,p.rpost]),...factors]);
+    const base=p.pct?unit*100n:unit;
+    let balance=start,den=unit,prices=1n,savings=1n;
+    for(let i=0;i<=last;i++){
+      const before=i<ret,L=before?A:B;
+      if(!before){
+        const income=p.age+i<p.penAge?0n:pen*(p.penType==='indexed'?prices:den/unit);
+        const need=sp*prices-income;
+        if(need>0n)balance-=12n*need;
+        if(balance*200n<=-den){if(fixed)checked[last]=-1;return -1;} // ขาดตั้งแต่ครึ่งสตางค์
+        if(balance<0n)balance=0n;
+        if(i===last)break;
+      }
+      balance*=L.sig?growth[i]*(base/unit):base+(before?pre:post);
+      if(before)balance+=12n*save*savings*base;
+      prices*=base+inf;savings*=base+cg;den*=base;
+    }
+    const value=Number(balance*10n**30n/den)/1e30;
+    if(fixed)checked[last]=value;
+    return value;
+  }
   for(let s=0;s<n;s++){
-    let W=p.w0,wr=ret===0?p.w0:0,dead=false;
+    let W=p.w0,wr=ret===0?p.w0:0,dead=false,scale=p.w0;
     for(let t=0;t<Y;t++){
       const L=t<ret?A:B,R=L.sig===0?L.mu:Math.exp(L.m+L.s*z[s*Y+t])-1;
-      if(t<ret){W=W*(1+R)+c0*Math.pow(1+p.cg,t);if(t===ret-1)wr=W;}
+      if(t<ret){W=W*(1+R)+c0*Math.pow(1+p.cg,t);scale=W;if(t===ret-1)wr=W;}
       else{
-        W-=need*Math.pow(1+p.inf,t);
+        const inflation=Math.pow(1+p.inf,t),before=W;
+        if(p.age+t<p.penAge)W-=p.sp*12*inflation;
+        else W-=p.penType==='indexed'?indexedNeed*inflation:Math.max(0,p.sp*12*inflation-p.pen*12);
+        // ขนาดกระแสเงินสะสมใช้เลือกจุดตรวจซ้ำเท่านั้น ไม่ใช่เกณฑ์ยกยอดขาด
+        scale+=p.sp*12*inflation;
+        if(W!==before&&Math.abs(W)<=0.005+8*(t+1)*Number.EPSILON*scale)W=checkBalance(s,t);
         if(W<0){dead=true;ruin[s]=p.age+t;W=0;break;}
-        W*=1+R;
+        W*=1+R;scale*=1+R;
       }
     }
     wRet[s]=wr/dRet;wEnd[s]=dead?0:W/dEnd;
@@ -11198,11 +11430,13 @@ function calcMc(){
     ['mc-w0','เงินออมปัจจุบัน'],['mc-c','เงินออมต่อเดือนก่อนเกษียณ'],['mc-cg','อัตราออมเพิ่มขึ้นต่อปี',{max:50}],
     ['mc-rpre','ผลตอบแทนเฉลี่ยก่อนเกษียณ',{req:1,neg:1,min:-50,max:100}],['mc-vpre','ความผันผวน (SD) ก่อนเกษียณ',{req:1,max:100}],
     ['mc-rpost','ผลตอบแทนเฉลี่ยหลังเกษียณ',{req:1,neg:1,min:-50,max:100}],['mc-vpost','ความผันผวน (SD) หลังเกษียณ',{req:1,max:100}],
-    ['mc-inf','เงินเฟ้อต่อปี',{req:1,max:50}],['mc-sp','ค่าใช้จ่ายต่อเดือนหลังเกษียณ (มูลค่าวันนี้)',{req:1,gt0:1}],['mc-pen','รายได้หลังเกษียณต่อเดือน (มูลค่าวันนี้)'],
+    ['mc-inf','เงินเฟ้อต่อปี',{req:1,max:50}],['mc-sp','ค่าใช้จ่ายต่อเดือนหลังเกษียณ (มูลค่าวันนี้)',{req:1,gt0:1}],['mc-pen','รายได้หลังเกษียณต่อเดือน'],
+    ['mc-penage','อายุที่เริ่มได้รับรายได้',{int:1,min:15,max:120}],
     ['mc-n','จำนวนรอบจำลอง',{req:1,int:1,min:500,max:20000}],['mc-seed','Seed',{req:1,int:1,max:2147483647}]]);
   if(c.err){p4Fail('mc-res',c.err,'mc-tw');return;}
   const V=c.vals;
-  const p={age:V['mc-age'],ret:V['mc-ret'],end:V['mc-end'],w0:V['mc-w0'],c:V['mc-c'],cg:V['mc-cg']/100,rpre:V['mc-rpre']/100,vpre:V['mc-vpre']/100,rpost:V['mc-rpost']/100,vpost:V['mc-vpost']/100,inf:V['mc-inf']/100,sp:V['mc-sp'],pen:V['mc-pen'],n:V['mc-n']};
+  const p={age:V['mc-age'],ret:V['mc-ret'],end:V['mc-end'],w0:V['mc-w0'],c:V['mc-c'],cg:V['mc-cg']/100,rpre:V['mc-rpre']/100,vpre:V['mc-vpre']/100,rpost:V['mc-rpost']/100,vpost:V['mc-vpost']/100,inf:V['mc-inf']/100,sp:V['mc-sp'],pen:V['mc-pen'],penAge:Math.max(V['mc-ret'],V['mc-penage']),penType:$('mc-pentype').value,n:V['mc-n']};
+  p.pct=[V['mc-cg'],V['mc-inf'],V['mc-rpre'],V['mc-rpost']];
   const bad=firstErr([[p.ret<p.age,'อายุที่เกษียณต้องไม่น้อยกว่าอายุปัจจุบัน'],[p.end<=p.ret,'อายุที่วางแผนถึงต้องมากกว่าอายุที่เกษียณ'],[p.end-p.age>100,'ช่วงวางแผนต้องไม่เกิน 100 ปี']]);
   if(bad){p4Fail('mc-res',bad,'mc-tw');return;}
   const Y=p.end-p.age,z=mcNormals(V['mc-seed'],p.n*Y);
@@ -11218,7 +11452,10 @@ function calcMc(){
   const q=[.1,.5,.9];
   let h='<div class="twrap" style="margin-top:14px"><div class="tscroll"><table><thead><tr><th>เปอร์เซ็นไทล์</th><th>เงินสะสม ณ อายุ '+p.ret+'</th><th>เงินคงเหลือ ณ อายุ '+p.end+'</th></tr></thead><tbody>';
   [['P10 (กรณีแย่)',0],['P50 (กลาง)',1],['P90 (กรณีดี)',2]].forEach(x=>{h+='<tr><td>'+x[0]+'</td><td>'+fB(mcQ(r.wRet,q[x[1]]))+'</td><td>'+fB(mcQ(r.wEnd,q[x[1]]))+'</td></tr>';});
-  h+='</tbody></table></div></div><div style="margin-top:8px;font-size:.76rem;color:var(--text3);line-height:1.6">ทุกตัวเลขเป็นมูลค่าเงินวันนี้ (หักเงินเฟ้อแล้ว) · รอบที่เงินหมดนับเงินคงเหลือเป็น 0 · ผลเปลี่ยนเมื่อเปลี่ยน Seed หรือจำนวนรอบ แต่ Seed เดิมให้ผลเดิมทุกครั้ง</div>';
+  const incomeType=p.penType==='indexed'?'รายได้ปรับตามเงินเฟ้อจากมูลค่าเงินวันนี้':'รายได้จ่ายคงที่ตามจำนวนบาทที่ได้รับจริงหลังเกษียณ';
+  const incomeNote=!p.pen?'ไม่มีรายได้หลังเกษียณ':p.penAge>=p.end?'เริ่มรับรายได้เมื่ออายุ '+p.penAge+' ปี จึงถอนเต็มค่าใช้จ่ายตลอดช่วงเกษียณในแผน':
+    (p.penAge>p.ret?'ถอนเต็มค่าใช้จ่ายก่อนอายุ '+p.penAge+' ปี · ':'')+'เริ่มหัก'+incomeType+' ตั้งแต่อายุ '+p.penAge+' ปี';
+  h+='</tbody></table></div></div><div style="margin-top:8px;font-size:.76rem;color:var(--text3);line-height:1.6">ค่าใช้จ่ายปรับตามเงินเฟ้อทุกปี · '+incomeNote+' · ถ้ามีรายได้ทั้งสองแบบ ให้เลือก “จ่ายคงที่” เพื่อเผื่อไว้ก่อน<br>ยอดเงินในตารางเป็นมูลค่าเงินวันนี้ (หักเงินเฟ้อแล้ว) · รอบที่เงินหมดนับเงินคงเหลือเป็น 0 · ผลเปลี่ยนเมื่อเปลี่ยน Seed หรือจำนวนรอบ แต่ Seed เดิมให้ผลเดิมทุกครั้ง</div>';
   $('mc-tw').innerHTML=h;
   show('mc-res');
 }
@@ -11313,11 +11550,15 @@ function calcRw(){
   const V=c.vals,cash=V['rwy-cash'],rev=V['rwy-rev'],exp=V['rwy-exp'],rg=V['rwy-rg']/100,eg=V['rwy-eg']/100,tg=V['rwy-tg'];
   const burn=exp-rev,st=burn>0?rwSim(cash,rev,exp,0,0,600):Infinity,sc=rwSim(cash,rev,exp,rg,eg,600);
   $('rwy-gross').textContent=fB(exp);
-  const nb=$('rwy-burn');nb.textContent=burn>0?fB(burn)+'/เดือน':'กระแสเงินสดเป็นบวก ('+fB(-burn)+'/เดือน)';nb.className='rv '+(burn>0?'r':'g');
+  const nb=$('rwy-burn');nb.textContent=burn>0?fB(burn)+'/เดือน':burn===0?'รับเท่ากับจ่าย (฿0.00/เดือน)':'กระแสเงินสดเป็นบวก ('+fB(-burn)+'/เดือน)';nb.className='rv '+(burn>0?'r':'g');
   const fmt=x=>x===Infinity?'ไม่หมดภายใน 50 ปี':fN(x,1)+' เดือน';
   $('rwy-run').textContent=fmt(st);$('rwy-sc').textContent=fmt(sc);
   const tn=cash/tg;
-  $('rwy-cut').textContent=burn<=0?'ไม่ต้องลด (กระแสเงินสดเป็นบวก)':(burn<=tn+1e-9?'ถึงเป้าแล้ว':'ลดเงินสดสุทธิที่เผาลง '+fB(burn-tn)+'/เดือน (หรือเพิ่มรายรับ) จึงจะอยู่ได้ '+fN(tg,0)+' เดือน');
+  const short=sc<tg&&(rg!==0||eg!==0);
+  const cut=burn>tn+1e-9?'ลดเงินสดสุทธิที่เผาลง '+fB(burn-tn)+'/เดือน (หรือเพิ่มรายรับ) จึงจะอยู่ได้ '+tg+' เดือน':
+    short?'':burn<=0?'ไม่ต้องลดรายจ่าย':'ถึงเป้าแล้ว';
+  $('rwy-cut').textContent=(short?'⚠️ ตามอัตราเติบโตที่กรอก เงินสดจะหมดก่อนเป้า '+tg+' เดือน':'')+
+    (cut?(short?' · ':'')+cut+' (กรณีรับจ่ายคงที่)':'');
   show('rwy-res');
 }
 
@@ -11463,8 +11704,10 @@ function calcPLT(){
   const x=c.vals;
   const rv=$('plt-r').value;
   const pv=$('plt-p').value.trim();
+  const vat=$('plt-v').value==='0'?{v:0}:pfRead($('plt-vat'),'อัตรา VAT (%)',{max:100});
+  if(vat.err)return fail(vat.err);
   const r=plCalc({C:x['plt-c'],pk:x['plt-pk'],sh:x['plt-sh'],fx:x['plt-fx'],com:x['plt-com'],pay:x['plt-pay'],ads:x['plt-ads'],
-    vat:Number($('plt-v').value),mode:mode,g:x['plt-g'],step:rv==='e9'?'e9':Number(rv),pset:pv===''?null:x['plt-p']});
+    vat:vat.blank?7:vat.v,mode:mode,g:x['plt-g'],step:rv==='e9'?'e9':Number(rv),pset:pv===''?null:x['plt-p']});
   if(r.err)return fail(r.err);
   if(![r.price,r.breakeven,r.rec.profit].every(isFinite)||(r.set&&!isFinite(r.set.profit)))return fail(PB_BIG);
   $('plt-be').textContent=fB(r.breakeven);
@@ -11481,7 +11724,7 @@ function calcPLT(){
   const pc=(lbl,fn)=>'<tr><td>'+lbl+'</td>'+cols.map(cc=>{const v=fn(cc);return '<td'+(v!==null&&v<0?' style="color:var(--red)"':'')+'>'+(v===null?'—':fN(v,2)+'%')+'</td>';}).join('')+'</tr>';
   let h='<div class="twrap"><div class="tscroll"><table class="uctbl"><thead><tr><th>ต่อ 1 ชิ้น</th><th>ราคาแนะนำ</th>'+(hasSet?'<th>ราคาที่ตั้งไว้</th>':'')+'</tr></thead><tbody>';
   h+=row('ราคาขาย (ลูกค้าจ่าย)',cc=>cc.price,1);
-  h+=row('VAT ที่ต้องนำส่ง',cc=>cc.vat);
+  h+=row('ภาษีขาย (VAT ในราคา)',cc=>cc.vat);
   h+=row('ค่าคอมมิชชั่น',cc=>cc.com);
   h+=row('ค่าธุรกรรม/ชำระเงิน',cc=>cc.pay);
   h+=row('ค่าโฆษณา/โปรแกรมอื่น',cc=>cc.ads);
@@ -11499,7 +11742,7 @@ function calcPLT(){
 
 /* ─── ค่าไฟเครื่องใช้ไฟฟ้า + โซลาร์เซลล์คุ้มไหม (elc) · เพิ่ม 2026-11-25 ─── */
 // เครื่องใช้ไฟฟ้า: หน่วย(kWh)/เดือน = วัตต์ × จำนวนเครื่อง × ชม./วัน × วัน/เดือน ÷ 1000 ; ค่าไฟ = หน่วย × ค่าไฟเฉลี่ยต่อหน่วยที่ผู้ใช้กรอก
-// โซลาร์: ปีที่ t ผลิต = kWp × yield × (1−เสื่อม)^(t−1) ; ประหยัด = ผลิต × (ใช้เอง% × ค่าไฟ_t + (1−ใช้เอง%) × ราคารับซื้อ) − ค่าบำรุงรักษา ; ค่าไฟ_t = ค่าไฟ × (1+ขึ้น%)^(t−1)
+// โซลาร์: ปีที่ t ผลิต = kWp × yield × (1−เสื่อม)^(t−1) ขายส่วนเกินไม่เกินเพดาน × 12 เฉพาะปีในสัญญา
 // คืนทุน = ปีที่ผลรวมสะสมถึงค่าติดตั้งครั้งแรก + สอดแทรกเส้นตรงในปีนั้น
 /*ELC-CORE-BEGIN*/
 function elcAppl(o){
@@ -11524,23 +11767,43 @@ function elcAppl(o){
   return{rows:rows,kwh:tk,month:tm,year:tm*12,top:top};
 }
 function elcSolar(o){
-  const nums=[o.kwp,o.cost,o.yld,o.self,o.rate,o.sell,o.deg,o.esc,o.maint,o.life];
+  const cap=o.cap??700,term=o.term??20;
+  const nums=[o.kwp,o.cost,o.yld,o.self,o.rate,o.sell,o.deg,o.esc,o.maint,o.life,cap,term];
   if(!nums.every(x=>typeof x==='number'&&isFinite(x)))return{err:'กรุณากรอกตัวเลขให้ครบ'};
   if(!(o.kwp>0))return{err:'ขนาดระบบ (kWp) ต้องมากกว่า 0'};
   if(!(o.cost>0))return{err:'ค่าติดตั้งต้องมากกว่า 0'};
   if(!(o.yld>0)||o.yld>3000)return{err:'ผลผลิตต่อ kWp ต่อปีต้องมากกว่า 0 และไม่เกิน 3,000 kWh'};
   if(o.self<0||o.self>100)return{err:'สัดส่วนที่ใช้เองต้องอยู่ระหว่าง 0–100%'};
   if(o.rate<0||o.sell<0)return{err:'ค่าไฟและราคารับซื้อต้องไม่ติดลบ'};
+  if(cap<0)return{err:'เพดานรับซื้อต้องไม่ติดลบ'};
+  if(!Number.isInteger(term)||term<0||term>40)return{err:'ระยะสัญญารับซื้อต้องเป็นจำนวนเต็ม 0–40 ปี'};
   if(o.deg<0||o.deg>=100)return{err:'อัตราเสื่อมต้องอยู่ระหว่าง 0 ถึงน้อยกว่า 100%'};
   if(o.esc<0||o.esc>100)return{err:'ค่าไฟที่ขึ้นต่อปีต้องอยู่ระหว่าง 0–100%'};
   if(o.maint<0)return{err:'ค่าบำรุงรักษาต้องไม่ติดลบ'};
   if(!Number.isInteger(o.life)||o.life<1||o.life>40)return{err:'อายุใช้งานต้องเป็นจำนวนเต็ม 1–40 ปี'};
   const s=o.self/100,d=o.deg/100,e=o.esc/100;
-  const years=[];let cum=0,pay=null,totalKwh=0;
+  const limit=cap*12;
+  function overCap(surplus,t){
+    // ตรวจที่เส้นเพดานด้วยค่าฐานสิบ เพื่อคงผลเดิมเมื่อขายได้พอดี
+    if(Math.abs(surplus-limit)>4*(t+1)*Number.EPSILON*surplus)return surplus>limit;
+    const [u,k,y,self,deg,c]=satangScale([o.kwp,o.yld,o.self,o.deg,cap]),pct=100n*u;
+    return k*y*(pct-self)*(pct-deg)**BigInt(t-1)>12n*c*u*pct**BigInt(t);
+  }
+  const years=[];let cum=0,pay=null,totalKwh=0,capped=false,expired=false;
   for(let t=1;t<=o.life;t++){
     const kwh=o.kwp*o.yld*Math.pow(1-d,t-1);
     const rate=o.rate*Math.pow(1+e,t-1);
-    const gross=kwh*(s*rate+(1-s)*o.sell);
+    const surplus=kwh*(100-o.self)/100;
+    let gross=kwh*(s*rate+(1-s)*o.sell); // คงลำดับการคำนวณเดิมถ้าขายได้ครบ
+    if(o.sell>0&&surplus>0){
+      if(t>term){
+        gross=kwh*(s*rate);
+        if(cap>0||term===0)expired=true;
+      }else if(overCap(surplus,t)){
+        gross=kwh*(s*rate)+limit*o.sell;
+        capped=true;
+      }
+    }
     const net=gross-o.maint;
     const prev=cum;cum+=net;totalKwh+=kwh;
     if(pay===null&&cum>=o.cost-1e-7)pay=(t-1)+(o.cost-prev)/net;
@@ -11548,7 +11811,7 @@ function elcSolar(o){
   }
   if(![cum,totalKwh].every(isFinite))return{err:'ตัวเลขใหญ่เกินไป'};
   return{years:years,pay:pay,first:years[0].net,firstKwh:years[0].kwh,total:cum,gain:cum-o.cost,roi:(cum-o.cost)/o.cost*100,
-         totalKwh:totalKwh,lcoe:(o.cost+o.maint*o.life)/totalKwh};
+         totalKwh:totalKwh,lcoe:(o.cost+o.maint*o.life)/totalKwh,...(capped?{capped}:{}),...(expired?{expired}:{})};
 }
 /*ELC-CORE-END*/
 
@@ -11583,7 +11846,7 @@ function evcCalc(o){
   // จุดคุ้มทุนระยะทาง/ปี
   const D=(E.price-E.price*E.resale/100+E.one)-(G.price-G.price*G.resale/100+G.one);
   const F=(E.ins+E.mnt+E.tax)-(G.ins+G.mnt+G.tax);
-  const A=D+o.n*F,k=pkG-pkE;
+  const A=D+o.n*F,k0=pkG-pkE,k=Math.abs(k0)<=1e-9*Math.max(pkG,pkE)?0:k0;
   let be;
   if(k>0)be=A>0?{type:'above',km:A/(o.n*k)}:{type:'always'};
   else if(k<0)be=A<0?{type:'below',km:(-A)/(o.n*(-k))}:{type:'never'};
@@ -11685,13 +11948,16 @@ function calcELS(){
     ['elc-self','สัดส่วนที่ใช้เอง (%)',{req:1,zeroHint:'กรอก 0 ได้',max:100}],
     ['elc-r2','ค่าไฟที่ประหยัดได้ต่อหน่วย',{req:1,zeroHint:'กรอก 0 ได้',max:1000}],
     ['elc-sell','ราคารับซื้อส่วนเกิน',{req:1,zeroHint:'กรอก 0 ได้ถ้าไม่ขายคืน',max:1000}],
+    ['elc-cap','เพดานรับซื้อ',{max:Number.MAX_VALUE}],
+    ['elc-term','ระยะสัญญารับซื้อ (ปี)',{int:1,max:40}],
     ['elc-deg','อัตราเสื่อมประสิทธิภาพต่อปี (%)',{req:1,zeroHint:'กรอก 0 ได้',max:99.99}],
     ['elc-esc','ค่าไฟขึ้นต่อปี (%)',{req:1,zeroHint:'กรอก 0 ได้',max:100}],
     ['elc-mnt','ค่าบำรุงรักษาต่อปี',{req:1,zeroHint:'กรอก 0 ได้',max:1e8}],
     ['elc-life','อายุใช้งาน (ปี)',{req:1,int:1,gt0:1,max:40}]]);
   if(c.err)return fail(c.err);
   const x=c.vals;
-  const r=elcSolar({kwp:x['elc-kwp'],cost:x['elc-cost'],yld:x['elc-yld'],self:x['elc-self'],rate:x['elc-r2'],sell:x['elc-sell'],
+  const cap=isBlank('elc-cap')?700:x['elc-cap'],term=isBlank('elc-term')?20:x['elc-term'];
+  const r=elcSolar({kwp:x['elc-kwp'],cost:x['elc-cost'],yld:x['elc-yld'],self:x['elc-self'],rate:x['elc-r2'],sell:x['elc-sell'],cap,term,
     deg:x['elc-deg'],esc:x['elc-esc'],maint:x['elc-mnt'],life:x['elc-life']});
   if(r.err)return fail(r.err);
   $('elc-pay').textContent=r.pay===null?'ไม่คืนทุนภายใน '+x['elc-life']+' ปี':fN(r.pay,1)+' ปี (~'+fN(Math.round(r.pay*12),0)+' เดือน)';
@@ -11700,7 +11966,12 @@ function calcELS(){
   $('elc-lc').textContent=fB(r.lcoe)+' /หน่วย (ค่าไฟที่ประหยัดปีแรก '+fB(x['elc-r2'])+')';
   let h='<div class="twrap"><div class="tscroll"><table class="uctbl"><thead><tr><th>ปีที่</th><th>ผลิตไฟ (kWh)</th><th>ประหยัดสุทธิ</th><th>สะสม − ค่าติดตั้ง</th></tr></thead><tbody>';
   r.years.forEach(y=>{h+='<tr><td>'+y.t+'</td><td>'+fN(y.kwh,0)+'</td><td>'+fB(y.net)+'</td><td'+(y.after>=0?' style="color:var(--green)"':'')+'>'+fB(y.after)+'</td></tr>';});
-  $('elc-twb').innerHTML=h+'</tbody></table></div></div>';
+  const notes=[];
+  if(r.capped)notes.push(cap===0?'เพดานรับซื้อเป็น 0 จึงไม่มีรายได้ขายไฟ':'บางปีมีไฟเหลือเกินเพดาน จึงนับยอดขายไม่เกิน '+cap+' หน่วย/เดือน × 12');
+  if(r.expired)notes.push('ไม่มีรายได้ขายไฟตั้งแต่ปีที่ '+(term+1)+' เป็นต้นไป');
+  const drop=r.pay===null?null:r.years.find(y=>y.t>r.pay&&y.after<-1e-7);
+  if(drop)notes.push('⚠️ หลังคืนทุนครั้งแรก ยอดสะสมกลับมาต่ำกว่าค่าติดตั้งในปีที่ '+drop.t+(r.gain<0?' และเมื่อสิ้นอายุยังขาดทุน':''));
+  $('elc-twb').innerHTML=(notes.length?'<div style="margin-top:10px;color:var(--gold)">หมายเหตุ · '+notes.join('<br>')+'</div>':'')+h+'</tbody></table></div></div>';
   show('elc-resb');
 }
 /*ELC-DOM-END*/
@@ -11785,7 +12056,7 @@ function calcEOQ(){
   $('eoq-rop').textContent=fN(Math.ceil(r.rop-1e-9),0)+' หน่วย';
   let t='ถึงจุดสั่งซ้ำ = ยอดขายเฉลี่ย '+fN(r.d,2)+' หน่วย/วัน × lead time '+fN(x['eoq-l'],2)+' วัน'+(r.ss>0?' + สต็อกสำรอง '+u(r.ss)+' หน่วย':'')+' · สต็อกสูงสุดหลังของเข้า ≈ '+u(r.maxInv)+' หน่วย';
   if(r.rop>r.maxInv)t+='<br>⚠️ จุดสั่งซ้ำ ('+fN(Math.ceil(r.rop-1e-9),0)+') สูงกว่าสต็อกสูงสุดที่จะมีในมือ ('+u(r.maxInv)+') เพราะของที่สั่งแล้วยังอยู่ระหว่างทาง — ให้ใช้ "สต็อกในมือ + ที่สั่งไว้แล้วยังไม่มาส่ง" เทียบกับจุดนี้ ไม่ใช่นับเฉพาะของในมือ';
-  if(r.cur)t+='<br>ที่สั่งอยู่ครั้งละ '+qi(r.cur.q)+' หน่วย ('+fN(r.cur.orders,1)+' ครั้ง/ปี) มีต้นทุนสั่ง+เก็บ '+fB(r.cur.tc)+'/ปี → '+(r.cur.save>0.005?'เปลี่ยนมาสั่ง '+qi(r.Qr)+' หน่วย ประหยัด <b>'+fB(r.cur.save)+'/ปี</b>':'ใกล้เคียงหรือดีกว่าจำนวนที่คำนวณได้แล้ว');
+  if(r.cur)t+='<br>ที่สั่งอยู่ครั้งละ '+qi(r.cur.q)+' หน่วย ('+fN(r.cur.orders,1)+' ครั้ง/ปี) มีต้นทุนสั่ง+เก็บ '+fB(r.cur.tc+r.ssC)+'/ปี → '+(r.cur.save>0.005?'เปลี่ยนมาสั่ง '+qi(r.Qr)+' หน่วย ประหยัด <b>'+fB(r.cur.save)+'/ปี</b>':'ใกล้เคียงหรือดีกว่าจำนวนที่คำนวณได้แล้ว');
   $('eoq-note').innerHTML=t;
   let h='<div class="twrap"><div class="tscroll"><table class="uctbl"><thead><tr><th>ต้นทุนต่อปี (สั่งครั้งละ '+qi(r.Qr)+' หน่วย)</th><th>฿/ปี</th></tr></thead><tbody>';
   h+='<tr><td>ค่าสั่งซื้อ ('+fN(r.orders,1)+' ครั้ง)</td><td>'+fB(r.ordC)+'</td></tr>';
@@ -11871,7 +12142,7 @@ function upRender(rows){$('up-rows').innerHTML=rows.map((r,i)=>upRowHtml(i,r)).j
 function upAdd(){const r=upRead();if(r.length>=8)return;r.push({k:'1'});upRender(r);}
 function upDel(i){const r=upRead();if(r.length<=2)return;r.splice(i,1);upRender(r);}
 function upSetCat(c){
-  if(!UP_CAT[c])return;
+  if(c===upCat||!UP_CAT[c])return;
   const r=upRead().map(x=>({n:x.n,p:x.p,q:x.q,k:x.k}));
   upCat=c;
   document.querySelectorAll('#up-cat .rb').forEach(e=>e.classList.toggle('on',e.dataset.c===c));
@@ -12211,7 +12482,7 @@ function mxNames(p){return MX[p].people.map((_,i)=>mxName(p,i));}
 function mxSync(p){
   const s=MX[p];
   s.people=s.people.map((v,i)=>{const e=$(p+'-pn'+i);return e?e.value:v;});
-  s.rows.forEach((r,j)=>{const a=$(p+'-rn'+j),b=$(p+'-ra'+j),c=$(p+'-rp'+j);if(a)r.n=a.value;if(b)r.a=b.value;if(c)r.p=Number(c.value);});
+  s.rows.forEach((r,j)=>{const a=$(p+'-rn'+j),b=$(p+'-ra'+j),c=$(p+'-rp'+j);if(a)r.n=a.value;if(b)r.a=b.value;if(c)r.p=c.value===''?null:Number(c.value);});
 }
 function mxRenderP(p){
   const s=MX[p];
@@ -12220,10 +12491,14 @@ function mxRenderP(p){
 }
 function mxRenderR(p){
   const s=MX[p],names=mxNames(p);
+  hide(p+'-res');
+  DL_TXT[p]='';
   $(p+'-rows').innerHTML=s.rows.map((r,j)=>{
     let h='<div class="dl-row2"><div class="dl-line"><div class="fg dl-grow"><label>'+s.rowLbl+' '+(j+1)+'</label><input type="text" id="'+p+'-rn'+j+'" maxlength="40" placeholder="'+s.rowPh+'" value="'+dlEsc(r.n||'')+'"></div>'
       +'<div class="fg" style="width:120px"><label>'+s.amtLbl+'</label><input type="number" id="'+p+'-ra'+j+'" step="0.01" min="0" placeholder="฿" value="'+dlEsc(r.a||'')+'"></div>';
-    if(s.payer)h+='<div class="fg" style="min-width:110px"><label>ใครจ่าย</label><select id="'+p+'-rp'+j+'">'+names.map((nm,i)=>'<option value="'+i+'"'+(i===r.p?' selected':'')+'>'+dlEsc(nm)+'</option>').join('')+'</select></div>';
+    if(s.payer)h+='<div class="fg" style="min-width:110px"><label>ใครจ่าย</label><select id="'+p+'-rp'+j+'">'
+      +(r.p===null?'<option value="" selected disabled>เลือกผู้จ่าย</option>':'')
+      +names.map((nm,i)=>'<option value="'+i+'"'+(i===r.p?' selected':'')+'>'+dlEsc(nm)+'</option>').join('')+'</select></div>';
     h+='<div class="fg"><button type="button" class="btn btn-s dl-x" onclick="mxDelR(\''+p+'\','+j+')" aria-label="ลบรายการที่ '+(j+1)+'">✕</button></div></div>'
       +'<div class="dl-chips"><span class="dl-cl">'+s.whoLbl+'</span>'
       +names.map((nm,i)=>'<label class="dl-chip"><input type="checkbox"'+(r.w[i]?' checked':'')+' onchange="mxChk(\''+p+'\','+j+','+i+',this.checked)"> <span class="dl-cn">'+dlEsc(nm)+'</span></label>').join('')
@@ -12236,7 +12511,7 @@ function mxRenderR(p){
 function mxRenamed(p){
   mxSync(p);const names=mxNames(p),box=$(p+'-rows');
   box.querySelectorAll('.dl-chips').forEach(c=>c.querySelectorAll('.dl-cn').forEach((e,i)=>{e.textContent=names[i];}));
-  box.querySelectorAll('select').forEach(s=>Array.prototype.forEach.call(s.options,(o,i)=>{o.textContent=names[i];}));
+  box.querySelectorAll('select').forEach(s=>Array.prototype.forEach.call(s.options,o=>{if(o.value!=='')o.textContent=names[Number(o.value)];}));
 }
 function mxChk(p,j,i,v){MX[p].rows[j].w[i]=!!v;}
 function mxAll(p,j){mxSync(p);MX[p].rows[j].w=MX[p].people.map(()=>true);mxRenderR(p);}
@@ -12245,7 +12520,7 @@ function mxAddP(p){const s=MX[p];mxSync(p);if(s.people.length>=12)return;s.peopl
 function mxDelP(p,i){
   const s=MX[p];mxSync(p);if(s.people.length<=2)return;
   s.people.splice(i,1);
-  s.rows.forEach(r=>{r.w.splice(i,1);if(r.p===i)r.p=0;else if(r.p>i)r.p--;});
+  s.rows.forEach(r=>{r.w.splice(i,1);if(r.p===i)r.p=null;else if(r.p>i)r.p--;});
   mxRenderP(p);mxRenderR(p);
 }
 function mxAddR(p){const s=MX[p];mxSync(p);if(s.rows.length>=30)return;s.rows.push(mxNewRow(s));mxRenderR(p);}
@@ -12274,7 +12549,8 @@ function mxCollect(p,names){
     if(!dlTwoDec(a.v))return{err:'จำนวนเงินของ'+L+' ใส่ได้ไม่เกิน 2 ทศนิยม'};
     const who=[];s.rows[j].w.forEach((v,i)=>{if(v)who.push(i);});
     if(!who.length)return{err:L+(nm?' ('+nm+')':'')+' ยังไม่ได้เลือกคนหาร'};
-    out.push({j:j,n:nm||(s.rowLbl+' '+(j+1)),sat:Math.round(a.v*100),who:who,payer:s.payer?Number($(p+'-rp'+j).value):0});
+    if(s.payer&&s.rows[j].p===null)return{err:'กรุณาเลือกผู้จ่ายสำหรับ'+L};
+    out.push({j:j,n:nm||(s.rowLbl+' '+(j+1)),sat:Math.round(a.v*100),who:who,payer:s.payer?s.rows[j].p:0});
   }
   return{items:out};
 }
@@ -12390,7 +12666,7 @@ function ipRowHtml(i,r){
   const t=r.t||'z',isI=t==='i',m=r.m||'monthly';
   let h='<div class="dl-row"><div class="fg dl-w2"><label>แผนที่ '+(i+1)+'</label><select id="ip-t'+i+'" onchange="ipType('+i+')"><option value="z"'+(isI?'':' selected')+'>ผ่อน 0%</option><option value="i"'+(isI?' selected':'')+'>ผ่อนแบบมีดอก</option></select></div>';
   if(isI)h+='<div class="fg dl-w2"><label>กรอกเป็น</label><select id="ip-m'+i+'" onchange="ipMode('+i+')"><option value="monthly"'+(m==='monthly'?' selected':'')+'>ยอดผ่อนรายเดือน</option><option value="total"'+(m==='total'?' selected':'')+'>ยอดรวมทั้งหมด (รวมเงินดาวน์)</option></select></div>';
-  h+='<div class="fg dl-w2"><label id="ip-al'+i+'">'+(isI?(m==='monthly'?'ยอดผ่อนต่อเดือน (฿)':'ยอดรวมทั้งหมด (฿)'):'ราคาผ่อน (฿) — ว่าง = เท่าราคาจ่ายสด')+'</label><input type="number" id="ip-a'+i+'" step="0.01" min="0" placeholder="'+(isI?(m==='monthly'?'เช่น 3300':'เช่น 33000'):'เช่น 30000')+'" value="'+dlEsc(r.a||'')+'"></div>'
+  h+='<div class="fg dl-w2"><label id="ip-al'+i+'">'+(isI?(m==='monthly'?'ยอดผ่อนต่อเดือน (฿)':'ยอดรวมทั้งหมด (฿)'):'ราคาผ่อน (รวมเงินดาวน์) (฿) — ว่าง = เท่าราคาจ่ายสด')+'</label><input type="number" id="ip-a'+i+'" step="0.01" min="0" placeholder="'+(isI?(m==='monthly'?'เช่น 3300':'เช่น 33000'):'เช่น 30000')+'" value="'+dlEsc(r.a||'')+'"></div>'
    +'<div class="fg"><label>ผ่อนกี่เดือน</label><input type="number" id="ip-n'+i+'" step="1" min="1" placeholder="เช่น 10" value="'+dlEsc(r.n||'')+'"></div>'
    +'<div class="fg"><label>เงินดาวน์ (฿)</label><input type="number" id="ip-d'+i+'" step="0.01" min="0" placeholder="ไม่มี = เว้นว่าง" value="'+dlEsc(r.d||'')+'"></div>'
    +'<div class="fg"><button type="button" class="btn btn-s dl-x" onclick="ipDel('+i+')" aria-label="ลบแผนที่ '+(i+1)+'">✕ ลบ</button></div></div>';
@@ -12538,7 +12814,7 @@ function calcCU(){
   let msg='';
   if(r.alt!==undefined){
     if(r.never)msg='ทางเลือกจ่ายครั้งละ '+fB(r.alt)+' ไม่มากกว่าค่าใช้ต่อครั้งของของชิ้นนี้ — ซื้อไม่มีวันคุ้มกว่า';
-    else msg='ต้องใช้อย่างน้อย <b>'+fN(r.beUses,0)+' ครั้ง</b> (~'+fN(r.beYear,1)+' ครั้ง/ปี) จึงจะถูกกว่าจ่ายครั้งละ '+fB(r.alt)+' · ที่คุณวางแผนไว้ '+fN(r.N,r.N%1?1:0)+' ครั้ง → '+(r.worth?'<b style="color:var(--green)">คุ้ม</b> ประหยัดรวม '+fB(r.diff):'<b style="color:var(--red)">ไม่คุ้ม</b> จ่ายเกิน '+fB(-r.diff));
+    else msg='ต้องใช้อย่างน้อย <b>'+fN(r.beUses,0)+' ครั้ง</b> (~'+fN(r.beYear,1)+' ครั้ง/ปี) จึงจะไม่แพงกว่าจ่ายครั้งละ '+fB(r.alt)+' · ที่คุณวางแผนไว้ '+fN(r.N,r.N%1?1:0)+' ครั้ง → '+(r.worth?'<b style="color:var(--green)">คุ้ม</b> ประหยัดรวม '+fB(r.diff):'<b style="color:var(--red)">ไม่คุ้ม</b> จ่ายเกิน '+fB(-r.diff));
   }
   $('cu-msg').innerHTML=msg;$('cu-msg').style.display=msg?'block':'none';
   show('cu-res');
@@ -12627,10 +12903,10 @@ function calcSVC(){
     const g=svcGoal(x['svc-t'],b,n);
     if(g.err){fail(g.err);return;}
     a=g.aUp;
-    note='ต้องเริ่มออม '+fB(g.a)+' ในงวดแรก (ปัดขึ้นเป็น '+fB(g.aUp)+' → รวม '+fB(g.totalUp)+' ถึงเป้าแน่นอน) ตารางด้านล่างใช้ค่าที่ปัดขึ้น';
   }else a=x['svc-a'];
   const r=svcPlan(a,b,n,$('svc-desc').checked);
   if(r.err){fail(r.err);return;}
+  if(goal)note='ต้องเริ่มออม '+fB(r.rows[0].amt)+' ในงวดแรก ตามตารางที่ปัดเงินออมขั้นต่ำขึ้นเป็นบาทแล้ว รวม '+fB(r.total);
   $('svc-tot').textContent=fB(r.total);
   $('svc-first').textContent=fB($('svc-desc').checked?r.last:a);
   $('svc-last').textContent=fB($('svc-desc').checked?a:r.last);
@@ -12653,7 +12929,7 @@ svcMode();
 const UC=[
  {id:'wt',ic:'⚖️',nm:'น้ำหนัก',def:['kg','lb'],note:'ทองคำแท่ง 1 บาท = 15.244 ก. · ทองรูปพรรณ 1 บาท = 15.16 ก. · 1 สลึง = ¼ บาท (ตามน้ำหนักที่สมาคมค้าทองคำใช้ — ก่อนซื้อขายจริงควรยืนยันกับร้านทอง) · 1 กะรัต = 200 มก.',units:[
   ['kg','กิโลกรัม',1,'กก.'],['g','กรัม',0.001,'ก.'],['mg','มิลลิกรัม',0.000001,'มก.'],['t','ตัน (เมตริก)',1000,'ตัน'],
-  ['lb','ปอนด์',0.45359237,'lb'],['oz','ออนซ์',0.028349523125,'oz'],['ozt','ทรอยออนซ์ (ทอง/เงิน)',0.0311034768,'oz t'],['ct','กะรัต',0.0002,'ct'],
+  ['lb','ปอนด์',0.45359237,'lb'],['oz','ออนซ์ (ไม่ใช่ออนซ์ทรอย)',0.028349523125,'oz'],['ozt','ทรอยออนซ์ (ทอง/เงิน)',0.0311034768,'oz t'],['ct','กะรัต',0.0002,'ct'],
   ['bahtg','บาท (ทองคำแท่ง)',0.015244,'บาทแท่ง'],['bahtj','บาท (ทองรูปพรรณ)',0.01516,'บาทรูปพรรณ'],
   ['slg','สลึง (ทองคำแท่ง)',0.003811,'สลึงแท่ง'],['slj','สลึง (ทองรูปพรรณ)',0.00379,'สลึงรูปพรรณ']]},
  {id:'len',ic:'📏',nm:'ความยาว',def:['ft','m'],note:'1 วา = 2 ม. = 4 ศอก · 1 ศอก = 0.5 ม. · 1 เส้น = 20 วา = 40 ม. · 1 ไมล์ = 5,280 ฟุต',units:[
@@ -12728,9 +13004,10 @@ function ucLbl(u){return u[1]===u[3]?u[1]:u[1]+' ('+u[3]+')';}
 function ucInit(){
   const box=$('uc-cats');
   box.innerHTML=UC.map(c=>'<div class="rb'+(c.id===ucCur?' on':'')+'" data-c="'+c.id+'" onclick="ucSetCat(\''+c.id+'\')">'+c.ic+' '+c.nm+'</div>').join('');
-  ucSetCat(ucCur);
+  ucSetCat(ucCur,true);
 }
-function ucSetCat(cid){
+function ucSetCat(cid,force=false){
+  if(cid===ucCur&&!force)return;
   const cat=ucCat(cid);if(!cat)return;
   ucCur=cid;
   document.querySelectorAll('#uc-cats .rb').forEach(e=>e.classList.toggle('on',e.dataset.c===cid));
@@ -12742,7 +13019,7 @@ function ucSetCat(cid){
 }
 function ucSwap(){const a=$('uc-from').value;$('uc-from').value=$('uc-to').value;$('uc-to').value=a;ucCalc();}
 function ucPick(uid){$('uc-to').value=uid;ucCalc();}
-function ucReset(){$('uc-val').value='1';ucSetCat(ucCur);}
+function ucReset(){$('uc-val').value='1';ucSetCat(ucCur,true);}
 function ucCalc(){
   const cat=ucCat(ucCur),raw=$('uc-val').value,err=$('uc-err'),out=$('uc-out'),eq=$('uc-eq'),tw=$('uc-tw');
   ucLast=null;$('uc-copy').textContent='📋 คัดลอกผล';
@@ -12776,6 +13053,20 @@ ucInit();
 
 // เบราว์เซอร์อาจคืนค่า select เดิมหลังรีโหลด — ปรับการซ่อน/แสดงช่องให้ตรงกับ select ตอนโหลดหน้า
 dscrMode();ueMode();
+
+// ป้องกันการคืนค่าฟอร์มข้ามช่องเมื่อย้อนกลับมาเปิดไฟล์ รวมถึงแถวที่สร้างภายหลัง
+(function(){
+  const fields='input,select,textarea';
+  function off(el){el.setAttribute('autocomplete','off');}
+  document.querySelectorAll(fields).forEach(off);
+  new MutationObserver(records=>{
+    for(const record of records)for(const node of record.addedNodes){
+      if(node.nodeType!==1)continue;
+      if(node.matches(fields))off(node);
+      node.querySelectorAll(fields).forEach(off);
+    }
+  }).observe(document.body,{childList:true,subtree:true});
+})();
 
 </script>
 </body>
