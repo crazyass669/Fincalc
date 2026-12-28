@@ -30,7 +30,7 @@ body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);min
 
 /* LAYOUT */
 .app{display:flex;min-height:100vh;overflow-x:hidden}
-.sidebar{width:310px;background:var(--surf);border-right:1px solid var(--border);position:fixed;top:0;left:0;height:100vh;height:100dvh;overflow-y:auto;display:flex;flex-direction:column;z-index:1000;transition:transform .3s}
+.sidebar{overflow-anchor:none;width:310px;background:var(--surf);border-right:1px solid var(--border);position:fixed;top:0;left:0;height:100vh;height:100dvh;overflow-y:auto;display:flex;flex-direction:column;z-index:1000;transition:transform .3s}
 .main{margin-left:310px;padding:32px 36px;min-height:100vh;max-width:1100px}
 
 /* SIDEBAR */
@@ -48,6 +48,11 @@ body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);min
 .nav-item.active{color:var(--accent);background:rgba(79,142,247,.1);border-left-color:var(--accent);font-weight:600}
 .nav-item > span,.nav-item > .nav-icon{pointer-events:none}
 .nav-icon{font-size:.9rem;width:16px;text-align:center;flex-shrink:0;opacity:.8}
+.nav-star{margin:-8px -18px -8px auto;align-self:stretch;flex-shrink:0;width:40px;background:none;border:none;cursor:pointer;color:var(--text3);font-size:1.05rem;font-family:inherit;touch-action:manipulation}
+.nav-star::before{content:'☆'}
+.nav-star.on{color:var(--gold)}
+.nav-star.on::before{content:'★'}
+#nav-fav{border-bottom:1px solid var(--border);padding-bottom:8px}
 
 /* PAGE */
 .page{display:none}.page.active{display:block}
@@ -372,10 +377,14 @@ tr.dl-best td{color:var(--green);font-weight:700}
   <button class="close-sidebar" onclick="closeSidebar()" aria-label="ปิดเมนู">✕</button>
   <div class="logo">
     <h1>FinCalc Suite <span style="font-size:.75rem;font-weight:400;color:#4a5268;font-family:'Sarabun',sans-serif;letter-spacing:.5px">by Joe</span></h1>
-    <p>เครื่องคำนวณการเงินครบชุด <span style="font-size:.65rem;color:#4a5268">v2.4 — 28 Dec 2026</span></p>
+    <p>เครื่องคำนวณการเงินครบชุด <span style="font-size:.65rem;color:#4a5268">v2.5 — 28 Dec 2026</span></p>
   </div>
   <div class="search-box">
     <input type="text" id="nav-search" placeholder="🔍 ค้นหา calculator..." oninput="filterNav(this.value)">
+  </div>
+
+  <div class="nav-section" id="nav-fav" style="display:none">
+    <div class="nav-head">⭐ ใช้บ่อย · Favorites</div>
   </div>
 
   <div class="nav-section">
@@ -6569,13 +6578,16 @@ document.querySelectorAll('.nav-item').forEach(function(el){
 });
 document.addEventListener('keydown',function(e){
   if(e.key!=='Enter'&&e.key!==' ')return;
+  if(e.target&&e.target.closest&&e.target.closest('.nav-star'))return; // ปุ่มดาวทำงานเอง ไม่ใช่การเปิดหน้า
   const el=e.target&&e.target.closest?e.target.closest('.nav-item'):null;
   if(el){e.preventDefault();nav(el);}
 });
 
 function toggleSidebar(){
   const sb=document.querySelector('.sidebar'),hb=$('hamburger'),ov=$('overlay');
-  sb.classList.toggle('open');hb.classList.toggle('open');ov.classList.toggle('open');
+  const open=sb.classList.toggle('open');hb.classList.toggle('open');ov.classList.toggle('open');
+  // มีเมนูติดดาว: เปิดเมนูแล้วเริ่มที่บนสุด ไม่ต้องเลื่อนหาหมวดใช้บ่อย
+  if(open&&$('nav-fav').querySelector('.nav-item'))sb.scrollTop=0;
 }
 function closeSidebar(){
   const sb=document.querySelector('.sidebar'),hb=$('hamburger'),ov=$('overlay');
@@ -6585,8 +6597,7 @@ function navToPage(pageId){
   document.querySelectorAll('.nav-item').forEach(e=>e.classList.remove('active'));
   document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
   // หา nav-item ที่มี data-page ตรงกัน
-  const navEl = document.querySelector('[data-page="'+pageId+'"]');
-  if(navEl) navEl.classList.add('active');
+  document.querySelectorAll('.nav-item[data-page="'+pageId+'"]').forEach(e=>e.classList.add('active'));
   const pg = document.getElementById('page-'+pageId);
   if(pg) pg.classList.add('active');
   if(typeof window !== 'undefined') window.scrollTo(0,0);
@@ -6638,7 +6649,71 @@ function filterNav(q){
     while(nx&&nx.classList.contains('nav-item')){if(nx.style.display!=='none')hasVisible=true;nx=nx.nextElementSibling;}
     el.style.display=hasVisible?'':'none';
   });
+  // ระหว่างค้นหาซ่อนหมวดใช้บ่อย ไม่ให้ผลลัพธ์ซ้ำสองที่
+  const fav=$('nav-fav');
+  fav.style.display=!q&&fav.querySelector('.nav-item')?'':'none';
 }
+
+/* ─── เมนูโปรด (ติดดาว) ─── */
+const FAV_KEY='fincalc-fav';
+// รายการเมนูตัวจริงในหมวด — เก็บก่อนสร้างสำเนาในหมวดใช้บ่อย
+const favSource=new Map(Array.from(document.querySelectorAll('.nav-item'),el=>[el.dataset.page,el]));
+let favMem=[],favSaveFailed=false; // สำรองในหน่วยความจำ เมื่อเบราว์เซอร์ไม่ให้บันทึก
+function favRead(){
+  if(favSaveFailed)return favMem;
+  try{
+    const a=JSON.parse(localStorage.getItem(FAV_KEY)||'[]');
+    if(Array.isArray(a))favMem=[...new Set(a.filter(x=>typeof x==='string'))];
+  }catch(e){}
+  return favMem;
+}
+function favWrite(list){
+  favMem=list;
+  try{localStorage.setItem(FAV_KEY,JSON.stringify(list));favSaveFailed=false;}
+  catch(e){favSaveFailed=true;}
+}
+function favAddStar(el){
+  const b=document.createElement('button');
+  b.type='button';b.className='nav-star';
+  b.addEventListener('click',e=>{e.stopPropagation();favToggle(el);});
+  el.appendChild(b);
+}
+function favRender(){
+  const list=favRead().filter(id=>favSource.has(id)); // id ที่ไม่รู้จักไม่แสดง แต่ไม่ลบทิ้ง
+  const box=$('nav-fav');
+  box.querySelectorAll('.nav-item').forEach(el=>el.remove());
+  list.forEach(id=>{
+    const c=favSource.get(id).cloneNode(true);
+    c.querySelector('.nav-star').remove();
+    c.style.display='';
+    favAddStar(c);
+    box.appendChild(c);
+  });
+  document.querySelectorAll('.nav-item').forEach(el=>{
+    const on=list.includes(el.dataset.page),b=el.querySelector('.nav-star');
+    b.classList.toggle('on',on);
+    b.title=on?'เอาออกจากใช้บ่อย':'เพิ่มในใช้บ่อย';
+    b.setAttribute('aria-label',b.title);
+  });
+  box.querySelector('.nav-head').textContent=favSaveFailed?'⭐ ใช้บ่อย · บันทึกไม่ได้ ปิดหน้าแล้วหาย':'⭐ ใช้บ่อย · Favorites';
+  box.querySelector('.nav-head').style.display=''; // filterNav ซ่อนหัวข้อไว้ตอนหมวดยังว่าง
+  box.style.display=list.length&&!$('nav-search').value.trim()?'':'none';
+}
+function favToggle(el){
+  const id=el.dataset.page,sb=document.querySelector('.sidebar');
+  const inFav=el.parentElement.id==='nav-fav',y=el.getBoundingClientRect().top;
+  // เพิ่ม/ลบตามดาวที่ผู้ใช้เห็น ไม่กลับค่าจากข้อมูลที่เก็บไว้ (หน้าจอที่ค้างจะได้ไม่ลบดาวจากแท็บอื่น)
+  const on=el.querySelector('.nav-star').classList.contains('on'),list=favRead();
+  favWrite(on?list.filter(x=>x!==id):list.includes(id)?list:[...list,id]);
+  favRender();
+  // หมวดใช้บ่อยด้านบนสูงขึ้น/เตี้ยลง — ชดเชยไม่ให้รายการที่เพิ่งกดเลื่อนหนีนิ้ว
+  if(!inFav&&sb.scrollTop>0)sb.scrollTop+=el.getBoundingClientRect().top-y;
+}
+favSource.forEach(favAddStar);
+favRender();
+// กดย้อนกลับแล้วเบราว์เซอร์คืนหน้าเดิมจากแคช (Firefox ไม่ส่ง storage ย้อนหลังให้)
+window.addEventListener('pageshow',e=>{if(e.persisted)favRender();});
+window.addEventListener('storage',e=>{if(e.key===FAV_KEY||e.key===null){favSaveFailed=false;favRender();}});
 
 /* ─── TVM ADVANCED ─── */
 function tvmReset(){
